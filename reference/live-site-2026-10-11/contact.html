@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Excel Anbieter | Get in Touch</title>
+    <meta name="description" content="Contact Excel Anbieter for Microsoft technology solutions. Get free consultation and quotes for your business transformation needs.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="assets/images/logo_new.png">
+    <!-- Google reCAPTCHA -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo-container">
+                    <img src="assets/images/logo_new.png" alt="Excel Anbieter Logo" class="logo">
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="products.html" class="nav-link">Products</a></li>
+                    <li><a href="testimonials.html" class="nav-link">Testimonials</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                </ul>
+                <button class="mobile-menu-toggle">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="hero">
+        <div class="hero-content">
+                <h1>Contact Us</h1>
+                <p>Get in touch with our Microsoft technology experts</p>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-4">
+                    <div class="card text-center">
+                        <div class="card-icon">
+                            <span>📧</span>
+                        </div>
+                        <h3>Email Us</h3>
+                        <p>sales@excelanbieter.com</p>
+                        <p>support@excelanbieter.com</p>
+                        <p>info@excelanbieter.com</p>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card text-center">
+                        <div class="card-icon">
+                            <span>📞</span>
+                        </div>
+                        <h3>Call Us</h3>
+                        <p>Main: +923323923062</p>
+                        <p>Support: +923323923062</p>
+                        <p>Sales: +923323923062</p>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card text-center">
+                        <div class="card-icon">
+                            <span>📍</span>
+                        </div>
+                        <h3>Visit Us</h3>
+                        <p>123 Business District</p>
+                        <p>Tech City, TC 12345</p>
+                        <p>Mon-Fri: 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-6">
+                    <h2>Send Us a Message</h2>
+                    <p>Fill out the form below and we'll get back to you within 24 hours.</p>
+                    
+                    <form id="contactForm" action="#" method="POST" class="contact-form">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" id="email" name="email" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company" class="form-label">Company Name</label>
+                            <input type="text" id="company" name="company" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service" class="form-label">Service Interest *</label>
+                            <select id="service" name="service" class="form-control" required>
+                                <option value="">Select a service...</option>
+                                <option value="microsoft-365">Microsoft 365 Implementation</option>
+                                <option value="azure-cloud">Azure Cloud Services</option>
+                                <option value="business-intelligence">Business Intelligence & Analytics</option>
+                                <option value="security-compliance">Security & Compliance</option>
+                                <option value="custom-development">Custom Development</option>
+                                <option value="support-maintenance">Support & Maintenance</option>
+                                <option value="consultation">General Consultation</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="budget" class="form-label">Project Budget Range</label>
+                            <select id="budget" name="budget" class="form-control">
+                                <option value="">Select budget range...</option>
+                                <option value="under-10k">Under $10,000</option>
+                                <option value="10k-25k">$10,000 - $25,000</option>
+                                <option value="25k-50k">$25,000 - $50,000</option>
+                                <option value="50k-100k">$50,000 - $100,000</option>
+                                <option value="over-100k">Over $100,000</option>
+                                <option value="not-sure">Not sure yet</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="timeline" class="form-label">Project Timeline</label>
+                            <select id="timeline" name="timeline" class="form-control">
+                                <option value="">Select timeline...</option>
+                                <option value="asap">ASAP</option>
+                                <option value="1-3-months">1-3 months</option>
+                                <option value="3-6-months">3-6 months</option>
+                                <option value="6-12-months">6-12 months</option>
+                                <option value="over-12-months">Over 12 months</option>
+                                <option value="planning-phase">Still in planning phase</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea id="message" name="message" class="form-control" rows="5" placeholder="Please describe your requirements, challenges, or questions..." required></textarea>
+                        </div>
+                        
+                        <!-- Newsletter Subscription -->
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" id="newsletter" name="newsletter" value="yes">
+                                <span>Subscribe to our newsletter for Microsoft technology updates and insights</span>
+                            </label>
+                        </div>
+                        
+                        <!-- reCAPTCHA -->
+                        <div class="form-group">
+                            <div class="g-recaptcha" data-sitekey="6LdRcpIqAAAAAJ8QQmLvLvhQQQQQQQQQQQQQQQQQ"></div>
+                            <small style="color: var(--medium-gray);">Please complete the reCAPTCHA to verify you're not a robot.</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </div>
+                        
+                        <p style="font-size: 0.9rem; color: var(--medium-gray); margin-top: 1rem;">
+                            * Required fields. By submitting this form, you agree to our privacy policy and terms of service.
+                        </p>
+                    </form>
+                </div>
+                
+                <div class="col-6">
+                    <h2>Why Choose Excel Anbieter?</h2>
+                    <div class="card mb-3">
+                        <h4>🚀 Fast Response</h4>
+                        <p>We respond to all inquiries within 24 hours, often much sooner.</p>
+                    </div>
+                    <div class="card mb-3">
+                        <h4>💡 Free Consultation</h4>
+                        <p>Get expert advice and recommendations at no cost.</p>
+                    </div>
+                    <div class="card mb-3">
+                        <h4>🎯 Tailored Solutions</h4>
+                        <p>Custom Microsoft solutions designed for your specific needs.</p>
+                    </div>
+                    <div class="card mb-3">
+                        <h4>🏆 Proven Expertise</h4>
+                        <p>Microsoft Tier-2 Partner with 500+ successful projects.</p>
+                    </div>
+                    
+                    <h3 style="margin-top: 2rem;">Alternative Contact Methods</h3>
+                    <div class="card">
+                        <h4>Prefer to talk directly?</h4>
+                        <p>Schedule a call with one of our Microsoft technology experts:</p>
+                        <a href="tel:+923323923062" class="btn btn-secondary" style="margin-right: 1rem;">📞 Call Now</a>
+                        <a href="https://wa.me/923323923062" target="_blank" class="btn btn-secondary">💬 WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers to common questions about our services</p>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <div class="card">
+                        <h4>How quickly can you start a project?</h4>
+                        <p>We can typically begin new projects within 1-2 weeks of contract signing, depending on project scope and our current capacity.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Do you provide ongoing support?</h4>
+                        <p>Yes, we offer comprehensive support packages including 24/7 monitoring, maintenance, and technical support for all our solutions.</p>
+                    </div>
+                    <div class="card">
+                        <h4>What industries do you serve?</h4>
+                        <p>We serve businesses across all industries including healthcare, finance, manufacturing, education, retail, and professional services.</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card">
+                        <h4>Do you offer training for our team?</h4>
+                        <p>Absolutely! We provide comprehensive training programs to ensure your team can effectively use and manage the implemented solutions.</p>
+                    </div>
+                    <div class="card">
+                        <h4>What makes you different from other Microsoft partners?</h4>
+                        <p>Our Tier-2 partnership status, proven track record, customer-centric approach, and commitment to delivering measurable business value set us apart.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Can you work with our existing systems?</h4>
+                        <p>Yes, we specialize in integrating Microsoft solutions with existing systems and can help modernize your current infrastructure gradually.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Hours -->
+    <section class="section bg-light">
+        <div class="container text-center">
+            <h2>Office Hours & Availability</h2>
+            <div class="row" style="margin-top: 2rem;">
+                <div class="col-4">
+                    <h4>Business Hours</h4>
+                    <p>Monday - Friday<br>9:00 AM - 6:00 PM</p>
+                </div>
+                <div class="col-4">
+                    <h4>Emergency Support</h4>
+                    <p>24/7 Available<br>For Critical Issues</p>
+                </div>
+                <div class="col-4">
+                    <h4>Response Time</h4>
+                    <p>Within 24 Hours<br>Usually Much Sooner</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-4">
+                    <img src="assets/images/logo_new.png" alt="Excel Anbieter Logo" class="logo mb-3">
+                    <p>Excel Anbieter (PVT). LTD is a Microsoft Tier-2 Partner specializing in comprehensive business technology solutions.</p>
+                </div>
+                <div class="col-4">
+                    <h5>Quick Links</h5>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products & Services</a></li>
+                        <li><a href="testimonials.html">Testimonials</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-4">
+                    <h5>Contact Information</h5>
+                    <p>📧 sales@excelanbieter.com</p>
+                    <p>📞 +923323923062</p>
+                    <p>📍 123 Business District, Tech City</p>
+                    <p>🕒 Mon-Fri: 9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Excel Anbieter (PVT). LTD. All rights reserved. | Microsoft Tier-2 Partner</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check reCAPTCHA
+            const recaptchaResponse = grecaptcha.getResponse();
+            if (!recaptchaResponse) {
+                alert('Please complete the reCAPTCHA verification.');
+                return;
+            }
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                alert('Thank you for your message! We will get back to you within 24 hours.');
+                this.reset();
+                grecaptcha.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
+

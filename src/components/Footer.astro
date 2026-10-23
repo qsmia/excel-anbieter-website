@@ -1,0 +1,204 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { brands, solutions, company, whatsappLink } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="footer__cta">
+    <div class="container footer__cta-inner">
+      <div class="footer__cta-copy">
+        <p class="eyebrow">Let’s talk</p>
+        <h2>Tell us what you need. We’ll come back with a plan and a quote.</h2>
+      </div>
+      <div class="footer__cta-actions">
+        <a class="btn btn--primary btn--lg" href="/contact/#quote">Get a quote <Icon name="arrow-right" class="arrow" /></a>
+        <a class="btn btn--glass btn--lg" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="message-circle" /> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer__main">
+    <div class="footer__about">
+      <a href="/" class="footer__logo"><Logo /></a>
+      <p>{company.tagline}</p>
+      <ul class="footer__contact">
+        <li><Icon name="mail" size={17} /><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        <li><Icon name="phone" size={17} /><a href={`tel:${company.phoneHref}`}>{company.phone}</a></li>
+        <li><Icon name="map-pin" size={17} /><span>{[company.address.line1, company.address.city, company.address.country].filter(Boolean).join(', ')}</span></li>
+        <li><Icon name="clock" size={17} /><span>{company.hours}</span></li>
+      </ul>
+    </div>
+
+    <nav class="footer__cols" aria-label="Footer">
+      <div>
+        <p class="footer__head">Products</p>
+        <ul>
+          {brands.map((b) => <li><a href={`/products/${b.slug}/`}>{b.name}</a></li>)}
+          <li><a href="/products/">All brands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__head">Solutions</p>
+        <ul>
+          {solutions.map((s) => <li><a href={`/solutions/${s.slug}/`}>{s.title}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="footer__head">Company</p>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/partners/">Partnerships</a></li>
+          <li><a href="/company-profile/">Company profile (PDF)</a></li>
+          <li><a href="/customers/">Customer stories</a></li>
+          <li><a href="/pricing/">Microsoft price list</a></li>
+          <li><a href="/licensing-renewals/">Licensing &amp; renewals</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© {year} {company.name}. All rights reserved.</p>
+    <p class="footer__legal">
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/terms/">Terms of service</a>
+    </p>
+    <p class="footer__tm">Microsoft, Dell Technologies, HP and Kaspersky are trademarks of their respective owners.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink-950);
+    color: var(--slate-400);
+    font-size: 0.93rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer__cta {
+    position: relative;
+    border-bottom: 1px solid var(--line-dark);
+    background:
+      radial-gradient(600px 300px at 85% 0%, rgba(236, 78, 54, 0.22), transparent 70%),
+      radial-gradient(500px 260px at 0% 100%, rgba(76, 141, 255, 0.1), transparent 70%);
+  }
+  .footer__cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+  }
+  .footer__cta-copy {
+    max-width: 40rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .footer__cta h2 {
+    color: var(--white);
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.6rem);
+  }
+  .footer__cta-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .footer__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+    gap: clamp(2.5rem, 2rem + 3vw, 5rem);
+    padding-block: clamp(3rem, 2.5rem + 2vw, 4.5rem);
+  }
+  .footer__logo {
+    color: var(--white);
+    display: inline-block;
+    margin-bottom: 1.25rem;
+  }
+  .footer__about > p {
+    max-width: 26rem;
+    line-height: 1.6;
+  }
+  .footer__contact {
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+  }
+  .footer__contact li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+  }
+  .footer__contact svg {
+    color: var(--coral-400);
+    margin-top: 0.2rem;
+    flex: none;
+  }
+  .footer__contact a:hover {
+    color: var(--white);
+  }
+
+  .footer__cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .footer__head {
+    font-family: var(--font-display);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+  .footer__cols ul {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .footer__cols a {
+    transition: color 0.2s;
+  }
+  .footer__cols a:hover {
+    color: var(--white);
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    justify-content: space-between;
+    padding-block: 1.75rem 2.25rem;
+    border-top: 1px solid var(--line-dark);
+    font-size: 0.84rem;
+  }
+  .footer__legal {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .footer__legal a:hover {
+    color: var(--white);
+  }
+  .footer__tm {
+    flex-basis: 100%;
+    font-size: 0.78rem;
+    color: var(--slate-500);
+  }
+
+  @media (max-width: 900px) {
+    .footer__main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 620px) {
+    .footer__cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .footer__cols > div:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

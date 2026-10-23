@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { industries, testimonials } from '../data/site';
+
+// Typical engagements (no client names or invented metrics).
+// Replace / extend with verified, approved customer stories when available.
+const projects = [
+  {
+    icon: 'mail',
+    tag: 'Microsoft 365',
+    title: 'Multi-branch move to Microsoft 365',
+    challenge: 'Email on ageing on-premises servers, files spread across shared drives and no secure way for branches to collaborate.',
+    delivered: ['Exchange Online migration in planned windows', 'Teams and SharePoint for every branch', 'MFA and Conditional Access for all users'],
+  },
+  {
+    icon: 'cloud',
+    tag: 'Azure',
+    title: 'Data-centre exit to Azure with disaster recovery',
+    challenge: 'Critical applications on end-of-life hardware, with strict security requirements and no tested recovery plan.',
+    delivered: ['Landing zone with governance and policies', 'Workload migration with minimal downtime', 'Azure Backup and Site Recovery, tested'],
+  },
+  {
+    icon: 'chart-column',
+    tag: 'Data & AI',
+    title: 'Power BI reporting for operations',
+    challenge: 'Management reports built by hand in spreadsheets, always a week out of date.',
+    delivered: ['Automated data pipelines from ERP', 'Executive and shop-floor dashboards', 'Self-service training for analysts'],
+  },
+  {
+    icon: 'shield-check',
+    tag: 'Security',
+    title: 'Security hardening across every endpoint',
+    challenge: 'Mixed antivirus, no central visibility and rising phishing attempts.',
+    delivered: ['Microsoft Defender and Kaspersky Next deployed centrally', 'Identity protection with Entra ID', 'Monthly security reporting'],
+  },
+];
+---
+<Base title="Customer stories" description="How businesses in Pakistan work better with Excel Anbieter — Microsoft 365, Azure, Power BI and security projects across industries.">
+  <PageHero
+    eyebrow="Customers"
+    title="Built for businesses that can’t afford downtime."
+    lead="From growing SMEs to multi-branch organisations, our customers rely on us for licences, infrastructure and the support that keeps them running."
+    crumbs={[{ label: 'Customer stories' }]}
+  >
+    <a class="btn btn--primary btn--lg" href="/contact/#quote">Start your project <Icon name="arrow-right" class="arrow" /></a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What we deliver</p>
+        <h2>Typical projects, start to finish.</h2>
+        <p class="lead">A look at the kind of work we do every week. Ask us for references in your industry.</p>
+      </div>
+      <div class="projects">
+        {projects.map((p, i) => (
+          <article class="proj reveal" style={`--d:${(i % 2) * 0.07}s`}>
+            <header class="proj__head">
+              <span class="icon-tile"><Icon name={p.icon} /></span>
+              <span class="chip">{p.tag}</span>
+            </header>
+            <h3>{p.title}</h3>
+            <div class="proj__block">
+              <p class="proj__label">The challenge</p>
+              <p class="muted">{p.challenge}</p>
+            </div>
+            <div class="proj__block">
+              <p class="proj__label">What we delivered</p>
+              <ul class="check-list">
+                {p.delivered.map((d) => <li>{d}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {testimonials.length > 0 && (
+    <section class="section section--paper2">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Client feedback</p>
+          <h2>In our clients’ words.</h2>
+        </div>
+        <div class="tgrid">
+          {testimonials.map((t, i) => (
+            <figure class="tcard reveal" style={`--d:${(i % 3) * 0.07}s`}>
+              <Icon name="quote" size={28} class="tcard__q" />
+              <blockquote>{t.quote}</blockquote>
+              <figcaption><strong>{t.name}</strong><span>{t.role}, {t.company}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--dark">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="container ind" style="position:relative">
+      <div class="reveal">
+        <p class="eyebrow">Industries</p>
+        <h2>Experience across sectors.</h2>
+      </div>
+      <ul class="ind__list">
+        {industries.map((i) => <li class="reveal"><Icon name={i.icon} size={22} />{i.name}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container quote-cta reveal">
+      <Icon name="quote" size={40} class="quote-cta__icon" />
+      <h2>Your success story could be next.</h2>
+      <p class="lead">Tell us about your goals and we’ll show you how we’d approach them — with references from similar projects.</p>
+      <a class="btn btn--primary btn--lg" href="/contact/#quote">Talk to our team <Icon name="arrow-right" class="arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .proj {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    border-radius: var(--r-xl);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .proj__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .proj__block {
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  .proj__label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    color: var(--coral-600);
+  }
+  .tgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+  }
+  .tcard {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: 2rem;
+    border-radius: var(--r-xl);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .tcard :global(.tcard__q) {
+    color: var(--coral-500);
+  }
+  .tcard blockquote {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-800);
+  }
+  .tcard figcaption {
+    display: grid;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .tcard figcaption span {
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+  }
+  .ind {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    gap: 2rem;
+    align-items: center;
+  }
+  .ind h2 {
+    margin-top: 0.75rem;
+  }
+  .ind__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .ind__list li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line-dark);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--slate-200);
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+  .ind__list :global(svg) {
+    color: var(--coral-400);
+  }
+  .quote-cta {
+    max-width: 46rem;
+    margin-inline: auto;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+  }
+  .quote-cta :global(.quote-cta__icon) {
+    color: var(--coral-500);
+  }
+  @media (max-width: 900px) {
+    .projects,
+    .ind {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ind__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

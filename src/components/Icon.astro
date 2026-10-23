@@ -1,0 +1,59 @@
+---
+// Inline Lucide icon (ISC licence) rendered at build time — no client JS.
+// Reads node_modules/lucide-static/icons/<name>.svg so aliases work too.
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Find node_modules/lucide-static by walking up from this file (works in dev and in the build).
+const findIconsDir = () => {
+  let dir = dirname(fileURLToPath(import.meta.url));
+  for (let i = 0; i < 8; i++) {
+    const candidate = join(dir, 'node_modules', 'lucide-static', 'icons');
+    if (existsSync(candidate)) return candidate;
+    const parent = dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  return join(process.cwd(), 'node_modules', 'lucide-static', 'icons');
+};
+
+interface Props {
+  name: string;
+  size?: number;
+  strokeWidth?: number;
+  class?: string;
+  label?: string;
+}
+
+const g = globalThis as unknown as { __lucideCache?: Map<string, string>; __lucideDir?: string };
+g.__lucideCache ??= new Map();
+g.__lucideDir ??= findIconsDir();
+
+const { name, size = 24, strokeWidth = 1.75, class: className, label } = Astro.props;
+
+let inner = g.__lucideCache.get(name);
+if (inner === undefined) {
+  const file = join(g.__lucideDir, `${name}.svg`);
+  if (!existsSync(file)) throw new Error(`Icon "${name}" not found in lucide-static`);
+  const svg = readFileSync(file, 'utf8');
+  inner = svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>')).trim();
+  g.__lucideCache.set(name, inner);
+}
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  set:html={inner}
+/>

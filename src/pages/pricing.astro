@@ -1,0 +1,393 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { solutions } from '../data/site';
+---
+<Base title="Microsoft price list" description="Current Microsoft 365, Azure, Dynamics 365 and security licence prices from Excel Anbieter, a Microsoft Cloud Solution Provider partner in Pakistan.">
+  <PageHero
+    eyebrow="Pricing"
+    title="Microsoft licence prices, kept current."
+    lead="Search our Microsoft price list, refreshed from Microsoft Partner Center. Need volume pricing, local-currency invoicing or a bundle with hardware? Ask for a quote."
+    crumbs={[{ label: 'Pricing & licensing' }, { label: 'Microsoft price list' }]}
+  >
+    <a class="btn btn--primary btn--lg" href="/contact/?brand=microsoft#quote">Request a quote <Icon name="arrow-right" class="arrow" /></a>
+    <a class="btn btn--glass btn--lg" href="/licensing-renewals/">How terms &amp; renewals work</a>
+  </PageHero>
+
+  <section class="section" id="price-list">
+    <div class="container">
+      <div class="pl" data-pricelist>
+        <div class="pl__bar">
+          <label class="pl__search">
+            <Icon name="search" size={18} />
+            <span class="sr-only">Search products</span>
+            <input type="search" placeholder="Search e.g. Business Premium, E3, Copilot…" data-search />
+          </label>
+          <div class="pl__filters" role="group" aria-label="Category" data-cats></div>
+          <div class="pl__term" role="group" aria-label="Commitment term">
+            <button type="button" aria-pressed="true" data-term="annual">Annual term</button>
+            <button type="button" aria-pressed="false" data-term="monthly">Monthly term</button>
+          </div>
+        </div>
+
+        <p class="pl__meta" data-meta></p>
+
+        <div class="pl__table-wrap">
+          <table class="pl__table">
+            <thead>
+              <tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Billing</th><th scope="col" class="num">Price</th><th scope="col"><span class="sr-only">Action</span></th></tr>
+            </thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+
+        <div class="pl__empty" data-empty hidden>
+          <span class="pl__empty-icon"><Icon name="refresh-cw" size={26} /></span>
+          <h2>Our live price list is being refreshed.</h2>
+          <p class="muted">Send us the products and number of users you need, and we’ll reply with current Microsoft pricing within 24 hours.</p>
+          <div class="pl__empty-actions">
+            <a class="btn btn--primary" href="/contact/?brand=microsoft#quote">Request current prices <Icon name="arrow-right" class="arrow" /></a>
+            <button type="button" class="btn btn--outline" data-chat-trigger>Ask our assistant</button>
+          </div>
+        </div>
+
+        <p class="pl__note">
+          <Icon name="info" size={16} />
+          All prices are in US dollars (USD), per user or unit, and <strong>exclude GST / sales tax and withholding tax</strong>, which apply as per law. Final pricing and volume discounts are confirmed in your quote.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Services</p>
+        <h2>Implementation &amp; support pricing.</h2>
+        <p class="lead">Starting prices for our services. Every engagement is quoted after a short discovery call.</p>
+      </div>
+      <div class="svc-grid">
+        {solutions.map((s, i) => (
+          <a href={`/solutions/${s.slug}/`} class="svc reveal" style={`--d:${(i % 4) * 0.05}s`}>
+            <span class="icon-tile"><Icon name={s.icon} /></span>
+            <span class="svc__title">{s.title}</span>
+            <span class="svc__price">{s.price}</span>
+            {s.priceNote && <span class="svc__note">{s.priceNote}</span>}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pl {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .pl__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .pl__search {
+    flex: 1 1 280px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 1rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--slate-400);
+  }
+  .pl__search:focus-within {
+    border-color: var(--coral-400);
+    box-shadow: 0 0 0 4px rgba(236, 78, 54, 0.12);
+  }
+  .pl__search input {
+    flex: 1;
+    border: 0;
+    outline: none;
+    font: inherit;
+    padding: 0.85rem 0;
+    background: transparent;
+    color: var(--ink-900);
+  }
+  .pl__filters,
+  .pl__term {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .pl__filters :global(button),
+  .pl__term button {
+    border: 1px solid var(--line);
+    background: var(--white);
+    border-radius: var(--r-pill);
+    padding: 0.55rem 0.95rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--ink-700);
+  }
+  .pl__filters :global(button[aria-pressed='true']),
+  .pl__term button[aria-pressed='true'] {
+    background: var(--ink-900);
+    border-color: var(--ink-900);
+    color: var(--white);
+  }
+  .pl__term {
+    padding: 0.25rem;
+    border-radius: var(--r-pill);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+  }
+  .pl__term button {
+    border: 0;
+    background: transparent;
+  }
+  .pl__meta {
+    font-size: 0.88rem;
+    color: var(--fg-muted);
+    min-height: 1.4em;
+  }
+  .pl__table-wrap {
+    overflow-x: auto;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+  .pl__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .pl__table th {
+    text-align: left;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate-500);
+    font-weight: 700;
+    padding: 1rem 1.25rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .pl__table :global(td) {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  .pl__table :global(tr:last-child td) {
+    border-bottom: 0;
+  }
+  .pl__table .num,
+  .pl__table :global(td.num) {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .pl__table :global(.pl__name) {
+    font-weight: 650;
+  }
+  .pl__table :global(.pl__price) {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 1.05rem;
+  }
+  .pl__table :global(.pl__quote) {
+    color: var(--coral-600);
+    font-weight: 650;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  .pl__table-wrap:has(tbody:empty) {
+    display: none;
+  }
+  .pl__empty {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: clamp(2rem, 1.5rem + 3vw, 4rem);
+    border-radius: var(--r-xl);
+    border: 1px dashed var(--slate-300);
+    background: var(--white);
+  }
+  .pl__empty[hidden] {
+    display: none;
+  }
+  .pl__empty h2 {
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+  }
+  .pl__empty p {
+    max-width: 34rem;
+  }
+  .pl__empty-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--coral-50);
+    color: var(--coral-600);
+  }
+  .pl__empty-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .pl__note {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
+  .pl__note :global(svg) {
+    flex: none;
+    margin-top: 0.2rem;
+  }
+
+  .svc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+  .svc {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding: 1.5rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+  }
+  .svc:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .svc .icon-tile {
+    margin-bottom: 0.5rem;
+  }
+  .svc__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  .svc__price {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--coral-600);
+  }
+  .svc__note {
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
+</style>
+
+<script>
+  type Item = { name: string; category: string; term: 'annual' | 'monthly'; billing: string; price: number | null; currency: string };
+
+  const root = document.querySelector<HTMLElement>('[data-pricelist]');
+  if (root) {
+    const rows = root.querySelector<HTMLElement>('[data-rows]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const meta = root.querySelector<HTMLElement>('[data-meta]')!;
+    const cats = root.querySelector<HTMLElement>('[data-cats]')!;
+    const search = root.querySelector<HTMLInputElement>('[data-search]')!;
+    const termBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-term]'));
+
+    let items: Item[] = [];
+    let updatedLabel = '';
+    let cat = 'All';
+    let term: 'annual' | 'monthly' = 'annual';
+
+    const fmt = (v: number, c: string) => new Intl.NumberFormat('en', { style: 'currency', currency: c || 'USD', minimumFractionDigits: 2 }).format(v);
+
+    const draw = () => {
+      const q = search.value.trim().toLowerCase();
+      const list = items.filter((i) => i.term === term && (cat === 'All' || i.category === cat) && (!q || i.name.toLowerCase().includes(q)));
+      rows.replaceChildren();
+      const LIMIT = 200;
+      list.slice(0, LIMIT).forEach((i) => {
+        const tr = document.createElement('tr');
+        const cells = [
+          ['pl__name', i.name],
+          ['', i.category],
+          ['', i.billing],
+          ['num pl__price', i.price == null ? 'On request' : fmt(i.price, i.currency)],
+        ];
+        cells.forEach(([cls, text]) => {
+          const td = document.createElement('td');
+          if (cls) td.className = cls;
+          td.textContent = text;
+          tr.append(td);
+        });
+        const td = document.createElement('td');
+        td.className = 'num';
+        const a = document.createElement('a');
+        a.className = 'pl__quote';
+        a.href = `/contact/?brand=microsoft&line=${encodeURIComponent(i.name)}#quote`;
+        a.textContent = 'Quote →';
+        td.append(a);
+        tr.append(td);
+        rows.append(tr);
+      });
+      if (items.length) meta.textContent = `${list.length} of ${items.filter((i) => i.term === term).length} products${list.length > LIMIT ? ` · showing first ${LIMIT} — search to narrow down` : ""}${updatedLabel}`;
+    };
+
+    const drawCats = () => {
+      const all = ['All', ...Array.from(new Set(items.map((i) => i.category))).sort()];
+      cats.replaceChildren(
+        ...all.map((c) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = c;
+          b.setAttribute('aria-pressed', String(c === cat));
+          b.addEventListener('click', () => {
+            cat = c;
+            cats.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.textContent === c)));
+            draw();
+          });
+          return b;
+        })
+      );
+    };
+
+    termBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        term = b.dataset.term as 'annual' | 'monthly';
+        termBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        draw();
+      })
+    );
+    search.addEventListener('input', draw);
+
+    root.querySelector('[data-chat-trigger]')?.addEventListener('click', () => {
+      document.querySelector<HTMLButtonElement>('[data-chat-open]')?.click();
+    });
+
+    const showEmpty = () => {
+      empty.hidden = false;
+      root.querySelector<HTMLElement>('.pl__bar')!.hidden = true;
+      meta.hidden = true;
+    };
+
+    fetch('/api/pricing.php', { headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((data) => {
+        items = Array.isArray(data.items) ? data.items : [];
+        if (!items.length) return showEmpty();
+        if (data.updated) updatedLabel = ` · Updated ${new Date(data.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+        drawCats();
+        draw();
+      })
+      .catch(showEmpty);
+  }
+</script>

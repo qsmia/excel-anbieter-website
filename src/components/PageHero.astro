@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+
+interface Crumb { label: string; href?: string }
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  crumbs?: Crumb[];
+  accent?: string;
+  split?: boolean;
+}
+const { eyebrow, title, lead, crumbs = [], accent, split = false } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+<section class:list={['page-hero', { 'page-hero--split': split || hasAside }]} style={accent ? `--ph-accent:${accent}` : undefined}>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow--a" aria-hidden="true"></div>
+  <div class="glow glow--b" aria-hidden="true"></div>
+  <div class="container page-hero__layout">
+    <div class="page-hero__inner">
+      {crumbs.length > 0 && (
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          {crumbs.map((c) => (
+            <>
+              <span aria-hidden="true"><Icon name="chevron-right" size={14} /></span>
+              {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+            </>
+          ))}
+        </nav>
+      )}
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      {Astro.slots.has('default') && <div class="page-hero__actions"><slot /></div>}
+    </div>
+    {hasAside && <div class="page-hero__aside"><slot name="aside" /></div>}
+  </div>
+</section>
+
+<style>
+  .page-hero__layout {
+    position: relative;
+    z-index: 1;
+  }
+  .page-hero--split .page-hero__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  .page-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .page-hero .glow--a {
+    background: var(--ph-accent, var(--coral-500));
+  }
+  .breadcrumbs :global(svg) {
+    display: inline-block;
+    vertical-align: -2px;
+  }
+  @media (max-width: 960px) {
+    .page-hero--split .page-hero__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

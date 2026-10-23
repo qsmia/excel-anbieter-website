@@ -1,0 +1,361 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { solutions, brands, supportPlans, whatsappLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return solutions.map((s) => ({ params: { slug: s.slug }, props: { solution: s } }));
+}
+
+const { solution: s } = Astro.props;
+const related = brands.filter((b) => s.brands.includes(b.slug));
+const others = solutions.filter((o) => o.slug !== s.slug).slice(0, 3);
+const isSupport = s.slug === 'support';
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.title,
+  description: s.intro,
+  provider: { '@type': 'Organization', name: 'Excel Anbieter (Pvt.) Ltd' },
+  areaServed: 'PK',
+};
+---
+<Base title={s.title} description={s.short + ' ' + s.intro.slice(0, 90)} schema={[serviceSchema]}>
+  <PageHero eyebrow={s.title} title={s.heroTitle} lead={s.intro} crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: s.title }]}>
+    <a class="btn btn--primary btn--lg" href="/contact/#quote">{s.cta} <Icon name="arrow-right" class="arrow" /></a>
+    <a class="btn btn--glass btn--lg" href={whatsappLink(`Hello, I'd like to discuss ${s.title}.`)} target="_blank" rel="noopener"><Icon name="message-circle" /> WhatsApp</a>
+    <div slot="aside" class="sol-price">
+      <span class="sol-price__icon"><Icon name={s.icon} size={28} /></span>
+      <p class="sol-price__label">Pricing</p>
+      <p class="sol-price__value">{s.price}</p>
+      {s.priceNote && <p class="sol-price__note">{s.priceNote}</p>}
+      {s.timeline && <p class="sol-price__time"><Icon name="clock" size={16} /> {s.timeline}</p>}
+      <ul class="check-list sol-price__list">
+        {s.outcomes.slice(0, 3).map((o) => <li>{o}</li>)}
+      </ul>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What’s included</p>
+        <h2>Capabilities</h2>
+      </div>
+      <div class="grid grid-3">
+        {s.capabilities.map((c, i) => (
+          <article class="card card--hover cap reveal" style={`--d:${(i % 3) * 0.07}s`}>
+            <span class="icon-tile"><Icon name={c.icon} /></span>
+            <h3>{c.title}</h3>
+            <p class="muted">{c.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {isSupport && (
+    <section class="section section--paper2" id="plans">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">Plans</p>
+          <h2>Pick the cover that fits.</h2>
+          <p class="lead">Prices in US dollars (USD) per month, excluding GST / sales tax and withholding tax.</p>
+        </div>
+        <div class="plans">
+          {supportPlans.map((p, i) => (
+            <article class:list={['plan', 'reveal', { 'plan--featured': p.featured }]} style={`--d:${i * 0.08}s`}>
+              {p.featured && <span class="plan__badge">Most popular</span>}
+              <h3>{p.name}</h3>
+              <p class="plan__blurb">{p.blurb}</p>
+              <p class="plan__price"><span class="plan__cur">$</span>{p.price}<span class="plan__per">/month</span></p>
+              <ul class="check-list">
+                {p.features.map((f) => <li>{f}</li>)}
+              </ul>
+              <a class:list={['btn', p.featured ? 'btn--primary' : 'btn--outline']} href={`/contact/?plan=${p.name.toLowerCase()}#quote`}>Choose {p.name}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class:list={['section', isSupport ? '' : 'section--paper2']}>
+    <div class="container outcomes">
+      <div class="reveal">
+        <p class="eyebrow">Business outcomes</p>
+        <h2>What you can expect.</h2>
+      </div>
+      <ul class="outcomes__list">
+        {s.outcomes.map((o, i) => (
+          <li class="reveal" style={`--d:${i * 0.05}s`}><span class="outcomes__n">{String(i + 1).padStart(2, '0')}</span>{o}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section--dark">
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="container" style="position:relative">
+        <div class="section-head reveal">
+          <p class="eyebrow">Products behind this solution</p>
+          <h2>Licensed and supplied by us.</h2>
+        </div>
+        <div class="grid grid-2">
+          {related.map((b) => (
+            <a href={`/products/${b.slug}/`} class="card card--dark card--hover rel reveal" style={`--brand:${b.accent}`}>
+              <span class="rel__icon"><Icon name={b.icon} /></span>
+              <div>
+                <h3>{b.name}</h3>
+                <p>{b.tagline}</p>
+              </div>
+              <Icon name="arrow-up-right" class="rel__arrow" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow">Explore more</p>
+          <h2>Related solutions</h2>
+        </div>
+        <a class="btn btn--outline" href="/solutions/">All solutions <Icon name="arrow-right" class="arrow" /></a>
+      </div>
+      <div class="grid grid-3">
+        {others.map((o) => (
+          <a href={`/solutions/${o.slug}/`} class="card other reveal">
+            <span class="icon-tile"><Icon name={o.icon} /></span>
+            <h3>{o.title}</h3>
+            <p class="muted">{o.short}</p>
+            <span class="link-arrow">Learn more <Icon name="arrow-right" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sol-price {
+    position: relative;
+    padding: 2rem;
+    border-radius: var(--r-xl);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--slate-300);
+  }
+  .sol-price__icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: rgba(236, 78, 54, 0.14);
+    border: 1px solid rgba(236, 78, 54, 0.32);
+    color: var(--coral-400);
+    margin-bottom: 1.25rem;
+  }
+  .sol-price__label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    color: var(--slate-400);
+  }
+  .sol-price__value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 1.8rem + 1.5vw, 3rem);
+    color: var(--white);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-top: 0.3rem;
+  }
+  .sol-price__note {
+    color: var(--slate-400);
+  }
+  .sol-price__time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .sol-price__list {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.92rem;
+  }
+  .sol-price__list :global(li)::before {
+    background-color: rgba(236, 78, 54, 0.12);
+    border-color: rgba(236, 78, 54, 0.3);
+  }
+
+  .cap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .plan .check-list {
+    flex: 1;
+    margin-bottom: 0.5rem;
+  }
+  .plan--featured {
+    background: var(--ink-900);
+    color: var(--slate-300);
+    border-color: transparent;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-8px);
+  }
+  .plan--featured h3 {
+    color: var(--white);
+  }
+  .plan--featured .check-list :global(li)::before {
+    background-color: rgba(236, 78, 54, 0.12);
+    border-color: rgba(236, 78, 54, 0.3);
+  }
+  .plan__badge {
+    position: absolute;
+    top: -12px;
+    left: 2rem;
+    background: var(--coral-500);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--r-pill);
+  }
+  .plan__blurb {
+    color: var(--fg-muted);
+    font-size: 0.93rem;
+  }
+  .plan--featured .plan__blurb {
+    color: var(--slate-400);
+  }
+  .plan__price {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 3rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    padding-block: 0.5rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .plan--featured .plan__price {
+    color: var(--white);
+    border-color: var(--line-dark);
+  }
+  .plan__cur {
+    font-size: 1.4rem;
+    vertical-align: top;
+    margin-right: 0.15rem;
+  }
+  .plan__per {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--fg-muted);
+    letter-spacing: 0;
+    margin-left: 0.25rem;
+  }
+
+  .outcomes {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+  }
+  .outcomes h2 {
+    margin-top: 0.75rem;
+  }
+  .outcomes__list {
+    list-style: none;
+    display: grid;
+  }
+  .outcomes__list li {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem);
+    letter-spacing: -0.01em;
+  }
+  .outcomes__n {
+    font-size: 0.8rem;
+    color: var(--coral-500);
+    font-weight: 750;
+  }
+
+  .rel {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .rel h3 {
+    margin-bottom: 0.2rem;
+  }
+  .rel__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--brand) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+    color: color-mix(in srgb, var(--brand) 70%, white);
+    flex: none;
+  }
+  .rel :global(.rel__arrow) {
+    margin-left: auto;
+    color: var(--slate-400);
+    flex: none;
+  }
+
+  .other {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .other .link-arrow {
+    margin-top: auto;
+  }
+
+  @media (max-width: 960px) {
+    .plans,
+    .outcomes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .plan--featured {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,973 @@
+---
+import Icon from './Icon.astro';
+
+const slides = [
+  {
+    id: 'm365',
+    tab: 'Microsoft 365',
+    eyebrow: 'Microsoft 365 & Copilot',
+    title: ['Modern work,', 'powered by Microsoft.'],
+    text: 'Licences, migration, Teams, SharePoint and Copilot — set up properly and supported by one local partner.',
+    primary: { label: 'Explore Microsoft 365', href: '/solutions/microsoft-365/' },
+    g1: '#ec4e36',
+    g2: '#8b7cff',
+  },
+  {
+    id: 'dell',
+    tab: 'Dell Technologies',
+    eyebrow: 'Dell Technologies infrastructure',
+    title: ['Infrastructure that', 'carries the business.'],
+    text: 'PowerEdge servers, PowerStore storage and PowerProtect backup — sized, supplied and deployed by our engineers.',
+    primary: { label: 'Explore Dell Technologies', href: '/products/dell-technologies/' },
+    g1: '#3fa9f5',
+    g2: '#ec4e36',
+  },
+  {
+    id: 'azure',
+    tab: 'Azure cloud',
+    eyebrow: 'Azure cloud',
+    title: ['Move to Azure', 'without the guesswork.'],
+    text: 'Assessment, migration, governance and cost control for workloads of every size — planned and run by certified engineers.',
+    primary: { label: 'Plan your migration', href: '/solutions/azure/' },
+    g1: '#4c8dff',
+    g2: '#2cc7b0',
+  },
+  {
+    id: 'security',
+    tab: 'Security',
+    eyebrow: 'Microsoft security & Kaspersky',
+    title: ['Protection that', 'never clocks out.'],
+    text: 'Microsoft Defender, Sentinel, Entra ID and Kaspersky — configured, monitored and kept up to date for you.',
+    primary: { label: 'Get a security assessment', href: '/solutions/security/' },
+    g1: '#2bd18f',
+    g2: '#ec4e36',
+  },
+  {
+    id: 'devices',
+    tab: 'Business devices',
+    eyebrow: 'HP & Dell business devices',
+    title: ['Laptops and desktops,', 'ready on day one.'],
+    text: 'HP and Dell business PCs delivered enrolled in Intune and set up for Microsoft 365, so your people can start working straight away.',
+    primary: { label: 'Explore HP devices', href: '/products/hp/' },
+    g1: '#2cc7b0',
+    g2: '#f5b044',
+  },
+];
+---
+<section class="hero" data-hero aria-roledescription="carousel" aria-label="Highlights" style={`--g1:${slides[0].g1};--g2:${slides[0].g2}`}>
+  <h1 class="sr-only">Excel Anbieter — Microsoft cloud, Dell Technologies, HP and Kaspersky partner in Pakistan</h1>
+
+  <div class="hero__bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="hero__glow hero__glow--1"></div>
+    <div class="hero__glow hero__glow--2"></div>
+    <div class="hero__noise"></div>
+  </div>
+
+  <div class="container hero__stage">
+    {slides.map((s, i) => (
+      <div
+        class:list={['slide', `slide--${s.id}`, { 'is-active': i === 0 }]}
+        id={`slide-${s.id}`}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${slides.length}: ${s.tab}`}
+        aria-hidden={i === 0 ? 'false' : 'true'}
+        data-slide
+        data-g1={s.g1}
+        data-g2={s.g2}
+      >
+        <div class="slide__copy">
+          <p class="eyebrow anim" style="--d:.05s">{s.eyebrow}</p>
+          <h2 class="slide__title">
+            <span class="anim" style="--d:.12s">{s.title[0]}</span>
+            <span class="anim text-gradient" style="--d:.2s">{s.title[1]}</span>
+          </h2>
+          <p class="slide__text anim" style="--d:.3s">{s.text}</p>
+          <div class="slide__actions anim" style="--d:.4s">
+            <a class="btn btn--primary btn--lg" href={s.primary.href} tabindex={i === 0 ? undefined : -1}>{s.primary.label} <Icon name="arrow-right" class="arrow" /></a>
+            <a class="btn btn--glass btn--lg" href="/contact/#quote" tabindex={i === 0 ? undefined : -1}>Get a quote</a>
+          </div>
+        </div>
+
+        <div class="slide__art" aria-hidden="true">
+          {s.id === 'm365' && (
+            <svg viewBox="0 0 600 560" class="art">
+              <defs>
+                <linearGradient id="m-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16" /><stop offset="1" stop-color="#fff" stop-opacity=".03" /></linearGradient>
+                <linearGradient id="m-spark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb07a" /><stop offset=".45" stop-color="#ec4e36" /><stop offset="1" stop-color="#8b7cff" /></linearGradient>
+                <linearGradient id="m-bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ec4e36" /><stop offset="1" stop-color="#ff9f80" /></linearGradient>
+                <radialGradient id="m-glow"><stop offset="0" stop-color="#ec4e36" stop-opacity=".5" /><stop offset="1" stop-color="#ec4e36" stop-opacity="0" /></radialGradient>
+              </defs>
+              <circle cx="300" cy="280" r="250" fill="url(#m-glow)" opacity=".55" />
+              <g class="spin" style="--t:70s">
+                <circle cx="300" cy="280" r="228" fill="none" stroke="#fff" stroke-opacity=".12" stroke-dasharray="2 9" />
+                <circle cx="528" cy="280" r="6" fill="#ec4e36" />
+                <circle cx="72" cy="280" r="4" fill="#8b7cff" />
+              </g>
+              <g class="spin spin--rev" style="--t:50s">
+                <circle cx="300" cy="280" r="168" fill="none" stroke="#fff" stroke-opacity=".08" />
+                <circle cx="300" cy="112" r="5" fill="#fff" fill-opacity=".7" />
+              </g>
+
+              <g class="float" style="--fd:0s">
+                <rect x="138" y="128" width="324" height="276" rx="24" fill="url(#m-card)" stroke="#fff" stroke-opacity=".18" />
+                <circle cx="164" cy="154" r="5" fill="#fff" fill-opacity=".35" /><circle cx="181" cy="154" r="5" fill="#fff" fill-opacity=".2" /><circle cx="198" cy="154" r="5" fill="#fff" fill-opacity=".12" />
+                <rect x="164" y="184" width="132" height="11" rx="5.5" fill="#fff" fill-opacity=".85" />
+                <rect x="164" y="205" width="200" height="8" rx="4" fill="#fff" fill-opacity=".25" />
+                <rect x="164" y="220" width="170" height="8" rx="4" fill="#fff" fill-opacity=".18" />
+                <g class="bars">
+                  <rect x="168" y="270" width="26" height="46" rx="6" fill="url(#m-bar)" opacity=".55" />
+                  <rect x="204" y="252" width="26" height="64" rx="6" fill="url(#m-bar)" opacity=".7" />
+                  <rect x="240" y="262" width="26" height="54" rx="6" fill="url(#m-bar)" opacity=".6" />
+                  <rect x="276" y="236" width="26" height="80" rx="6" fill="url(#m-bar)" opacity=".85" />
+                  <rect x="312" y="244" width="26" height="72" rx="6" fill="url(#m-bar)" opacity=".75" />
+                  <rect x="348" y="222" width="26" height="94" rx="6" fill="url(#m-bar)" />
+                </g>
+                <rect x="160" y="338" width="280" height="44" rx="22" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".16" />
+                <path d="M184 349 l3.2 7.3 7.3 3.2 -7.3 3.2 -3.2 7.3 -3.2 -7.3 -7.3 -3.2 7.3 -3.2z" fill="url(#m-spark)" />
+                <text x="204" y="365" class="art-text" fill="#fff" fill-opacity=".75">Summarise this week’s sales…</text>
+                <rect x="408" y="350" width="2" height="20" fill="#fff" class="blink" />
+              </g>
+
+              <g class="float" style="--fd:-2s">
+                <rect x="372" y="64" width="186" height="98" rx="18" fill="#141922" fill-opacity=".85" stroke="#fff" stroke-opacity=".14" />
+                <circle cx="402" cy="96" r="14" fill="#8b7cff" /><circle cx="424" cy="96" r="14" fill="#ec4e36" stroke="#141922" stroke-width="3" /><circle cx="446" cy="96" r="14" fill="#2cc7b0" stroke="#141922" stroke-width="3" />
+                <rect x="478" y="86" width="56" height="20" rx="10" fill="#ec4e36" fill-opacity=".18" />
+                <circle cx="490" cy="96" r="4" fill="#ff6b55" class="pulse-dot" />
+                <text x="499" y="100" class="art-text art-text--sm" fill="#ffb3a6">Live</text>
+                <rect x="390" y="126" width="120" height="8" rx="4" fill="#fff" fill-opacity=".35" />
+                <rect x="390" y="141" width="80" height="7" rx="3.5" fill="#fff" fill-opacity=".18" />
+              </g>
+
+              <g class="float" style="--fd:-4s">
+                <rect x="46" y="300" width="176" height="88" rx="18" fill="#141922" fill-opacity=".85" stroke="#fff" stroke-opacity=".14" />
+                <rect x="66" y="322" width="40" height="30" rx="6" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.5" />
+                <path d="M68 325 l18 14 18 -14" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.5" stroke-linejoin="round" />
+                <circle cx="106" cy="320" r="11" fill="#ec4e36" />
+                <text x="106" y="324.5" text-anchor="middle" class="art-text art-text--xs" fill="#fff">24</text>
+                <rect x="122" y="324" width="80" height="8" rx="4" fill="#fff" fill-opacity=".4" />
+                <rect x="122" y="340" width="56" height="7" rx="3.5" fill="#fff" fill-opacity=".2" />
+                <rect x="66" y="364" width="136" height="7" rx="3.5" fill="#fff" fill-opacity=".12" />
+              </g>
+
+              <g class="float" style="--fd:-1s">
+                <rect x="84" y="150" width="136" height="42" rx="21" fill="#141922" fill-opacity=".9" stroke="#2bd18f" stroke-opacity=".45" />
+                <path d="M106 160 l9 3.5 v7 c0 6 -4 9.5 -9 11.5 c-5 -2 -9 -5.5 -9 -11.5 v-7z" fill="#2bd18f" fill-opacity=".25" stroke="#2bd18f" stroke-width="2" />
+                <text x="124" y="176" class="art-text art-text--sm" fill="#bff3dc">MFA enforced</text>
+              </g>
+
+              <g class="float" style="--fd:-3s">
+                <circle cx="474" cy="418" r="50" fill="url(#m-spark)" />
+                <circle cx="474" cy="418" r="50" fill="none" stroke="#fff" stroke-opacity=".35" />
+                <path d="M474 390 l7 16 16 7 -16 7 -7 16 -7 -16 -16 -7 16 -7z" fill="#fff" />
+                <path d="M498 392 l2.5 5.5 5.5 2.5 -5.5 2.5 -2.5 5.5 -2.5 -5.5 -5.5 -2.5 5.5 -2.5z" fill="#fff" fill-opacity=".85" />
+                <circle cx="474" cy="418" r="50" fill="none" stroke="#ec4e36" stroke-opacity=".6" class="ping" />
+              </g>
+            </svg>
+          )}
+
+          {s.id === 'dell' && (
+            <svg viewBox="0 0 600 560" class="art">
+              <defs>
+                <linearGradient id="d-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a3b" /><stop offset="1" stop-color="#121822" /></linearGradient>
+                <linearGradient id="d-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151c28" /><stop offset="1" stop-color="#0b0f16" /></linearGradient>
+                <linearGradient id="d-top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34445e" /><stop offset="1" stop-color="#26334a" /></linearGradient>
+                <radialGradient id="d-floor"><stop offset="0" stop-color="#3fa9f5" stop-opacity=".45" /><stop offset="1" stop-color="#3fa9f5" stop-opacity="0" /></radialGradient>
+                <linearGradient id="d-flow" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3fa9f5" stop-opacity="0" /><stop offset=".5" stop-color="#3fa9f5" /><stop offset="1" stop-color="#ec4e36" /></linearGradient>
+              </defs>
+              <ellipse cx="320" cy="500" rx="260" ry="70" fill="url(#d-floor)" />
+              <g stroke="#3fa9f5" stroke-opacity=".14" fill="none">
+                <path d="M60 470 L320 320 L580 470 L320 620z" />
+                <path d="M125 507 L385 357" /><path d="M190 545 L450 395" /><path d="M255 582 L515 432" />
+                <path d="M125 432 L385 582" /><path d="M190 395 L450 545" /><path d="M255 357 L515 507" />
+              </g>
+
+              <!-- rack -->
+              <polygon points="150,168 297,253 297,531 150,446" fill="url(#d-front)" stroke="#fff" stroke-opacity=".12" />
+              <polygon points="297,253 401,193 401,471 297,531" fill="url(#d-side)" stroke="#fff" stroke-opacity=".08" />
+              <polygon points="150,168 254,108 401,193 297,253" fill="url(#d-top)" stroke="#fff" stroke-opacity=".14" />
+              <g transform="matrix(0.866 0.5 0 1 150 168)">
+                {[0, 1, 2, 3, 4, 5].map((u) => (
+                  <g>
+                    <rect x="12" y={14 + u * 43} width="146" height="35" rx="4" fill="#0a0e15" stroke="#fff" stroke-opacity=".1" />
+                    <circle cx="24" cy={31 + u * 43} r="3.2" fill="#3fa9f5" class="led" style={`--ld:${(u * 0.37) % 1.6}s`} />
+                    <circle cx="35" cy={31 + u * 43} r="3.2" fill="#2bd18f" class="led" style={`--ld:${(u * 0.61 + 0.4) % 1.6}s`} />
+                    {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((v) => (
+                      <rect x={56 + v * 10} y={22 + u * 43} width="5" height="18" rx="2" fill="#fff" fill-opacity=".07" />
+                    ))}
+                    <rect x="148" y={22 + u * 43} width="4" height="18" rx="2" fill="#fff" fill-opacity=".18" />
+                  </g>
+                ))}
+              </g>
+
+              <!-- storage array -->
+              <polygon points="392,332 488,387 488,481 392,426" fill="url(#d-front)" stroke="#fff" stroke-opacity=".14" />
+              <polygon points="488,387 556,348 556,442 488,481" fill="url(#d-side)" stroke="#fff" stroke-opacity=".08" />
+              <polygon points="392,332 460,293 556,348 488,387" fill="url(#d-top)" stroke="#fff" stroke-opacity=".16" />
+              <g transform="matrix(0.866 0.5 0 1 392 332)">
+                {[0, 1, 2, 3, 4, 5, 6, 7].map((v) => (
+                  <g>
+                    <rect x={10 + v * 12.5} y="14" width="9" height="66" rx="2" fill="#0a0e15" stroke="#fff" stroke-opacity=".1" />
+                    <circle cx={14.5 + v * 12.5} cy="22" r="2" fill="#3fa9f5" class="led" style={`--ld:${(v * 0.29) % 1.4}s`} />
+                  </g>
+                ))}
+              </g>
+
+              <!-- data flows -->
+              <path d="M276 132 C 300 60, 430 40, 470 92" fill="none" stroke="url(#d-flow)" stroke-width="2.5" class="flow" />
+              <path d="M470 300 C 500 230, 500 160, 478 116" fill="none" stroke="url(#d-flow)" stroke-width="2" class="flow" style="--fl:-1.2s" />
+              <g class="float" style="--fd:-1s">
+                <circle cx="478" cy="98" r="26" fill="#121822" stroke="#3fa9f5" stroke-opacity=".6" />
+                <path d="M466 104 h22 a7 7 0 0 0 -1 -14 a10 10 0 0 0 -19 3 a6 6 0 0 0 -2 11z" fill="none" stroke="#9fd3ff" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="478" cy="98" r="26" fill="none" stroke="#3fa9f5" class="ping" />
+              </g>
+
+              <g class="float" style="--fd:-2.5s">
+                <rect x="40" y="226" width="150" height="40" rx="20" fill="#121822" fill-opacity=".92" stroke="#3fa9f5" stroke-opacity=".4" />
+                <circle cx="62" cy="246" r="5" fill="#3fa9f5" />
+                <text x="76" y="251" class="art-text art-text--sm" fill="#cfe8ff">PowerEdge</text>
+              </g>
+              <g class="float" style="--fd:-4s">
+                <rect x="432" y="490" width="140" height="40" rx="20" fill="#121822" fill-opacity=".92" stroke="#2bd18f" stroke-opacity=".4" />
+                <circle cx="454" cy="510" r="5" fill="#2bd18f" />
+                <text x="468" y="515" class="art-text art-text--sm" fill="#c8f5e2">PowerStore</text>
+              </g>
+              <g class="float" style="--fd:-0.5s">
+                <rect x="326" y="18" width="128" height="40" rx="20" fill="#121822" fill-opacity=".92" stroke="#ec4e36" stroke-opacity=".45" />
+                <circle cx="348" cy="38" r="5" fill="#ec4e36" />
+                <text x="362" y="43" class="art-text art-text--sm" fill="#ffd2c9">Hybrid ready</text>
+              </g>
+            </svg>
+          )}
+
+          {s.id === 'azure' && (
+            <svg viewBox="0 0 600 560" class="art">
+              <defs>
+                <radialGradient id="a-globe" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#2a4f9c" stop-opacity=".9" /><stop offset=".55" stop-color="#132447" stop-opacity=".9" /><stop offset="1" stop-color="#0b0d12" stop-opacity=".4" /></radialGradient>
+                <radialGradient id="a-halo"><stop offset=".6" stop-color="#4c8dff" stop-opacity="0" /><stop offset=".8" stop-color="#4c8dff" stop-opacity=".25" /><stop offset="1" stop-color="#4c8dff" stop-opacity="0" /></radialGradient>
+                <linearGradient id="a-arc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2cc7b0" /><stop offset="1" stop-color="#4c8dff" /></linearGradient>
+                <clipPath id="a-clip"><circle cx="300" cy="285" r="190" /></clipPath>
+              </defs>
+              <circle cx="300" cy="285" r="250" fill="url(#a-halo)" />
+              <circle cx="300" cy="285" r="190" fill="url(#a-globe)" stroke="#9cc2ff" stroke-opacity=".3" />
+              <g clip-path="url(#a-clip)" fill="none" stroke="#9cc2ff" stroke-opacity=".14">
+                <g class="globe-spin">
+                  <ellipse cx="300" cy="285" rx="190" ry="190" />
+                  <ellipse cx="300" cy="285" rx="150" ry="190" />
+                  <ellipse cx="300" cy="285" rx="100" ry="190" />
+                  <ellipse cx="300" cy="285" rx="45" ry="190" />
+                </g>
+                <ellipse cx="300" cy="285" rx="190" ry="26" />
+                <ellipse cx="300" cy="205" rx="172" ry="22" />
+                <ellipse cx="300" cy="365" rx="172" ry="22" />
+                <ellipse cx="300" cy="140" rx="120" ry="15" />
+                <ellipse cx="300" cy="430" rx="120" ry="15" />
+              </g>
+              <g fill="none" stroke="url(#a-arc)" stroke-width="2.5" stroke-linecap="round">
+                <path d="M205 232 Q 280 120 370 205" class="flow" />
+                <path d="M370 205 Q 470 290 392 340" class="flow" style="--fl:-.8s" />
+                <path d="M392 340 Q 320 440 248 360" class="flow" style="--fl:-1.6s" />
+                <path d="M248 360 Q 150 300 205 232" class="flow" style="--fl:-2.2s" />
+                <path d="M300 280 Q 340 230 370 205" class="flow" style="--fl:-.4s" />
+              </g>
+              {[[205, 232, '#2cc7b0'], [370, 205, '#4c8dff'], [392, 340, '#8b7cff'], [248, 360, '#2cc7b0'], [300, 280, '#ec4e36']].map(([x, y, c], i) => (
+                <g>
+                  <circle cx={x} cy={y} r="14" fill={c as string} fill-opacity=".18" class="ping" style={`--pd:${i * 0.5}s`} />
+                  <circle cx={x} cy={y} r="6.5" fill={c as string} stroke="#0b0d12" stroke-width="2" />
+                </g>
+              ))}
+
+              <g class="float" style="--fd:-1s">
+                <rect x="388" y="58" width="186" height="96" rx="18" fill="#121722" fill-opacity=".9" stroke="#fff" stroke-opacity=".14" />
+                <text x="408" y="88" class="art-text art-text--sm" fill="#cfe0ff">Migration</text>
+                <text x="554" y="88" text-anchor="end" class="art-text art-text--sm" fill="#7ee6d6">Complete</text>
+                <rect x="408" y="102" width="146" height="8" rx="4" fill="#fff" fill-opacity=".1" />
+                <rect x="408" y="102" width="146" height="8" rx="4" fill="url(#a-arc)" class="grow" />
+                <rect x="408" y="124" width="90" height="7" rx="3.5" fill="#fff" fill-opacity=".2" />
+              </g>
+              <g class="float" style="--fd:-3s">
+                <rect x="28" y="388" width="176" height="104" rx="18" fill="#121722" fill-opacity=".9" stroke="#fff" stroke-opacity=".14" />
+                {['Assessed', 'Migrated', 'Optimised'].map((t, i) => (
+                  <g>
+                    <circle cx="52" cy={418 + i * 27} r="8" fill="#2cc7b0" fill-opacity=".2" stroke="#2cc7b0" stroke-width="1.5" />
+                    <path d={`M48.5 ${418 + i * 27} l2.5 2.5 4.5 -5`} fill="none" stroke="#7ee6d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    <text x="68" y={423 + i * 27} class="art-text art-text--sm" fill="#dbe7ff">{t}</text>
+                  </g>
+                ))}
+              </g>
+              <g class="float" style="--fd:-2s">
+                <rect x="34" y="88" width="146" height="40" rx="20" fill="#121722" fill-opacity=".92" stroke="#4c8dff" stroke-opacity=".45" />
+                <path d="M54 113 h16 a5 5 0 0 0 -.7 -10 a7.5 7.5 0 0 0 -14.3 2.2 a4.2 4.2 0 0 0 -1 7.8z" fill="none" stroke="#9cc2ff" stroke-width="1.8" stroke-linejoin="round" />
+                <text x="80" y="113" class="art-text art-text--sm" fill="#cfe0ff">Backup on</text>
+              </g>
+            </svg>
+          )}
+
+          {s.id === 'security' && (
+            <svg viewBox="0 0 600 560" class="art">
+              <defs>
+                <linearGradient id="s-sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2bd18f" stop-opacity="0" /><stop offset="1" stop-color="#2bd18f" stop-opacity=".45" /></linearGradient>
+                <linearGradient id="s-shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48e3a6" /><stop offset="1" stop-color="#1c8f9e" /></linearGradient>
+                <radialGradient id="s-glow"><stop offset="0" stop-color="#2bd18f" stop-opacity=".45" /><stop offset="1" stop-color="#2bd18f" stop-opacity="0" /></radialGradient>
+              </defs>
+              <circle cx="300" cy="285" r="240" fill="url(#s-glow)" opacity=".5" />
+              <g fill="none" stroke="#2bd18f">
+                <circle cx="300" cy="285" r="230" stroke-opacity=".1" />
+                <circle cx="300" cy="285" r="175" stroke-opacity=".14" stroke-dasharray="3 7" />
+                <circle cx="300" cy="285" r="120" stroke-opacity=".18" />
+                <circle cx="300" cy="285" r="65" stroke-opacity=".22" />
+                <path d="M70 285 H530 M300 55 V515" stroke-opacity=".08" />
+              </g>
+              <g class="sweep">
+                <path d="M300 285 L300 55 A230 230 0 0 1 462.6 122.4 Z" fill="url(#s-sweep)" />
+                <path d="M300 285 L462.6 122.4" stroke="#2bd18f" stroke-opacity=".8" stroke-width="2" />
+              </g>
+              {[[150, 160, 0], [470, 220, 1.1], [420, 430, 2.2], [170, 400, 3.3], [380, 110, 1.7]].map(([x, y, d]) => (
+                <g class="threat" style={`--td:${d}s`}>
+                  <circle cx={x} cy={y} r="16" class="threat__ring" />
+                  <circle cx={x} cy={y} r="6" class="threat__dot" />
+                </g>
+              ))}
+              <circle cx="300" cy="285" r="78" fill="#0b0d12" fill-opacity=".75" />
+              <g class="float" style="--fd:0s">
+                <path d="M300 222 l52 20 v40 c0 34 -23 56 -52 68 c-29 -12 -52 -34 -52 -68 v-40z" fill="url(#s-shield)" />
+                <path d="M300 222 l52 20 v40 c0 34 -23 56 -52 68 c-29 -12 -52 -34 -52 -68 v-40z" fill="none" stroke="#fff" stroke-opacity=".35" />
+                <path d="M278 286 l15 15 30 -32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <g class="float" style="--fd:-1.5s">
+                <rect x="388" y="40" width="178" height="44" rx="22" fill="#111720" fill-opacity=".92" stroke="#ec4e36" stroke-opacity=".5" />
+                <circle cx="412" cy="62" r="9" fill="#ec4e36" fill-opacity=".2" stroke="#ec4e36" stroke-width="1.5" />
+                <path d="M408 58 l8 8 m0 -8 l-8 8" stroke="#ff8f7d" stroke-width="2" stroke-linecap="round" />
+                <text x="430" y="67" class="art-text art-text--sm" fill="#ffd2c9">Threat blocked</text>
+              </g>
+              <g class="float" style="--fd:-3s">
+                <rect x="28" y="246" width="164" height="44" rx="22" fill="#111720" fill-opacity=".92" stroke="#2bd18f" stroke-opacity=".45" />
+                <rect x="46" y="259" width="16" height="18" rx="4" fill="none" stroke="#7ff0c2" stroke-width="2" />
+                <path d="M49 259 v-4 a5 5 0 0 1 10 0 v4" fill="none" stroke="#7ff0c2" stroke-width="2" />
+                <text x="72" y="273" class="art-text art-text--sm" fill="#c8f5e2">MFA enforced</text>
+              </g>
+              <g class="float" style="--fd:-2s">
+                <rect x="372" y="470" width="196" height="48" rx="16" fill="#111720" fill-opacity=".92" stroke="#fff" stroke-opacity=".14" />
+                <rect x="392" y="486" width="22" height="16" rx="3" fill="none" stroke="#9fd3ff" stroke-width="2" />
+                <path d="M388 506 h30" stroke="#9fd3ff" stroke-width="2" stroke-linecap="round" />
+                <text x="428" y="499" class="art-text art-text--sm" fill="#dbe7ff">All endpoints safe</text>
+              </g>
+            </svg>
+          )}
+
+          {s.id === 'devices' && (
+            <svg viewBox="0 0 600 560" class="art">
+              <defs>
+                <linearGradient id="v-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173b4a" /><stop offset=".5" stop-color="#14263a" /><stop offset="1" stop-color="#2a1d36" /></linearGradient>
+                <linearGradient id="v-wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2cc7b0" stop-opacity=".8" /><stop offset="1" stop-color="#f5b044" stop-opacity=".7" /></linearGradient>
+                <linearGradient id="v-base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4252" /><stop offset="1" stop-color="#1c212b" /></linearGradient>
+                <radialGradient id="v-glow"><stop offset="0" stop-color="#2cc7b0" stop-opacity=".45" /><stop offset="1" stop-color="#2cc7b0" stop-opacity="0" /></radialGradient>
+                <clipPath id="v-clip"><rect x="146" y="176" width="308" height="190" rx="8" /></clipPath>
+              </defs>
+              <ellipse cx="300" cy="420" rx="280" ry="110" fill="url(#v-glow)" />
+
+              <!-- monitor behind -->
+              <g class="float" style="--fd:-2s" opacity=".9">
+                <rect x="40" y="92" width="210" height="136" rx="10" fill="#0e131b" stroke="#fff" stroke-opacity=".16" />
+                <rect x="50" y="102" width="190" height="116" rx="5" fill="url(#v-screen)" />
+                <path d="M50 190 C 100 150, 160 210, 240 160 V218 H50z" fill="url(#v-wave)" opacity=".35" />
+                <rect x="132" y="228" width="26" height="22" fill="#1c212b" />
+                <rect x="104" y="250" width="82" height="7" rx="3.5" fill="#2a303c" />
+              </g>
+
+              <!-- laptop -->
+              <g class="float" style="--fd:0s">
+                <rect x="132" y="162" width="336" height="218" rx="16" fill="#0e131b" stroke="#fff" stroke-opacity=".2" />
+                <rect x="146" y="176" width="308" height="190" rx="8" fill="url(#v-screen)" />
+                <g clip-path="url(#v-clip)">
+                  <path d="M146 320 C 220 260, 300 360, 454 280 V366 H146z" fill="url(#v-wave)" opacity=".45" />
+                  <path d="M146 342 C 250 300, 330 380, 454 320 V366 H146z" fill="url(#v-wave)" opacity=".3" />
+                </g>
+                <rect x="206" y="206" width="188" height="112" rx="14" fill="#0b0f16" fill-opacity=".82" stroke="#fff" stroke-opacity=".16" />
+                <text x="226" y="236" class="art-text art-text--sm" fill="#e6f7f4">Setting up your device</text>
+                <rect x="226" y="252" width="148" height="7" rx="3.5" fill="#fff" fill-opacity=".1" />
+                <rect x="226" y="252" width="148" height="7" rx="3.5" fill="url(#v-wave)" class="grow grow--loop" />
+                {['Policies applied', 'Apps installed'].map((t, i) => (
+                  <g>
+                    <circle cx="232" cy={279 + i * 20} r="5.5" fill="#2cc7b0" fill-opacity=".25" stroke="#2cc7b0" stroke-width="1.2" />
+                    <path d={`M229.5 ${279 + i * 20} l1.8 1.8 3.2 -3.5`} fill="none" stroke="#9af0e2" stroke-width="1.5" stroke-linecap="round" />
+                    <text x="244" y={283 + i * 20} class="art-text art-text--xs" fill="#cfe9e5">{t}</text>
+                  </g>
+                ))}
+                <path d="M92 382 H508 L488 404 H112 Z" fill="url(#v-base)" stroke="#fff" stroke-opacity=".12" />
+                <rect x="268" y="382" width="64" height="6" rx="3" fill="#0e131b" />
+              </g>
+
+              <!-- phone -->
+              <g class="float" style="--fd:-3.5s">
+                <rect x="470" y="214" width="92" height="170" rx="16" fill="#0e131b" stroke="#fff" stroke-opacity=".2" />
+                <rect x="478" y="224" width="76" height="150" rx="10" fill="url(#v-screen)" />
+                <rect x="500" y="230" width="32" height="5" rx="2.5" fill="#0e131b" />
+                {[0, 1, 2, 3, 4, 5].map((k) => (
+                  <rect x={488 + (k % 3) * 20} y={252 + Math.floor(k / 3) * 22} width="14" height="14" rx="4" fill="#fff" fill-opacity={0.12 + (k % 3) * 0.08} />
+                ))}
+                <rect x="488" y="310" width="56" height="7" rx="3.5" fill="#fff" fill-opacity=".25" />
+              </g>
+
+              <g class="float" style="--fd:-1s">
+                <rect x="352" y="70" width="190" height="44" rx="22" fill="#0f141c" fill-opacity=".92" stroke="#2cc7b0" stroke-opacity=".5" />
+                <circle cx="376" cy="92" r="9" fill="#2cc7b0" fill-opacity=".2" stroke="#2cc7b0" stroke-width="1.5" />
+                <path d="M372 92 l3 3 5.5 -6" fill="none" stroke="#9af0e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="394" y="97" class="art-text art-text--sm" fill="#d4f5ef">Enrolled in Intune</text>
+              </g>
+              <g class="float" style="--fd:-2.8s">
+                <rect x="40" y="430" width="168" height="44" rx="22" fill="#0f141c" fill-opacity=".92" stroke="#f5b044" stroke-opacity=".5" />
+                <rect x="60" y="443" width="20" height="18" rx="3" fill="none" stroke="#ffd48a" stroke-width="2" />
+                <path d="M60 450 h20 M70 443 v7" stroke="#ffd48a" stroke-width="2" />
+                <text x="90" y="457" class="art-text art-text--sm" fill="#ffe7bf">Delivered ready</text>
+              </g>
+            </svg>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="container hero__nav">
+    <div class="hero__tabs" role="tablist" aria-label="Choose a slide">
+      {slides.map((s, i) => (
+        <button
+          class="hero__tab"
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`slide-${s.id}`}
+          data-tab={i}
+        >
+          <span class="hero__tab-num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="hero__tab-label">{s.tab}</span>
+          <span class="hero__tab-bar"><i></i></span>
+        </button>
+      ))}
+    </div>
+    <div class="hero__ctrls">
+      <button class="hero__ctrl" data-prev aria-label="Previous slide"><Icon name="arrow-left" size={18} /></button>
+      <button class="hero__ctrl" data-toggle aria-label="Pause slideshow">
+        <span class="hero__ico-pause"><Icon name="pause" size={18} /></span>
+        <span class="hero__ico-play"><Icon name="play" size={18} /></span>
+      </button>
+      <button class="hero__ctrl" data-next aria-label="Next slide"><Icon name="arrow-right" size={18} /></button>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--ink-900);
+    color: var(--slate-300);
+    min-height: clamp(720px, 100svh, 960px);
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--header-h) + var(--topbar-h));
+  }
+
+  /* Background */
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    transition: background-color 1.4s var(--ease-in-out);
+  }
+  .hero__glow--1 {
+    width: 46vw;
+    height: 46vw;
+    max-width: 720px;
+    max-height: 720px;
+    right: -8vw;
+    top: 4%;
+    background: var(--g1);
+    opacity: 0.28;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .hero__glow--2 {
+    width: 36vw;
+    height: 36vw;
+    max-width: 560px;
+    max-height: 560px;
+    left: -12vw;
+    bottom: -18%;
+    background: var(--g2);
+    opacity: 0.16;
+    animation: drift 22s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-4%, 6%, 0) scale(1.08); }
+  }
+  .hero__noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Stage */
+  .hero__stage {
+    flex: 1;
+    display: grid;
+    align-items: center;
+    position: relative;
+  }
+  .slide {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+    padding-block: clamp(2rem, 1rem + 3vw, 3.5rem);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out), visibility 0s linear 0.6s;
+  }
+  .slide.is-active {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.6s var(--ease-out), visibility 0s;
+    z-index: 1;
+  }
+  .slide__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
+    max-width: 38rem;
+  }
+  .slide__title {
+    font-size: var(--fs-display);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    color: var(--white);
+  }
+  .slide__title span {
+    display: block;
+  }
+  .slide__text {
+    font-size: var(--fs-lead);
+    color: var(--slate-300);
+    max-width: 33rem;
+    line-height: 1.6;
+  }
+  .slide__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+  .slide__art {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    justify-self: end;
+  }
+  .art {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .art-text {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .art-text--sm { font-size: 13px; }
+  .art-text--xs { font-size: 11px; font-weight: 700; }
+
+  /* Slide entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    .slide .anim {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+    .slide.is-active .anim {
+      animation: heroUp 1s var(--ease-out) both;
+      animation-delay: var(--d, 0s);
+    }
+    .slide .slide__art {
+      opacity: 0;
+      transform: scale(0.94) translateY(16px);
+    }
+    .slide.is-active .slide__art {
+      animation: artIn 1.2s var(--ease-out) 0.1s both;
+    }
+  }
+  @keyframes heroUp {
+    from { opacity: 0; transform: translateY(26px); filter: blur(4px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @keyframes artIn {
+    from { opacity: 0; transform: scale(0.94) translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Graphic motion */
+  .art .float {
+    animation: floatY 7s ease-in-out infinite;
+    animation-delay: var(--fd, 0s);
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .art .spin {
+    transform-box: view-box;
+    transform-origin: 300px 280px;
+    animation: spin var(--t, 60s) linear infinite;
+  }
+  .art .spin--rev {
+    animation-direction: reverse;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .art .blink {
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  .art .ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ping 2.6s var(--ease-out) infinite;
+    animation-delay: var(--pd, 0s);
+  }
+  @keyframes ping {
+    0% { transform: scale(0.8); opacity: 0.9; }
+    80%, 100% { transform: scale(1.9); opacity: 0; }
+  }
+  .art .pulse-dot {
+    animation: blink 1.6s ease-in-out infinite;
+  }
+  .art .led {
+    animation: led 1.6s steps(2) infinite;
+    animation-delay: var(--ld, 0s);
+  }
+  @keyframes led {
+    50% { opacity: 0.25; }
+  }
+  .art .flow {
+    stroke-dasharray: 6 10;
+    animation: flow 1.4s linear infinite;
+    animation-delay: var(--fl, 0s);
+  }
+  @keyframes flow {
+    to { stroke-dashoffset: -32; }
+  }
+  .art .grow {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: grow 2.4s var(--ease-out) both;
+  }
+  .art .grow--loop {
+    animation: growLoop 4.5s var(--ease-in-out) infinite;
+  }
+  @keyframes grow {
+    from { transform: scaleX(0); }
+  }
+  @keyframes growLoop {
+    0% { transform: scaleX(0.05); }
+    70%, 100% { transform: scaleX(1); }
+  }
+  .art .globe-spin ellipse {
+    transform-box: view-box;
+    transform-origin: 300px 285px;
+    animation: globe 9s linear infinite;
+  }
+  .art .globe-spin ellipse:nth-child(2) { animation-delay: -2.25s; }
+  .art .globe-spin ellipse:nth-child(3) { animation-delay: -4.5s; }
+  .art .globe-spin ellipse:nth-child(4) { animation-delay: -6.75s; }
+  @keyframes globe {
+    0% { transform: scaleX(1); }
+    50% { transform: scaleX(0.05); }
+    100% { transform: scaleX(1); }
+  }
+  .art .sweep {
+    transform-box: view-box;
+    transform-origin: 300px 285px;
+    animation: spin 5s linear infinite;
+  }
+  .art .bars rect {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: barUp 3.6s var(--ease-in-out) infinite alternate;
+  }
+  .art .bars rect:nth-child(2n) { animation-delay: -1.2s; }
+  .art .bars rect:nth-child(3n) { animation-delay: -2.1s; }
+  @keyframes barUp {
+    from { transform: scaleY(0.7); }
+    to { transform: scaleY(1); }
+  }
+  .art .threat__ring {
+    fill: none;
+    stroke: #ec4e36;
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: threatRing 5s ease-out infinite;
+    animation-delay: var(--td);
+  }
+  .art .threat__dot {
+    fill: #ec4e36;
+    animation: threatDot 5s ease-out infinite;
+    animation-delay: var(--td);
+  }
+  @keyframes threatRing {
+    0% { transform: scale(0.6); opacity: 0; stroke: #ec4e36; }
+    10% { opacity: 1; }
+    40% { transform: scale(1.4); opacity: 0.8; stroke: #ec4e36; }
+    55% { stroke: #2bd18f; transform: scale(1); opacity: 0.9; }
+    90%, 100% { opacity: 0; stroke: #2bd18f; }
+  }
+  @keyframes threatDot {
+    0% { opacity: 0; fill: #ec4e36; }
+    10%, 45% { opacity: 1; fill: #ec4e36; }
+    55% { fill: #2bd18f; opacity: 1; }
+    90%, 100% { opacity: 0; fill: #2bd18f; }
+  }
+
+  /* Bottom navigation */
+  .hero__nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+    position: relative;
+    z-index: 2;
+  }
+  .hero__tabs {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .hero__tab {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 0.6rem;
+    row-gap: 0.7rem;
+    align-items: baseline;
+    padding: 0.4rem 0 0;
+    border: 0;
+    background: none;
+    color: var(--slate-400);
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.3s;
+  }
+  .hero__tab:hover,
+  .hero__tab[aria-selected='true'] {
+    color: var(--white);
+  }
+  .hero__tab-num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--coral-400);
+    opacity: 0.8;
+  }
+  .hero__tab-label {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero__tab-bar {
+    grid-column: 1 / -1;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    order: -1;
+  }
+  .hero__tab-bar i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--coral-500), var(--coral-300));
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+  }
+  .hero__tab[aria-selected='true'] .hero__tab-bar i {
+    transform: scaleX(var(--p, 0));
+  }
+  .hero__tab[aria-selected='false'] .hero__tab-bar i {
+    transform: scaleX(0);
+  }
+  .hero__ctrls {
+    display: flex;
+    gap: 0.5rem;
+    flex: none;
+  }
+  .hero__ctrl {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--white);
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .hero__ctrl:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .hero__ico-play {
+    display: none;
+  }
+  .hero.is-paused .hero__ico-play {
+    display: block;
+  }
+  .hero.is-paused .hero__ico-pause {
+    display: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .slide {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 0.5rem;
+      padding-top: 2.5rem;
+    }
+    .slide__art {
+      order: -1;
+      justify-self: center;
+      max-width: 440px;
+      margin-bottom: -1rem;
+    }
+    .hero__tab-label {
+      display: none;
+    }
+    .hero__tabs {
+      gap: 0.5rem;
+    }
+    .hero__tab {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero__tab-num {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      min-height: 0;
+    }
+    .slide__art {
+      max-width: 340px;
+    }
+    .slide__actions .btn {
+      flex: 1 1 auto;
+    }
+    .hero__ctrl[data-prev],
+    .hero__ctrl[data-next] {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const slides = Array.from(hero.querySelectorAll<HTMLElement>('[data-slide]'));
+    const tabs = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+    const toggle = hero.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const DURATION = 7000;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let index = 0;
+    let elapsed = 0;
+    let last = performance.now();
+    let userPaused = reduced;
+    let hoverPaused = false;
+    let raf = 0;
+
+    const show = (i: number) => {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === index;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', String(!on));
+        s.querySelectorAll<HTMLElement>('a, button').forEach((el) => (on ? el.removeAttribute('tabindex') : (el.tabIndex = -1)));
+      });
+      tabs.forEach((t, k) => {
+        t.setAttribute('aria-selected', String(k === index));
+        t.style.setProperty('--p', '0');
+      });
+      hero.style.setProperty('--g1', slides[index].dataset.g1 || '');
+      hero.style.setProperty('--g2', slides[index].dataset.g2 || '');
+      elapsed = 0;
+    };
+
+    const tick = (now: number) => {
+      const dt = now - last;
+      last = now;
+      if (!userPaused && !hoverPaused && !document.hidden) {
+        elapsed += dt;
+        tabs[index].style.setProperty('--p', String(Math.min(elapsed / DURATION, 1)));
+        if (elapsed >= DURATION) show(index + 1);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    const setPaused = (p: boolean) => {
+      userPaused = p;
+      hero.classList.toggle('is-paused', p);
+      toggle.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
+    };
+
+    tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+    hero.querySelector('[data-prev]')!.addEventListener('click', () => show(index - 1));
+    hero.querySelector('[data-next]')!.addEventListener('click', () => show(index + 1));
+    toggle.addEventListener('click', () => setPaused(!userPaused));
+
+    const stage = hero.querySelector<HTMLElement>('.hero__stage')!;
+    stage.addEventListener('mouseenter', () => (hoverPaused = true));
+    stage.addEventListener('mouseleave', () => (hoverPaused = false));
+    stage.addEventListener('focusin', () => (hoverPaused = true));
+    stage.addEventListener('focusout', () => (hoverPaused = false));
+
+    hero.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'ArrowLeft') show(index - 1);
+    });
+
+    // Swipe
+    let startX = 0;
+    let startY = 0;
+    stage.addEventListener('pointerdown', (e) => {
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+    stage.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(index + (dx < 0 ? 1 : -1));
+    });
+
+    setPaused(userPaused);
+    show(0);
+    raf = requestAnimationFrame(tick);
+  }
+</script>

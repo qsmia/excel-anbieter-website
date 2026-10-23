@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+public/api/config.php
+public/api/storage/*
+!public/api/storage/.htaccess
+excelanbieter-site.zip
+deploy/
+.claude/settings.local.json

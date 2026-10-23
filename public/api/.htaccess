@@ -1,0 +1,9 @@
+Options -Indexes
+
+# Secrets and internals are never served.
+<FilesMatch "^(config\.php|config\.sample\.php)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(md|json|jsonl|log)$">
+  Require all denied
+</FilesMatch>

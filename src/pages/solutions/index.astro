@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { solutions } from '../../data/site';
+---
+<Base title="Solutions" description="Microsoft 365, Azure, Dynamics 365, Power BI, security, Power Platform and managed support — delivered by Excel Anbieter.">
+  <PageHero
+    eyebrow="Solutions"
+    title="Microsoft solutions, delivered end to end."
+    lead="From email migration to full Azure environments, every solution comes with the licences, the engineering and the support to make it work."
+    crumbs={[{ label: 'Solutions' }]}
+  >
+    <a class="btn btn--primary btn--lg" href="/contact/#quote">Get free consultation <Icon name="arrow-right" class="arrow" /></a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container list">
+      {solutions.map((s, i) => (
+        <a href={`/solutions/${s.slug}/`} class="row reveal" style={`--d:${(i % 2) * 0.05}s`}>
+          <span class="row__n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="icon-tile"><Icon name={s.icon} /></span>
+          <span class="row__main">
+            <span class="row__title">{s.title}</span>
+            <span class="row__text">{s.short}</span>
+          </span>
+          <span class="row__price">{s.price}{s.priceNote && <small>{s.priceNote}</small>}</span>
+          <span class="row__go"><Icon name="arrow-right" size={20} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 40px 52px minmax(0, 1fr) 190px 48px;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.75rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.3s, padding 0.4s var(--ease-out);
+  }
+  .row:hover {
+    background: var(--white);
+    padding-inline: 1.25rem;
+  }
+  .row__n {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 0.85rem;
+    color: var(--coral-500);
+  }
+  .row__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .row__title {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem);
+    letter-spacing: -0.02em;
+  }
+  .row__text {
+    color: var(--fg-muted);
+  }
+  .row__price {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-display);
+    font-weight: 750;
+  }
+  .row__price small {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+  .row__go {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .row:hover .row__go {
+    background: var(--coral-500);
+    border-color: var(--coral-500);
+    color: var(--white);
+  }
+  @media (max-width: 860px) {
+    .row {
+      grid-template-columns: 52px minmax(0, 1fr) 40px;
+      gap: 1rem;
+    }
+    .row__n,
+    .row__price {
+      display: none;
+    }
+    .row__go {
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>

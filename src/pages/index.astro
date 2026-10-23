@@ -1,0 +1,891 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import Icon from '../components/Icon.astro';
+import { brands, solutions, stats, industries, faqs, company } from '../data/site';
+
+const featured = solutions.filter((s) => s.slug !== 'support');
+const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+const steps = [
+  { n: '01', title: 'Assess', text: 'We review your current setup, licences and goals, and agree what success looks like.', icon: 'scan-search' },
+  { n: '02', title: 'Propose', text: 'One clear proposal covering licences, hardware, services and timeline — no surprises.', icon: 'file-text' },
+  { n: '03', title: 'Deploy', text: 'Certified engineers migrate, configure and secure everything with minimal downtime.', icon: 'rocket' },
+  { n: '04', title: 'Support', text: 'Help desk, health checks and renewal tracking keep everything running afterwards.', icon: 'life-buoy' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title={company.short}
+  description="Excel Anbieter is a Microsoft cloud partner in Pakistan supplying and deploying Microsoft 365, Azure, Dynamics 365, Dell Technologies, HP and Kaspersky — with local support and renewals handled for you."
+  schema={[faqSchema]}
+>
+  <HeroSlider />
+
+  <!-- Partner strip -->
+  <section class="strip" aria-label="Brands we work with">
+    <div class="container strip__inner">
+      <p class="strip__label">Licensed, supplied and supported by one team</p>
+      <ul class="strip__brands">
+        {brands.map((b) => (
+          <li><a href={`/products/${b.slug}/`} style={`--brand:${b.accent}`}><Icon name={b.icon} size={20} />{b.name}</a></li>
+        ))}
+        <li><a href="/products/"><Icon name="plus" size={20} />More brands</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- One partner -->
+  <section class="section">
+    <div class="container onep">
+      <div class="onep__copy reveal">
+        <p class="eyebrow">Why Excel Anbieter</p>
+        <h2>One partner for the licences, the hardware and the people who make them work.</h2>
+        <p class="lead">Most businesses juggle a licence reseller, a hardware vendor and a separate IT company. We bring all three together — so there is one quote, one point of contact and one team accountable for the result.</p>
+        <a class="link-arrow" href="/about/">More about us <Icon name="arrow-right" /></a>
+      </div>
+      <ul class="onep__pillars">
+        <li class="card reveal" style="--d:.05s">
+          <span class="icon-tile"><Icon name="key-round" /></span>
+          <div>
+            <h3>License</h3>
+            <p class="muted">Microsoft cloud licences through CSP, plus Kaspersky and Windows licensing — right-sized and renewed on time.</p>
+          </div>
+        </li>
+        <li class="card reveal" style="--d:.12s">
+          <span class="icon-tile"><Icon name="package" /></span>
+          <div>
+            <h3>Supply</h3>
+            <p class="muted">Dell Technologies servers, storage and PCs, and HP business devices and printers, sourced for your workload.</p>
+          </div>
+        </li>
+        <li class="card reveal" style="--d:.19s">
+          <span class="icon-tile"><Icon name="wrench" /></span>
+          <div>
+            <h3>Deliver &amp; support</h3>
+            <p class="muted">Migration, deployment, security and ongoing support from certified engineers based in Pakistan.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Solutions bento -->
+  <section class="section section--paper2">
+    <div class="container">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow">Solutions</p>
+          <h2>Everything your business runs on, built on Microsoft.</h2>
+        </div>
+        <a class="btn btn--outline" href="/solutions/">All solutions <Icon name="arrow-right" class="arrow" /></a>
+      </div>
+      <div class="bento">
+        {featured.map((s, i) => (
+          <a href={`/solutions/${s.slug}/`} class:list={['card', 'bento__card', 'reveal', { 'bento__card--feature': i === 0 }]} style={`--d:${(i % 3) * 0.07}s`}>
+            {i === 0 && <div class="bento__glow" aria-hidden="true"></div>}
+            <span class="icon-tile"><Icon name={s.icon} /></span>
+            <div class="bento__body">
+              <h3>{s.title}</h3>
+              <p>{s.short}</p>
+            </div>
+            <div class="bento__foot">
+              <span class="bento__price">{s.price}{s.priceNote && <small> {s.priceNote}</small>}</span>
+              <span class="bento__go"><Icon name="arrow-up-right" size={20} /></span>
+            </div>
+          </a>
+        ))}
+        <a href="/contact/#quote" class="card bento__card bento__cta reveal" style="--d:.07s">
+          <div class="bento__cta-copy">
+            <span class="icon-tile"><Icon name="messages-square" /></span>
+            <h3>Not sure where to start?</h3>
+            <p>Book a free consultation. We’ll review your current setup and recommend the right mix of licences, hardware and services — no obligation.</p>
+          </div>
+          <span class="btn btn--primary">Book a free consultation <Icon name="arrow-right" class="arrow" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section class="section section--dark brands">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow">Products by brand</p>
+          <h2>The platforms you trust, from a partner who deploys them.</h2>
+        </div>
+        <p class="lead brands__lead">Choose a brand to see the product lines we supply and the services we wrap around them.</p>
+      </div>
+      <div class="brands__grid">
+        {brands.map((b, i) => (
+          <a href={`/products/${b.slug}/`} class="brand-card reveal" style={`--brand:${b.accent};--d:${i * 0.07}s`}>
+            <div class="brand-card__top">
+              <span class="brand-card__icon"><Icon name={b.icon} size={24} /></span>
+              <Icon name="arrow-up-right" size={22} class="brand-card__arrow" />
+            </div>
+            <h3>{b.name}</h3>
+            <p class="brand-card__tag">{b.tagline}</p>
+            <ul class="brand-card__lines">
+              {b.lines.slice(0, 4).map((l) => <li>{l.title}</li>)}
+            </ul>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section section--tight stats">
+    <div class="container">
+      <ul class="stats__grid">
+        {stats.map((s, i) => (
+          <li class="reveal" style={`--d:${i * 0.07}s`}>
+            <span class="stats__value">{s.value}</span>
+            <span class="stats__label">{s.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section class="section section--paper2">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">How we work</p>
+        <h2>From first call to fully supported, in four clear steps.</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="steps__item reveal" style={`--d:${i * 0.08}s`}>
+            <div class="steps__marker"><span>{s.n}</span></div>
+            <span class="icon-tile"><Icon name={s.icon} /></span>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Renewals -->
+  <section class="section">
+    <div class="container renew">
+      <div class="renew__copy reveal">
+        <p class="eyebrow">Licensing &amp; renewals</p>
+        <h2>Never miss a renewal. Never pay for seats you don’t use.</h2>
+        <p class="lead">We track every subscription for you — Microsoft, Kaspersky and more — and contact you before each renewal date to review seats, terms and upgrades.</p>
+        <ul class="check-list">
+          <li>Monthly or annual terms, explained before you commit</li>
+          <li>Reminders well ahead of every renewal date</li>
+          <li>Seat reviews so you only pay for active users</li>
+          <li>Local invoicing and a team you can call</li>
+        </ul>
+        <div class="renew__actions">
+          <a class="btn btn--dark" href="/licensing-renewals/">How renewals work <Icon name="arrow-right" class="arrow" /></a>
+          <a class="btn btn--outline" href="/pricing/">Microsoft price list</a>
+        </div>
+      </div>
+      <div class="renew__art reveal" style="--d:.1s" aria-hidden="true">
+        <div class="renew__panel">
+          <div class="renew__panel-head">
+            <span>Upcoming renewals</span>
+            <span class="renew__pill">Next 90 days</span>
+          </div>
+          {[
+            ['Microsoft 365 Business Premium', '45 seats', 'In 12 days', 'warn'],
+            ['Kaspersky Next EDR Optimum', '60 devices', 'In 34 days', 'ok'],
+            ['Azure reserved instances', '3 VMs', 'In 58 days', 'ok'],
+            ['Dynamics 365 Business Central', '12 users', 'In 81 days', 'ok'],
+          ].map(([n, q, d, s]) => (
+            <div class="renew__row">
+              <span class:list={['renew__dot', `renew__dot--${s}`]}></span>
+              <div class="renew__row-main">
+                <span class="renew__row-name">{n}</span>
+                <span class="renew__row-qty">{q}</span>
+              </div>
+              <span class:list={['renew__due', `renew__due--${s}`]}>{d}</span>
+            </div>
+          ))}
+          <div class="renew__note"><Icon name="bell-ring" size={16} /> We’ll call you before each date to review seats.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="section section--tight section--paper2">
+    <div class="container industries">
+      <div class="reveal">
+        <p class="eyebrow">Industries</p>
+        <h2 class="industries__title">Trusted across sectors.</h2>
+      </div>
+      <ul class="industries__list">
+        {industries.map((ind, i) => (
+          <li class="reveal" style={`--d:${i * 0.05}s`}><Icon name={ind.icon} size={22} />{ind.name}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container faq">
+      <div class="faq__head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions we hear often.</h2>
+        <p class="lead">Can’t find your answer? Ask our assistant in the corner, or <a href="/contact/" class="link-inline">contact our team</a>.</p>
+      </div>
+      <div class="faq__list">
+        {faqs.map((f, i) => (
+          <details class="faq__item reveal" style={`--d:${i * 0.04}s`} name="faq">
+            <summary>{f.q}<span class="faq__icon"><Icon name="plus" size={18} /></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Strip */
+  .strip {
+    background: var(--ink-950);
+    color: var(--slate-300);
+    border-top: 1px solid var(--line-dark);
+  }
+  .strip__inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 1.6rem;
+    flex-wrap: wrap;
+  }
+  .strip__label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    color: var(--slate-400);
+    flex: 0 1 auto;
+  }
+  .strip__brands {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 2.2rem;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .strip__brands a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    color: var(--slate-200);
+    transition: color 0.2s;
+  }
+  .strip__brands a svg {
+    color: var(--brand, var(--slate-400));
+  }
+  .strip__brands a:hover {
+    color: var(--white);
+  }
+
+  /* One partner */
+  .onep {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+  .onep__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  .onep__pillars {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .onep__pillars .card {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+  .onep__pillars h3 {
+    margin-bottom: 0.35rem;
+  }
+
+  /* Bento */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .bento__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-height: 260px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .bento__body {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .bento__body p {
+    color: var(--fg-muted);
+  }
+  .bento__foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .bento__price {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 1.05rem;
+  }
+  .bento__price small {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+  .bento__go {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--paper-2);
+    transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease-out);
+  }
+  .bento__card:hover .bento__go {
+    background: var(--coral-500);
+    color: var(--white);
+    transform: rotate(45deg);
+  }
+  .bento__card--feature {
+    grid-row: span 2;
+    background: var(--ink-900);
+    border-color: transparent;
+    color: var(--slate-300);
+  }
+  .bento__card--feature h3 {
+    color: var(--white);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  }
+  .bento__card--feature .bento__body p {
+    color: var(--slate-300);
+    font-size: 1.05rem;
+  }
+  .bento__card--feature .icon-tile {
+    background: rgba(236, 78, 54, 0.12);
+    border-color: rgba(236, 78, 54, 0.3);
+    color: var(--coral-400);
+    width: 60px;
+    height: 60px;
+  }
+  .bento__card--feature .bento__foot {
+    border-color: var(--line-dark);
+  }
+  .bento__card--feature .bento__price {
+    color: var(--white);
+  }
+  .bento__card--feature .bento__go {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .bento__cta {
+    grid-column: span 2;
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    background:
+      radial-gradient(420px 200px at 100% 100%, rgba(236, 78, 54, 0.12), transparent 70%),
+      var(--white);
+    border-style: dashed;
+    border-color: var(--slate-300);
+  }
+  .bento__cta-copy {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 30rem;
+  }
+  .bento__cta-copy p {
+    color: var(--fg-muted);
+  }
+  .bento__glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -160px;
+    top: -160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(236, 78, 54, 0.45), transparent 65%);
+    z-index: -1;
+  }
+
+  /* Brands */
+  .brands {
+    overflow: hidden;
+  }
+  .brands .container {
+    position: relative;
+  }
+  .brands__lead {
+    max-width: 26rem;
+  }
+  .brands__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .brand-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.75rem;
+    border-radius: var(--r-lg);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+    border: 1px solid var(--line-dark);
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.4s var(--ease-out), border-color 0.3s;
+  }
+  .brand-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(300px 200px at 0% 0%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%);
+    opacity: 0.5;
+    z-index: -1;
+    transition: opacity 0.4s;
+  }
+  .brand-card:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--brand) 50%, transparent);
+  }
+  .brand-card:hover::before {
+    opacity: 1;
+  }
+  .brand-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .brand-card__icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--brand) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+    color: color-mix(in srgb, var(--brand) 70%, white);
+  }
+  .brand-card :global(.brand-card__arrow) {
+    color: var(--slate-400);
+    transition: transform 0.4s var(--ease-out), color 0.3s;
+  }
+  .brand-card:hover :global(.brand-card__arrow) {
+    color: var(--white);
+    transform: translate(3px, -3px);
+  }
+  .brand-card__tag {
+    font-size: 0.9rem;
+    color: var(--slate-400);
+  }
+  .brand-card__lines {
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-dark);
+    font-size: 0.88rem;
+    color: var(--slate-300);
+  }
+  .brand-card__lines li::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--brand);
+    margin-right: 0.6rem;
+    vertical-align: middle;
+  }
+
+  /* Stats */
+  .stats {
+    border-bottom: 1px solid var(--line);
+  }
+  .stats__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .stats__grid li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.5rem 1.5rem;
+    border-left: 1px solid var(--line);
+  }
+  .stats__grid li:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .stats__value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 1.8rem + 2.6vw, 4rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    background: linear-gradient(180deg, var(--ink-900) 30%, var(--ink-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stats__label {
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+  }
+
+  /* Steps */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    counter-reset: step;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 2rem;
+    right: 2rem;
+    top: 1.1rem;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--slate-300) 0 6px, transparent 6px 12px);
+  }
+  .steps__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .steps__marker {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--paper-2);
+    border: 1px solid var(--slate-300);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 750;
+    position: relative;
+    margin-bottom: 0.75rem;
+  }
+  .steps__item:first-child .steps__marker {
+    background: var(--coral-500);
+    border-color: var(--coral-500);
+    color: var(--white);
+  }
+
+  /* Renewals */
+  .renew {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  .renew__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .renew__actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .renew__art {
+    min-width: 0;
+    position: relative;
+    padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(400px 260px at 100% 0%, rgba(236, 78, 54, 0.25), transparent 70%),
+      var(--ink-900);
+    overflow: hidden;
+  }
+  .renew__panel {
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--white);
+    border-radius: var(--r-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    gap: 0.25rem;
+  }
+  .renew__panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    padding: 0.25rem 0.25rem 0.75rem;
+  }
+  .renew__pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    padding: 0.2rem 0.65rem;
+  }
+  .renew__row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.8rem 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .renew__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .renew__dot--ok { background: #2bd18f; }
+  .renew__dot--warn { background: var(--amber); box-shadow: 0 0 0 4px rgba(245, 176, 68, 0.2); }
+  .renew__row-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .renew__row-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .renew__row-qty {
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+  .renew__due {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--r-pill);
+    white-space: nowrap;
+  }
+  .renew__due--ok { background: #e7f8f0; color: #157a51; }
+  .renew__due--warn { background: #fdf2de; color: #9a5b00; }
+  .renew__note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 12px;
+    background: var(--coral-50);
+    color: var(--coral-700);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* Industries */
+  .industries {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    gap: 2rem;
+    align-items: center;
+  }
+  .industries__title {
+    margin-top: 0.75rem;
+  }
+  .industries__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .industries__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--r-md);
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+  .industries__list li :global(svg) {
+    color: var(--coral-500);
+    flex: none;
+  }
+
+  /* FAQ */
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+  .faq__head {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  .link-inline {
+    color: var(--coral-600);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .faq__list {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--white);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .faq__item[open] {
+    border-color: transparent;
+    box-shadow: var(--shadow-md);
+  }
+  .faq__item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 1.35rem;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 1.02rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--paper-2);
+    flex: none;
+    transition: transform 0.35s var(--ease-out), background-color 0.3s, color 0.3s;
+  }
+  .faq__item[open] .faq__icon {
+    transform: rotate(45deg);
+    background: var(--coral-500);
+    color: var(--white);
+  }
+  .faq__item p {
+    padding: 0 1.35rem 1.25rem;
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 1080px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bento__card--feature {
+      grid-row: auto;
+      grid-column: 1 / -1;
+    }
+    .bento__cta {
+      grid-column: auto;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .brands__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2.5rem;
+    }
+    .steps::before {
+      display: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .onep,
+    .renew,
+    .faq,
+    .industries {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .onep__copy,
+    .faq__head {
+      position: static;
+    }
+    .stats__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2rem;
+    }
+    .stats__grid li:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .industries__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .bento,
+    .brands__grid,
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .strip__brands {
+      justify-content: flex-start;
+      gap: 0.75rem 1.5rem;
+    }
+    .strip__brands a {
+      font-size: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { brands, partnerBadge } from '../data/site';
+
+// Partner labels/tiers are edited in src/data/site.ts → partnerStatus.
+const partnerNotes: Record<string, string> = {
+  microsoft: 'We sell Microsoft cloud subscriptions through the Cloud Solution Provider (CSP) programme and provide first-line support for them.',
+  'dell-technologies': 'We supply Dell Technologies infrastructure and PCs, and coordinate warranty and vendor support for our customers.',
+  hp: 'We supply HP business devices and printers, delivered configured and ready for Microsoft 365.',
+  kaspersky: 'We supply and manage Kaspersky business security licences, including renewals and deployment.',
+};
+
+const benefits = [
+  { icon: 'shield-check', title: 'Genuine products & licences', text: 'Everything is sourced through official channels, with full manufacturer warranty and licence compliance.' },
+  { icon: 'badge-percent', title: 'Partner pricing', text: 'Our partner relationships give you competitive pricing and access to vendor promotions.' },
+  { icon: 'headset', title: 'Escalation to the vendor', text: 'When an issue needs the manufacturer, we raise and follow it up for you.' },
+  { icon: 'graduation-cap', title: 'Trained engineers', text: 'Our team is trained and certified on the products we sell, and keeps those skills current.' },
+];
+---
+<Base title="Partnerships" description="Excel Anbieter partners with Microsoft, Dell Technologies, HP and Kaspersky to supply, deploy and support technology for businesses in Pakistan.">
+  <PageHero
+    eyebrow="Partnerships"
+    title="Backed by the world’s leading technology brands."
+    lead="Our partnerships mean genuine products, competitive pricing, early access to new technology and a direct line to vendor support when you need it."
+    crumbs={[{ label: 'Company' }, { label: 'Partnerships' }]}
+  />
+
+  <section class="section">
+    <div class="container plist">
+      {brands.map((b, i) => (
+        <article class="p reveal" style={`--brand:${b.accent};--d:${(i % 2) * 0.07}s`}>
+          <div class="p__mark">
+            <span class="p__icon"><Icon name={b.icon} size={30} /></span>
+          </div>
+          <div class="p__body">
+            <p class="p__badge"><Icon name="badge-check" size={16} />{partnerBadge(b.slug)}</p>
+            <h2>{b.name}</h2>
+            <p class="muted">{partnerNotes[b.slug]}</p>
+            <ul class="p__tags">
+              {b.lines.slice(0, 4).map((l) => <li>{l.title}</li>)}
+            </ul>
+          </div>
+          <a class="btn btn--outline btn--sm" href={`/products/${b.slug}/`}>View products <Icon name="arrow-right" class="arrow" /></a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--paper2">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">What it means for you</p>
+        <h2>The benefits of buying through a partner.</h2>
+      </div>
+      <div class="grid grid-4">
+        {benefits.map((b, i) => (
+          <article class="card ben reveal" style={`--d:${i * 0.06}s`}>
+            <span class="icon-tile"><Icon name={b.icon} /></span>
+            <h3>{b.title}</h3>
+            <p class="muted">{b.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .plist {
+    display: grid;
+    gap: 1rem;
+  }
+  .p {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-items: center;
+    padding: 2rem;
+    border-radius: var(--r-xl);
+    border: 1px solid var(--line);
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .p::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--brand);
+  }
+  .p__icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--brand) 12%, white);
+    color: color-mix(in srgb, var(--brand) 75%, black);
+  }
+  .p__body {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .p__body h2 {
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+  }
+  .p__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    justify-self: start;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--r-pill);
+    background: color-mix(in srgb, var(--brand) 10%, white);
+    color: color-mix(in srgb, var(--brand) 70%, black);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .p__tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+  .p__tags li {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--r-pill);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+  }
+  .ben {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+  }
+  @media (max-width: 760px) {
+    .p {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .p .btn {
+      justify-self: start;
+    }
+  }
+</style>

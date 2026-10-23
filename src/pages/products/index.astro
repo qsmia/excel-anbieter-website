@@ -1,0 +1,154 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { brands, whatsappLink } from '../../data/site';
+---
+<Base title="Products & brands" description="Microsoft, Dell Technologies (Dell EMC), HP and Kaspersky products supplied, deployed and supported by Excel Anbieter in Pakistan.">
+  <PageHero
+    eyebrow="Products & brands"
+    title="The brands you rely on, under one roof."
+    lead="Microsoft cloud licences, Dell Technologies infrastructure, HP business devices and Kaspersky security — quoted together, delivered together and supported by one team."
+    crumbs={[{ label: 'Products' }]}
+  >
+    <a class="btn btn--primary btn--lg" href="/contact/#quote">Request a combined quote <Icon name="arrow-right" class="arrow" /></a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container all">
+      {brands.map((b, i) => (
+        <article class="ab reveal" style={`--brand:${b.accent};--d:${(i % 2) * 0.08}s`}>
+          <header class="ab__head">
+            <span class="ab__icon"><Icon name={b.icon} size={26} /></span>
+            <div>
+              <h2>{b.name}</h2>
+              <p class="muted">{b.tagline}</p>
+            </div>
+          </header>
+          <ul class="ab__lines">
+            {b.lines.map((l) => <li><Icon name="check" size={16} />{l.title}</li>)}
+          </ul>
+          <div class="ab__foot">
+            <a class="btn btn--dark btn--sm" href={`/products/${b.slug}/`}>Explore {b.name} <Icon name="arrow-right" class="arrow" /></a>
+            <a class="link-arrow" href={`/contact/?brand=${b.slug}#quote`}>Get a quote</a>
+          </div>
+        </article>
+      ))}
+      <article class="ab ab--more reveal">
+        <header class="ab__head">
+          <span class="ab__icon"><Icon name="plus" size={26} /></span>
+          <div>
+            <h2>Looking for another brand?</h2>
+            <p>We source networking, storage, software and peripherals from leading vendors. Tell us what you need.</p>
+          </div>
+        </header>
+        <div class="ab__foot">
+          <a class="btn btn--primary btn--sm" href="/contact/#quote">Send your requirement <Icon name="arrow-right" class="arrow" /></a>
+          <a class="link-arrow ab__wa" href={whatsappLink('Hello, do you supply this brand/product:')} target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .all {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .ab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
+    border-radius: var(--r-xl);
+    background: var(--white);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .ab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--brand);
+  }
+  .ab__head {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .ab__head h2 {
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  }
+  .ab__icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--brand) 12%, white);
+    color: color-mix(in srgb, var(--brand) 75%, black);
+    flex: none;
+  }
+  .ab__lines {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1.25rem;
+  }
+  .ab__lines li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-size: 0.95rem;
+  }
+  .ab__lines :global(svg) {
+    color: var(--brand);
+    flex: none;
+    margin-top: 0.25rem;
+  }
+  .ab__foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .ab--more {
+    background: var(--ink-900);
+    border-color: transparent;
+    color: var(--slate-300);
+    --brand: var(--coral-500);
+  }
+  .ab--more h2 {
+    color: var(--white);
+  }
+  .ab--more .ab__icon {
+    background: rgba(236, 78, 54, 0.14);
+    color: var(--coral-400);
+  }
+  .ab--more .ab__foot {
+    border-color: var(--line-dark);
+  }
+  .ab__wa {
+    color: var(--coral-400);
+  }
+  @media (max-width: 900px) {
+    .all {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .ab__lines {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

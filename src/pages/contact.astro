@@ -1,0 +1,510 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { company, brands, solutions, whatsappLink } from '../data/site';
+
+const interests = [
+  ...solutions.map((s) => s.title),
+  ...brands.filter((b) => b.slug !== 'microsoft').map((b) => `${b.name} products`),
+  'Licence renewal',
+  'General consultation',
+  'Other',
+];
+---
+<Base title="Contact & quotes" description="Talk to Excel Anbieter about Microsoft licences, Azure, Dell Technologies, HP or Kaspersky. Request a quote or a free consultation — we reply within 24 hours.">
+  <PageHero
+    eyebrow="Contact"
+    title="Let’s talk about what you need."
+    lead="Request a quote, book a free consultation or ask a question. Our team replies within 24 hours — usually much sooner."
+    crumbs={[{ label: 'Contact' }]}
+  >
+    <div slot="aside" class="cards">
+      <a class="cc" href={`mailto:${company.email}`}>
+        <span class="cc__icon"><Icon name="mail" /></span>
+        <span><span class="cc__label">Email sales</span><span class="cc__value">{company.email}</span></span>
+      </a>
+      <a class="cc" href={`tel:${company.phoneHref}`}>
+        <span class="cc__icon"><Icon name="phone" /></span>
+        <span><span class="cc__label">Call us</span><span class="cc__value">{company.phone}</span></span>
+      </a>
+      <a class="cc" href={whatsappLink()} target="_blank" rel="noopener">
+        <span class="cc__icon cc__icon--wa"><Icon name="message-circle" /></span>
+        <span><span class="cc__label">WhatsApp</span><span class="cc__value">Chat with our team</span></span>
+      </a>
+      <div class="cc cc--static">
+        <span class="cc__icon"><Icon name="clock" /></span>
+        <span><span class="cc__label">Office hours</span><span class="cc__value">{company.hours}</span></span>
+      </div>
+    </div>
+  </PageHero>
+
+  <section class="section" id="quote">
+    <div class="container contact">
+      <div class="contact__form-wrap reveal">
+        <div class="contact__head">
+          <p class="eyebrow">Request a quote</p>
+          <h2>Send us your requirement.</h2>
+          <p class="muted">Fields marked * are required. Your message goes straight to our sales team at {company.email}.</p>
+        </div>
+
+        <form class="form" data-contact-form novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span>First name *</span>
+              <input name="firstName" required autocomplete="given-name" />
+            </label>
+            <label class="field">
+              <span>Last name *</span>
+              <input name="lastName" required autocomplete="family-name" />
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <span>Work email *</span>
+              <input name="email" type="email" required autocomplete="email" />
+            </label>
+            <label class="field">
+              <span>Phone / WhatsApp</span>
+              <input name="phone" type="tel" autocomplete="tel" placeholder="+92" />
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <span>Company</span>
+              <input name="company" autocomplete="organization" />
+            </label>
+            <label class="field">
+              <span>Interested in *</span>
+              <select name="interest" required>
+                <option value="">Select…</option>
+                {interests.map((i) => <option value={i}>{i}</option>)}
+              </select>
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <span>Number of users / devices</span>
+              <select name="size">
+                <option value="">Select…</option>
+                <option>1–10</option>
+                <option>11–50</option>
+                <option>51–250</option>
+                <option>251–1,000</option>
+                <option>1,000+</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Timeline</span>
+              <select name="timeline">
+                <option value="">Select…</option>
+                <option>As soon as possible</option>
+                <option>Within 1 month</option>
+                <option>1–3 months</option>
+                <option>3–6 months</option>
+                <option>Just exploring</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>How can we help? *</span>
+            <textarea name="message" rows="6" required placeholder="Tell us about your requirement — products, quantities, current setup or any questions."></textarea>
+          </label>
+          <input type="text" name="website" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="startedAt" />
+          <label class="check">
+            <input type="checkbox" name="consent" required />
+            <span>I agree that Excel Anbieter may contact me about this enquiry, as described in the <a href="/privacy/">privacy policy</a>. *</span>
+          </label>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary btn--lg" data-submit>
+              <span data-label>Send message</span>
+              <Icon name="send-horizontal" />
+            </button>
+            <p class="form__alt">Prefer chat? <a href={whatsappLink()} target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+          </div>
+          <div class="form__status" role="status" aria-live="polite" data-status></div>
+        </form>
+
+        <div class="success" data-success hidden>
+          <span class="success__icon"><Icon name="check" size={30} /></span>
+          <h3>Thank you — your message is on its way.</h3>
+          <p class="muted">We’ve sent a copy to your inbox. A member of our sales team will reply within 24 hours.</p>
+          <a class="btn btn--outline" href="/">Back to home</a>
+        </div>
+      </div>
+
+      <aside class="contact__aside reveal" style="--d:.1s">
+        <div class="next">
+          <p class="eyebrow">What happens next</p>
+          <ol class="next__list">
+            <li><span>1</span><div><strong>We review your request</strong><p>The right specialist picks it up the same day.</p></div></li>
+            <li><span>2</span><div><strong>We get in touch</strong><p>A short call or email to confirm details and requirements.</p></div></li>
+            <li><span>3</span><div><strong>You receive a proposal</strong><p>Licences, hardware and services in one clear quote.</p></div></li>
+          </ol>
+        </div>
+        <div class="office">
+          <Icon name="map-pin" />
+          <div>
+            <strong>Office</strong>
+            <p>{[company.address.line1, company.address.city, company.address.country].filter(Boolean).join(', ')}</p>
+            {company.mapUrl && <a class="link-arrow" href={company.mapUrl} target="_blank" rel="noopener">Open in Google Maps <Icon name="arrow-up-right" /></a>}
+          </div>
+        </div>
+        <div class="office">
+          <Icon name="life-buoy" />
+          <div>
+            <strong>Existing customer?</strong>
+            <p>For technical support, email <a href={`mailto:${company.email}`}>{company.email}</a> or WhatsApp us.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cards {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .cc {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--slate-300);
+    transition: background-color 0.2s, border-color 0.2s, transform 0.3s var(--ease-out);
+  }
+  a.cc:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateX(4px);
+  }
+  .cc__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(236, 78, 54, 0.14);
+    border: 1px solid rgba(236, 78, 54, 0.3);
+    color: var(--coral-400);
+    flex: none;
+  }
+  .cc__icon--wa {
+    background: rgba(43, 209, 143, 0.14);
+    border-color: rgba(43, 209, 143, 0.3);
+    color: #5be3ad;
+  }
+  .cc__label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--slate-400);
+  }
+  .cc__value {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 650;
+    color: var(--white);
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+  .contact__form-wrap {
+    padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+    border-radius: var(--r-xl);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+  }
+  .contact__head {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .contact__head h2 {
+    font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+  }
+
+  .form {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field > span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-700);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 0.97rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-900);
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--coral-400);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(236, 78, 54, 0.12);
+  }
+  .field.is-invalid input,
+  .field.is-invalid select,
+  .field.is-invalid textarea {
+    border-color: #d93025;
+    box-shadow: 0 0 0 4px rgba(217, 48, 37, 0.1);
+  }
+  .form__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+  }
+  .check {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    color: var(--fg-muted);
+    cursor: pointer;
+  }
+  .check input {
+    width: 18px;
+    height: 18px;
+    margin-top: 0.15rem;
+    accent-color: var(--coral-500);
+    flex: none;
+  }
+  .check a,
+  .form__alt a,
+  .office a {
+    color: var(--coral-600);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .check.is-invalid {
+    color: #b3261e;
+  }
+  .form__actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .form__alt {
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+  }
+  .form__status {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .form__status.is-error {
+    color: #b3261e;
+  }
+  button[data-submit][disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  .success {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+  .success[hidden] {
+    display: none;
+  }
+  .success__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e7f8f0;
+    color: #157a51;
+  }
+
+  .contact__aside {
+    display: grid;
+    gap: 1.25rem;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+  .next {
+    padding: 2rem;
+    border-radius: var(--r-xl);
+    background: var(--ink-900);
+    color: var(--slate-300);
+  }
+  .next__list {
+    list-style: none;
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .next__list li {
+    display: flex;
+    gap: 1rem;
+  }
+  .next__list li > span {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(236, 78, 54, 0.15);
+    color: var(--coral-400);
+    font-weight: 750;
+    font-size: 0.85rem;
+    flex: none;
+  }
+  .next__list strong {
+    color: var(--white);
+    font-family: var(--font-display);
+  }
+  .next__list p {
+    font-size: 0.9rem;
+  }
+  .office {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .office > :global(svg) {
+    color: var(--coral-500);
+    flex: none;
+  }
+  .office strong {
+    font-family: var(--font-display);
+  }
+  .office p {
+    color: var(--fg-muted);
+    font-size: 0.93rem;
+  }
+
+  @media (max-width: 960px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .contact__aside {
+      position: static;
+    }
+  }
+  @media (max-width: 600px) {
+    .form__row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = submit.querySelector<HTMLElement>('[data-label]')!;
+    const success = document.querySelector<HTMLElement>('[data-success]')!;
+    (form.elements.namedItem('startedAt') as HTMLInputElement).value = String(Date.now());
+
+    // Pre-fill from links like /contact/?brand=hp&line=Printing or ?plan=premium
+    const params = new URLSearchParams(location.search);
+    const interest = form.elements.namedItem('interest') as HTMLSelectElement;
+    const message = form.elements.namedItem('message') as HTMLTextAreaElement;
+    const brand = params.get('brand');
+    const line = params.get('line');
+    const plan = params.get('plan');
+    const pick = (text: string) => {
+      const opt = Array.from(interest.options).find((o) => o.value.toLowerCase().startsWith(text.toLowerCase()));
+      if (opt) interest.value = opt.value;
+    };
+    if (brand) {
+      const map: Record<string, string> = { microsoft: 'Microsoft 365', 'dell-technologies': 'Dell Technologies', hp: 'HP', kaspersky: 'Kaspersky' };
+      pick(map[brand] || brand);
+    }
+    if (plan) {
+      pick('Managed support');
+      message.value = `I'm interested in the ${plan.charAt(0).toUpperCase() + plan.slice(1)} support plan.`;
+    }
+    if (line) message.value = `I'd like a quote for: ${line}.\n\n`;
+    if (params.get('interest') === 'renewal') pick('Licence renewal');
+
+    const clearInvalid = (el: Element) => el.closest('.field, .check')?.classList.remove('is-invalid');
+    form.addEventListener('input', (e) => clearInvalid(e.target as Element));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      status.classList.remove('is-error');
+
+      let firstBad: HTMLElement | null = null;
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]').forEach((el) => {
+        const ok = el.type === 'checkbox' ? (el as HTMLInputElement).checked : el.checkValidity() && el.value.trim() !== '';
+        el.closest('.field, .check')?.classList.toggle('is-invalid', !ok);
+        if (!ok && !firstBad) firstBad = el;
+      });
+      if (firstBad) {
+        status.textContent = 'Please complete the highlighted fields.';
+        status.classList.add('is-error');
+        (firstBad as HTMLElement).focus();
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      submit.disabled = true;
+      label.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/contact.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, source: 'contact-form', page: location.href }),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || 'failed');
+        form.hidden = true;
+        success.hidden = false;
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        status.innerHTML = 'Sorry, your message could not be sent. Please email <a href="mailto:sales@excelanbieter.com">sales@excelanbieter.com</a> or try again.';
+        status.classList.add('is-error');
+      } finally {
+        submit.disabled = false;
+        label.textContent = 'Send message';
+      }
+    });
+  }
+</script>

@@ -1,0 +1,262 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { company, stats } from '../data/site';
+
+const values = [
+  { icon: 'target', title: 'Our mission', text: 'To empower businesses with Microsoft technology and trusted hardware that drive growth, efficiency and a real competitive advantage.' },
+  { icon: 'eye', title: 'Our vision', text: 'To be the leading technology partner in the region, recognised for excellent delivery and lasting customer relationships.' },
+  { icon: 'gem', title: 'Our values', text: 'Excellence, innovation, integrity, customer focus and continuous learning guide every project we take on.' },
+];
+
+const expertise = ['Cloud platform (Azure)', 'Modern work (Microsoft 365)', 'Data & analytics', 'Application development', 'DevOps', 'Security & identity'];
+// EDITABLE: certifications held by the team.
+const certs = ['Azure Solutions Architect', 'Microsoft 365 Enterprise Administrator', 'Power Platform Developer', 'Security Administrator'];
+
+const reasons = [
+  { icon: 'badge-check', title: 'Proven track record', text: 'Over a decade of Microsoft implementations across healthcare, finance, manufacturing and education.' },
+  { icon: 'building-2', title: 'Industry expertise', text: 'We understand sector requirements and compliance standards, so solutions fit how you actually work.' },
+  { icon: 'repeat', title: 'End-to-end service', text: 'From first consultation to licences, hardware, deployment and ongoing support — one accountable team.' },
+  { icon: 'heart-handshake', title: 'Customer-centric', text: 'We start with your business goals and measure success by the value you get, not the boxes we ship.' },
+];
+---
+<Base title="About us" description={`${company.name} is a Pakistan-based Microsoft cloud partner supplying and supporting Microsoft, Dell Technologies, HP and Kaspersky since ${company.founded}.`}>
+  <PageHero
+    eyebrow="About us"
+    title={`Helping Pakistani businesses run better on Microsoft since ${company.founded}.`}
+    lead="Excel Anbieter began with a small team of Microsoft specialists who believed cloud and modern workplace tools could transform how local businesses work. Today we license, supply and support the full stack — Microsoft cloud, Dell Technologies infrastructure, HP devices and Kaspersky security."
+    crumbs={[{ label: 'About us' }]}
+  />
+
+  <section class="section section--tight">
+    <div class="container">
+      <ul class="stats">
+        {stats.map((s, i) => (
+          <li class="reveal" style={`--d:${i * 0.06}s`}><span class="stats__v">{s.value}</span><span class="stats__l">{s.label}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper2">
+    <div class="container story">
+      <div class="reveal">
+        <p class="eyebrow">Our story</p>
+        <h2>Deep technical skill, delivered with a customer-first mindset.</h2>
+      </div>
+      <div class="story__text reveal" style="--d:.08s">
+        <p class="lead">We were founded with a simple idea: businesses deserve a technology partner who understands both the licences they buy and the systems those licences run on.</p>
+        <p>As a Microsoft Cloud Solution Provider partner, we deliver email migrations, Azure environments, Power BI reporting, security hardening and custom Power Platform apps. As our customers grew, so did our portfolio: we now supply Dell Technologies servers and storage, HP business devices and Kaspersky security, so one team can quote, deploy and support the whole solution.</p>
+        <p>Our certified engineers stay current with the latest Microsoft technologies and best practices, and every engagement is measured by one thing: real business value for our customers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        {values.map((v, i) => (
+          <article class="card value reveal" style={`--d:${i * 0.07}s`}>
+            <span class="icon-tile"><Icon name={v.icon} /></span>
+            <h3>{v.title}</h3>
+            <p class="muted">{v.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="container expertise" style="position:relative">
+      <div class="reveal">
+        <p class="eyebrow">Expertise</p>
+        <h2>Certified skills across the Microsoft cloud.</h2>
+        <p class="lead" style="margin-top:1rem">Our team holds Microsoft certifications and keeps them current, so your environment is designed and run to Microsoft’s own standards.</p>
+      </div>
+      <div class="expertise__cols">
+        <div class="reveal" style="--d:.06s">
+          <p class="expertise__head">Areas of expertise</p>
+          <ul class="tags">
+            {expertise.map((e) => <li>{e}</li>)}
+          </ul>
+        </div>
+        <div class="reveal" style="--d:.12s">
+          <p class="expertise__head">Team certifications</p>
+          <ul class="certs">
+            {certs.map((c) => <li><Icon name="badge-check" size={20} />Microsoft Certified: {c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why partner with us</p>
+        <h2>The advantages of working with Excel Anbieter.</h2>
+      </div>
+      <div class="grid grid-2">
+        {reasons.map((r, i) => (
+          <article class="reason reveal" style={`--d:${(i % 2) * 0.07}s`}>
+            <span class="icon-tile"><Icon name={r.icon} /></span>
+            <div>
+              <h3>{r.title}</h3>
+              <p class="muted">{r.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="container">
+      <div class="profile-cta reveal">
+        <span class="icon-tile"><Icon name="file-text" /></span>
+        <div>
+          <h3>Company profile</h3>
+          <p class="muted">Everything about Excel Anbieter in one document — ideal for procurement and vendor registration.</p>
+        </div>
+        <div class="profile-cta__actions">
+          <a class="btn btn--outline" href="/company-profile/">View online</a>
+          <a class="btn btn--primary" href="/company-profile.pdf" download="Excel-Anbieter-Company-Profile.pdf"><Icon name="download" /> Download PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .stats {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .stats li {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.75rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .stats__v {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 1.7rem + 2vw, 3.2rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--coral-500);
+  }
+  .stats__l {
+    color: var(--fg-muted);
+  }
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+  }
+  .story h2 {
+    margin-top: 0.75rem;
+  }
+  .story__text {
+    display: grid;
+    gap: 1.25rem;
+    color: var(--ink-700);
+  }
+  .value {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+  }
+  .expertise {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+  .expertise__cols {
+    display: grid;
+    gap: 2rem;
+  }
+  .expertise__head {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .tags li {
+    padding: 0.55rem 1rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line-dark);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 0.92rem;
+    color: var(--slate-200);
+  }
+  .certs {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .certs li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line-dark);
+    color: var(--slate-200);
+  }
+  .certs :global(svg) {
+    color: var(--coral-400);
+    flex: none;
+  }
+  .reason {
+    display: flex;
+    gap: 1.25rem;
+    padding: 2rem;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+  .reason h3 {
+    margin-bottom: 0.4rem;
+  }
+  .profile-cta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding: 2rem;
+    border-radius: var(--r-xl);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+  }
+  .profile-cta > div:nth-child(2) {
+    flex: 1 1 18rem;
+  }
+  .profile-cta__actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 900px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .story,
+    .expertise {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
