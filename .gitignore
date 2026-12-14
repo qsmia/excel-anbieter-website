@@ -8,3 +8,12 @@ public/api/storage/*
 excelanbieter-site.zip
 deploy/
 .claude/settings.local.json
+
+# Portal lives in its own private git repo (this website repo is public)
+portal/
+
+# Customer documents used only as references (contain real customer data)
+invice sample.jpeg
+
+# Portal builds (website previews and publishes in progress)
+.portal-builds/

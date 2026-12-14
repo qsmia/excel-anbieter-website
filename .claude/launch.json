@@ -6,6 +6,18 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["astro", "dev", "--port", "4321"],
       "port": 4321
+    },
+    {
+      "name": "portal-dev",
+      "runtimeExecutable": "C:/Users/TECHNOSELLERS/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.NTS.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe",
+      "runtimeArgs": ["portal/artisan", "serve", "--host", "127.0.0.1", "--port", "8000"],
+      "port": 8000
+    },
+    {
+      "name": "website-published",
+      "runtimeExecutable": "C:/Users/TECHNOSELLERS/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.NTS.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe",
+      "runtimeArgs": ["-S", "127.0.0.1:4400", "-t", "dist"],
+      "port": 4400
     }
   ]
 }

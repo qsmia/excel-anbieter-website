@@ -12,7 +12,8 @@ New corporate website for **Excel Anbieter (Pvt.) Ltd** (www.excelanbieter.com):
 
 ```
 src/
-  data/site.ts          ← ALL company facts, brands, solutions, prices, menu (edit here first)
+  data/content.json     ← ALL text, brands, solutions, menu: written by the staff portal (do not edit by hand)
+  data/site.ts          ← reads content.json (or SITE_CONTENT) and fills in {company}, {phone} … tokens
   components/           ← Header (mega menu), HeroSlider, Footer, ChatWidget, Logo, Icon, PageHero
   layouts/Base.astro    ← <head>, SEO tags, structured data
   pages/                ← one file per page; products/[brand] and solutions/[slug] are templates
@@ -39,11 +40,15 @@ The PHP endpoints don't run on the local dev server; the contact form and assist
 
 ## Updating content
 
-1. Company facts, brands, product lines, solutions and prices: `src/data/site.ts`.
-2. Keep the assistant's knowledge in sync: `public/api/lib/knowledge.md`.
-3. `npm run build`, then upload `dist/` (see `docs/DEPLOY-HOSTINGER.md`).
+Website text is edited in the staff portal (menu Website: Pages, Solutions, Principal pages, Publish). Company name, address, phone and email come from the portal's Company settings. Publishing writes `src/data/content.json`, builds the site and copies it live; every publish can be rolled back there.
 
-Adding a new brand to the Products menu = add one entry to `brands` in `site.ts`. The menu, mobile menu, brand page, footer and sitemap update automatically.
+1. Edit in the portal, press "Build a preview", check it, then "Publish".
+2. Keep the assistant's knowledge in sync: `public/api/lib/knowledge.md`.
+3. Without the portal: `npm run build` (uses the last published `src/data/content.json`), then upload `dist/` (see `docs/DEPLOY-HOSTINGER.md`).
+
+Adding a principal to the Products menu = add it in the portal (Catalogue → Principals, "Show on the website") and fill in its page under Website → Principal pages. The menu, mobile menu, brand page, footer and sitemap update on the next publish.
+
+Contact form and chat enquiries are emailed to sales@ and, when `api/config.php` has a `portal` section, also saved as leads in the portal.
 
 ## Decisions and open items
 
