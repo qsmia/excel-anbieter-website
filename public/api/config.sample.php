@@ -25,6 +25,14 @@ return [
         'sender' => 'noreply@excelanbieter.com', // Mailbox the website sends from
     ],
 
+    // Excel Anbieter portal: every form and chat enquiry is also saved there as a lead.
+    // token = the same long random value as WEBSITE_LEADS_TOKEN in the portal's .env.
+    // Leave empty to only email sales@ (as before).
+    'portal' => [
+        'leads_url' => 'https://portal.excelanbieter.com/api/website/leads',
+        'token' => '',
+    ],
+
     'mail' => [
         'to' => ['sales@excelanbieter.com'], // All form and chat leads go here
         'auto_reply' => true,                // English confirmation to the visitor

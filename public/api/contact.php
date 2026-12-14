@@ -1,8 +1,9 @@
 <?php
 /**
  * POST /api/contact.php — website contact/quote form and AI-assistant leads.
- * Emails the lead to sales@excelanbieter.com (via Microsoft 365) and keeps a
- * JSON copy in storage/leads so nothing is lost if email delivery fails.
+ * Emails the lead to sales@excelanbieter.com (via Microsoft 365), keeps a
+ * JSON copy in storage/leads so nothing is lost if email delivery fails, and
+ * (when config.php has a 'portal' section) saves it as a lead in the portal.
  */
 declare(strict_types=1);
 
@@ -80,6 +81,32 @@ $lead = [
     json_encode($lead, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
     LOCK_EX
 );
+
+// Into the portal as a lead with a follow-up (Sales → Leads). Never blocks the email.
+$portal = $cfg['portal'] ?? [];
+if (!empty($portal['leads_url']) && !empty($portal['token'])) {
+    $res = ea_http_post(
+        (string) $portal['leads_url'],
+        ['Content-Type: application/json', 'Accept: application/json', 'Authorization: Bearer ' . $portal['token']],
+        (string) json_encode([
+            'source' => $source === 'chat' ? 'chat' : 'website',
+            'name' => $name,
+            'email' => $email,
+            'phone' => $phone,
+            'company' => $company,
+            'interest' => $interest,
+            'size' => $size,
+            'timeline' => $timeline,
+            'message' => $message,
+            'page' => $page,
+            'transcript' => mb_substr($transcript, 0, 30000),
+        ], JSON_UNESCAPED_UNICODE),
+        8
+    );
+    if ($res['status'] < 200 || $res['status'] >= 300) {
+        ea_log('contact', 'Portal lead not saved (HTTP ' . $res['status'] . ($res['error'] !== '' ? ', ' . $res['error'] : '') . '): ' . $name);
+    }
+}
 
 $subject = $source === 'chat'
     ? 'New AI assistant lead — ' . $name
