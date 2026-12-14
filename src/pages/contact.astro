@@ -2,39 +2,38 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { company, brands, solutions, whatsappLink } from '../data/site';
-
+import { company, brands, solutions, pages, addressLine, whatsappLink } from '../data/site';
+const page = pages.contact;
+const form = page.form;
 const interests = [
   ...solutions.map((s) => s.title),
   ...brands.filter((b) => b.slug !== 'microsoft').map((b) => `${b.name} products`),
-  'Licence renewal',
-  'General consultation',
-  'Other',
+  ...(form.interests as string[]),
 ];
 ---
-<Base title="Contact & quotes" description="Talk to Excel Anbieter about Microsoft licences, Azure, Dell Technologies, HP or Kaspersky. Request a quote or a free consultation — we reply within 24 hours.">
+<Base title={page.seo.title} description={page.seo.description}>
   <PageHero
-    eyebrow="Contact"
-    title="Let’s talk about what you need."
-    lead="Request a quote, book a free consultation or ask a question. Our team replies within 24 hours — usually much sooner."
+    eyebrow={page.hero.eyebrow}
+    title={page.hero.title}
+    lead={page.hero.lead}
     crumbs={[{ label: 'Contact' }]}
   >
     <div slot="aside" class="cards">
       <a class="cc" href={`mailto:${company.email}`}>
         <span class="cc__icon"><Icon name="mail" /></span>
-        <span><span class="cc__label">Email sales</span><span class="cc__value">{company.email}</span></span>
+        <span><span class="cc__label">{page.cards.email}</span><span class="cc__value">{company.email}</span></span>
       </a>
       <a class="cc" href={`tel:${company.phoneHref}`}>
         <span class="cc__icon"><Icon name="phone" /></span>
-        <span><span class="cc__label">Call us</span><span class="cc__value">{company.phone}</span></span>
+        <span><span class="cc__label">{page.cards.call}</span><span class="cc__value">{company.phone}</span></span>
       </a>
       <a class="cc" href={whatsappLink()} target="_blank" rel="noopener">
         <span class="cc__icon cc__icon--wa"><Icon name="message-circle" /></span>
-        <span><span class="cc__label">WhatsApp</span><span class="cc__value">Chat with our team</span></span>
+        <span><span class="cc__label">{page.cards.whatsapp}</span><span class="cc__value">{page.cards.whatsappValue}</span></span>
       </a>
       <div class="cc cc--static">
         <span class="cc__icon"><Icon name="clock" /></span>
-        <span><span class="cc__label">Office hours</span><span class="cc__value">{company.hours}</span></span>
+        <span><span class="cc__label">{page.cards.hours}</span><span class="cc__value">{company.hours}</span></span>
       </div>
     </div>
   </PageHero>
@@ -43,9 +42,9 @@ const interests = [
     <div class="container contact">
       <div class="contact__form-wrap reveal">
         <div class="contact__head">
-          <p class="eyebrow">Request a quote</p>
-          <h2>Send us your requirement.</h2>
-          <p class="muted">Fields marked * are required. Your message goes straight to our sales team at {company.email}.</p>
+          <p class="eyebrow">{form.eyebrow}</p>
+          <h2>{form.heading}</h2>
+          <p class="muted">{form.intro}</p>
         </div>
 
         <form class="form" data-contact-form novalidate>
@@ -87,28 +86,20 @@ const interests = [
               <span>Number of users / devices</span>
               <select name="size">
                 <option value="">Select…</option>
-                <option>1–10</option>
-                <option>11–50</option>
-                <option>51–250</option>
-                <option>251–1,000</option>
-                <option>1,000+</option>
+                {(form.sizes as string[]).map((o) => <option>{o}</option>)}
               </select>
             </label>
             <label class="field">
               <span>Timeline</span>
               <select name="timeline">
                 <option value="">Select…</option>
-                <option>As soon as possible</option>
-                <option>Within 1 month</option>
-                <option>1–3 months</option>
-                <option>3–6 months</option>
-                <option>Just exploring</option>
+                {(form.timelines as string[]).map((o) => <option>{o}</option>)}
               </select>
             </label>
           </div>
           <label class="field">
             <span>How can we help? *</span>
-            <textarea name="message" rows="6" required placeholder="Tell us about your requirement — products, quantities, current setup or any questions."></textarea>
+            <textarea name="message" rows="6" required placeholder={form.placeholder}></textarea>
           </label>
           <input type="text" name="website" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="hidden" name="startedAt" />
@@ -118,44 +109,42 @@ const interests = [
           </label>
           <div class="form__actions">
             <button type="submit" class="btn btn--primary btn--lg" data-submit>
-              <span data-label>Send message</span>
+              <span data-label>{form.submit}</span>
               <Icon name="send-horizontal" />
             </button>
-            <p class="form__alt">Prefer chat? <a href={whatsappLink()} target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+            <p class="form__alt">{form.altText} <a href={whatsappLink()} target="_blank" rel="noopener">{form.altLink}</a></p>
           </div>
           <div class="form__status" role="status" aria-live="polite" data-status></div>
         </form>
 
         <div class="success" data-success hidden>
           <span class="success__icon"><Icon name="check" size={30} /></span>
-          <h3>Thank you — your message is on its way.</h3>
-          <p class="muted">We’ve sent a copy to your inbox. A member of our sales team will reply within 24 hours.</p>
-          <a class="btn btn--outline" href="/">Back to home</a>
+          <h3>{form.successTitle}</h3>
+          <p class="muted">{form.successText}</p>
+          <a class="btn btn--outline" href="/">{form.successButton}</a>
         </div>
       </div>
 
       <aside class="contact__aside reveal" style="--d:.1s">
         <div class="next">
-          <p class="eyebrow">What happens next</p>
+          <p class="eyebrow">{page.next.eyebrow}</p>
           <ol class="next__list">
-            <li><span>1</span><div><strong>We review your request</strong><p>The right specialist picks it up the same day.</p></div></li>
-            <li><span>2</span><div><strong>We get in touch</strong><p>A short call or email to confirm details and requirements.</p></div></li>
-            <li><span>3</span><div><strong>You receive a proposal</strong><p>Licences, hardware and services in one clear quote.</p></div></li>
+            {(page.next.items as { title: string; text: string }[]).map((n, i) => <li><span>{i + 1}</span><div><strong>{n.title}</strong><p>{n.text}</p></div></li>)}
           </ol>
         </div>
         <div class="office">
           <Icon name="map-pin" />
           <div>
-            <strong>Office</strong>
-            <p>{[company.address.line1, company.address.city, company.address.country].filter(Boolean).join(', ')}</p>
-            {company.mapUrl && <a class="link-arrow" href={company.mapUrl} target="_blank" rel="noopener">Open in Google Maps <Icon name="arrow-up-right" /></a>}
+            <strong>{page.office.heading}</strong>
+            <p>{addressLine}</p>
+            {company.mapUrl && <a class="link-arrow" href={company.mapUrl} target="_blank" rel="noopener">{page.office.mapLink} <Icon name="arrow-up-right" /></a>}
           </div>
         </div>
         <div class="office">
           <Icon name="life-buoy" />
           <div>
-            <strong>Existing customer?</strong>
-            <p>For technical support, email <a href={`mailto:${company.email}`}>{company.email}</a> or WhatsApp us.</p>
+            <strong>{page.office.supportHeading}</strong>
+            <p>{page.office.supportBefore} <a href={`mailto:${company.email}`}>{company.email}</a> {page.office.supportAfter}</p>
           </div>
         </div>
       </aside>

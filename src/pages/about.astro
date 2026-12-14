@@ -2,30 +2,17 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { company, stats } from '../data/site';
+import { stats, pages } from '../data/site';
+const page = pages.about;
 
-const values = [
-  { icon: 'target', title: 'Our mission', text: 'To empower businesses with Microsoft technology and trusted hardware that drive growth, efficiency and a real competitive advantage.' },
-  { icon: 'eye', title: 'Our vision', text: 'To be the leading technology partner in the region, recognised for excellent delivery and lasting customer relationships.' },
-  { icon: 'gem', title: 'Our values', text: 'Excellence, innovation, integrity, customer focus and continuous learning guide every project we take on.' },
-];
-
-const expertise = ['Cloud platform (Azure)', 'Modern work (Microsoft 365)', 'Data & analytics', 'Application development', 'DevOps', 'Security & identity'];
-// EDITABLE: certifications held by the team.
-const certs = ['Azure Solutions Architect', 'Microsoft 365 Enterprise Administrator', 'Power Platform Developer', 'Security Administrator'];
-
-const reasons = [
-  { icon: 'badge-check', title: 'Proven track record', text: 'Over a decade of Microsoft implementations across healthcare, finance, manufacturing and education.' },
-  { icon: 'building-2', title: 'Industry expertise', text: 'We understand sector requirements and compliance standards, so solutions fit how you actually work.' },
-  { icon: 'repeat', title: 'End-to-end service', text: 'From first consultation to licences, hardware, deployment and ongoing support — one accountable team.' },
-  { icon: 'heart-handshake', title: 'Customer-centric', text: 'We start with your business goals and measure success by the value you get, not the boxes we ship.' },
-];
+const values = page.values.items as { icon: string; title: string; text: string }[];
+const reasons = page.reasons.items as { icon: string; title: string; text: string }[];
 ---
-<Base title="About us" description={`${company.name} is a Pakistan-based Microsoft cloud partner supplying and supporting Microsoft, Dell Technologies, HP and Kaspersky since ${company.founded}.`}>
+<Base title={page.seo.title} description={page.seo.description}>
   <PageHero
-    eyebrow="About us"
-    title={`Helping Pakistani businesses run better on Microsoft since ${company.founded}.`}
-    lead="Excel Anbieter began with a small team of Microsoft specialists who believed cloud and modern workplace tools could transform how local businesses work. Today we license, supply and support the full stack — Microsoft cloud, Dell Technologies infrastructure, HP devices and Kaspersky security."
+    eyebrow={page.hero.eyebrow}
+    title={page.hero.title}
+    lead={page.hero.lead}
     crumbs={[{ label: 'About us' }]}
   />
 
@@ -42,13 +29,12 @@ const reasons = [
   <section class="section section--paper2">
     <div class="container story">
       <div class="reveal">
-        <p class="eyebrow">Our story</p>
-        <h2>Deep technical skill, delivered with a customer-first mindset.</h2>
+        <p class="eyebrow">{page.story.eyebrow}</p>
+        <h2>{page.story.heading}</h2>
       </div>
       <div class="story__text reveal" style="--d:.08s">
-        <p class="lead">We were founded with a simple idea: businesses deserve a technology partner who understands both the licences they buy and the systems those licences run on.</p>
-        <p>As a Microsoft Cloud Solution Provider partner, we deliver email migrations, Azure environments, Power BI reporting, security hardening and custom Power Platform apps. As our customers grew, so did our portfolio: we now supply Dell Technologies servers and storage, HP business devices and Kaspersky security, so one team can quote, deploy and support the whole solution.</p>
-        <p>Our certified engineers stay current with the latest Microsoft technologies and best practices, and every engagement is measured by one thing: real business value for our customers.</p>
+        <p class="lead">{page.story.lead}</p>
+        {page.story.paragraphs.map((text: string) => <p>{text}</p>)}
       </div>
     </div>
   </section>
@@ -71,21 +57,21 @@ const reasons = [
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="container expertise" style="position:relative">
       <div class="reveal">
-        <p class="eyebrow">Expertise</p>
-        <h2>Certified skills across the Microsoft cloud.</h2>
-        <p class="lead" style="margin-top:1rem">Our team holds Microsoft certifications and keeps them current, so your environment is designed and run to Microsoft’s own standards.</p>
+        <p class="eyebrow">{page.expertise.eyebrow}</p>
+        <h2>{page.expertise.heading}</h2>
+        <p class="lead" style="margin-top:1rem">{page.expertise.lead}</p>
       </div>
       <div class="expertise__cols">
         <div class="reveal" style="--d:.06s">
-          <p class="expertise__head">Areas of expertise</p>
+          <p class="expertise__head">{page.expertise.areasHeading}</p>
           <ul class="tags">
-            {expertise.map((e) => <li>{e}</li>)}
+            {page.expertise.areas.map((e: string) => <li>{e}</li>)}
           </ul>
         </div>
         <div class="reveal" style="--d:.12s">
-          <p class="expertise__head">Team certifications</p>
+          <p class="expertise__head">{page.expertise.certsHeading}</p>
           <ul class="certs">
-            {certs.map((c) => <li><Icon name="badge-check" size={20} />Microsoft Certified: {c}</li>)}
+            {page.expertise.certs.map((c: string) => <li><Icon name="badge-check" size={20} />{c}</li>)}
           </ul>
         </div>
       </div>
@@ -95,8 +81,8 @@ const reasons = [
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Why partner with us</p>
-        <h2>The advantages of working with Excel Anbieter.</h2>
+        <p class="eyebrow">{page.reasons.eyebrow}</p>
+        <h2>{page.reasons.heading}</h2>
       </div>
       <div class="grid grid-2">
         {reasons.map((r, i) => (
@@ -116,12 +102,12 @@ const reasons = [
       <div class="profile-cta reveal">
         <span class="icon-tile"><Icon name="file-text" /></span>
         <div>
-          <h3>Company profile</h3>
-          <p class="muted">Everything about Excel Anbieter in one document — ideal for procurement and vendor registration.</p>
+          <h3>{page.profile.title}</h3>
+          <p class="muted">{page.profile.text}</p>
         </div>
         <div class="profile-cta__actions">
-          <a class="btn btn--outline" href="/company-profile/">View online</a>
-          <a class="btn btn--primary" href="/company-profile.pdf" download="Excel-Anbieter-Company-Profile.pdf"><Icon name="download" /> Download PDF</a>
+          <a class="btn btn--outline" href="/company-profile/">{page.profile.view}</a>
+          <a class="btn btn--primary" href="/company-profile.pdf" download="Excel-Anbieter-Company-Profile.pdf"><Icon name="download" /> {page.profile.download}</a>
         </div>
       </div>
     </div>

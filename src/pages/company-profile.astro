@@ -1,51 +1,33 @@
 ---
 // Company profile — A4 brochure that reads well on screen and prints/exports to PDF.
-// The downloadable PDF (public/company-profile.pdf) is generated from this page by
-// tools/make-profile-pdf.mjs. Re-run it after editing content.
+// Text is edited in the portal (Website → Pages → Company profile). Each portal build
+// prints this page to company-profile.pdf when Edge/Chrome is on the server; otherwise
+// run tools/make-profile-pdf.mjs and keep public/company-profile.pdf up to date.
 import '@fontsource-variable/inter';
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { company, brands, solutions, partnerBadge, whatsappLink } from '../data/site';
+import { company, brands, solutions, pages, partnerBadge } from '../data/site';
+const page = pages.profile;
 
 const year = new Date().getFullYear();
-const years = year - company.founded;
 const pick = solutions.filter((s) => s.slug !== 'support');
 const support = solutions.find((s) => s.slug === 'support')!;
 
-const facts = [
-  { icon: 'calendar', label: 'Founded', value: String(company.founded) },
-  { icon: 'map-pin', label: 'Headquarters', value: `${company.address.city}, ${company.address.country}` },
-  { icon: 'badge-check', label: 'Microsoft', value: company.partnerLine },
-  { icon: 'boxes', label: 'Brands', value: 'Microsoft · Dell Technologies · HP · Kaspersky' },
-  { icon: 'clock', label: 'Response', value: `Every enquiry answered ${company.responseTime}` },
-  { icon: 'dollar-sign', label: 'Pricing', value: 'Transparent USD pricing, quoted in writing' },
-];
-
-const steps = [
-  { n: '01', title: 'Assess', text: 'We review your current setup, licences and goals.' },
-  { n: '02', title: 'Propose', text: 'One proposal covering licences, hardware, services and timeline.' },
-  { n: '03', title: 'Deploy', text: 'Certified engineers migrate, configure and secure everything.' },
-  { n: '04', title: 'Support', text: 'Help desk, health checks and renewal tracking afterwards.' },
-];
-
-const why = [
-  { icon: 'layers', title: 'One partner, full stack', text: 'Licences, hardware and services in one quote, with one accountable team.' },
-  { icon: 'shield-check', title: 'Genuine and compliant', text: 'Official channels, manufacturer warranty and licence compliance.' },
-  { icon: 'refresh-cw', title: 'Renewals managed', text: 'We track every subscription and contact you before each renewal.' },
-  { icon: 'headset', title: 'Local, responsive support', text: 'Engineers in Pakistan, reachable by phone, email and WhatsApp.' },
-];
+const facts = page.about.facts as { icon: string; label: string; value: string }[];
+const steps = (page.steps.items as { title: string; text: string }[]).map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0') }));
+const why = page.why.items as { icon: string; title: string; text: string }[];
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Company profile | {company.short}</title>
-    <meta name="description" content={`${company.name} company profile: Microsoft cloud, Dell Technologies, HP and Kaspersky — licensed, deployed and supported since ${company.founded}.`} />
+    <title>{page.seo.title}</title>
+    <meta name="description" content={page.seo.description} />
     <link rel="canonical" href={new URL('/company-profile/', Astro.site).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:title" content={`Company profile | ${company.short}`} />
+    <meta property="og:title" content={page.seo.title} />
     <meta property="og:image" content={new URL('/og-image.png', Astro.site).href} />
   </head>
   <body class="cp">
@@ -67,12 +49,12 @@ const why = [
             <svg viewBox="0 0 830 250" aria-hidden="true"><path d="M412 37 H126 A89 89 0 0 0 126 215 H446 L618 50 L788 210" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"></path><path d="M124 126 H386" stroke="#ec4e36" stroke-width="52" stroke-linecap="round"></path><circle cx="621" cy="184" r="33" fill="#ec4e36"></circle></svg>
             <span><strong>EXCEL ANBIETER</strong><small>(PVT.) LTD</small></span>
           </div>
-          <span class="cover__year">Company profile {year}</span>
+          <span class="cover__year">{page.cover.label} {year}</span>
         </header>
         <div class="cover__main">
-          <p class="eyebrow">Since {company.founded} · {company.address.city}, {company.address.country}</p>
-          <h1>Microsoft cloud, enterprise hardware and security —<br /><span class="text-gradient">licensed, deployed and supported.</span></h1>
-          <p class="cover__lead">One partner for the licences, the hardware and the people who make them work.</p>
+          <p class="eyebrow">{page.cover.eyebrow}</p>
+          <h1>{page.cover.title1}<br /><span class="text-gradient">{page.cover.title2}</span></h1>
+          <p class="cover__lead">{page.cover.lead}</p>
         </div>
         <div class="cover__brands">
           {brands.map((b) => (
@@ -91,13 +73,12 @@ const why = [
 
       <!-- 2. About -->
       <section class="sheet">
-        <div class="sheet__head"><span class="sheet__num">01</span><p class="eyebrow">Who we are</p></div>
-        <h2>Helping businesses in Pakistan run better on Microsoft since {company.founded}.</h2>
+        <div class="sheet__head"><span class="sheet__num">01</span><p class="eyebrow">{page.about.eyebrow}</p></div>
+        <h2>{page.about.heading}</h2>
         <div class="about">
           <div class="about__text">
-            <p class="lead">Excel Anbieter began with a small team of Microsoft specialists who believed cloud and modern workplace tools could transform how local businesses work.</p>
-            <p>For more than {years} years we have helped organisations move to Microsoft 365, build on Azure, secure their users and devices, and turn their data into decisions. As our customers grew, so did our portfolio: today we also supply Dell Technologies servers, storage and PCs, HP business devices and printing, and Kaspersky business security.</p>
-            <p>The result is simple for our customers — one quote, one point of contact and one team accountable for the outcome, from the first licence to ongoing support.</p>
+            <p class="lead">{page.about.lead}</p>
+            {page.about.paragraphs.map((text: string) => <p>{text}</p>)}
           </div>
           <ul class="facts">
             {facts.map((f) => (
@@ -106,17 +87,15 @@ const why = [
           </ul>
         </div>
         <div class="mvv">
-          <div><Icon name="target" size={22} /><h3>Mission</h3><p>Empower businesses of every size with Microsoft technology and trusted hardware that drive growth, efficiency and a real competitive edge.</p></div>
-          <div><Icon name="eye" size={22} /><h3>Vision</h3><p>Be Pakistan’s most trusted partner for Microsoft cloud and enterprise technology, known for excellent delivery and lasting relationships.</p></div>
-          <div><Icon name="gem" size={22} /><h3>Values</h3><p>Excellence, integrity, innovation, customer focus and continuous learning in everything we deliver.</p></div>
+          {(page.about.mission as { icon: string; title: string; text: string }[]).map((m) => <div><Icon name={m.icon} size={22} /><h3>{m.title}</h3><p>{m.text}</p></div>)}
         </div>
-        <footer class="sheet__foot"><span>{company.name}</span><span>Company profile {year}</span></footer>
+        <footer class="sheet__foot"><span>{company.name}</span><span>{page.cover.label} {year}</span></footer>
       </section>
 
       <!-- 3. Solutions -->
       <section class="sheet">
-        <div class="sheet__head"><span class="sheet__num">02</span><p class="eyebrow">What we do</p></div>
-        <h2>Microsoft solutions, delivered end to end.</h2>
+        <div class="sheet__head"><span class="sheet__num">02</span><p class="eyebrow">{page.solutions.eyebrow}</p></div>
+        <h2>{page.solutions.heading}</h2>
         <div class="sols">
           {pick.map((s) => (
             <article class="sol">
@@ -131,15 +110,15 @@ const why = [
         </div>
         <div class="band">
           <Icon name="life-buoy" size={24} />
-          <div><strong>{support.title}</strong><p>{support.short} Basic, Premium and Enterprise cover with help desk, health checks and up to 24/7 monitoring.</p></div>
+          <div><strong>{support.title}</strong><p>{support.short} {page.solutions.supportText}</p></div>
         </div>
-        <footer class="sheet__foot"><span>{company.name}</span><span>Company profile {year}</span></footer>
+        <footer class="sheet__foot"><span>{company.name}</span><span>{page.cover.label} {year}</span></footer>
       </section>
 
       <!-- 4. Brands -->
       <section class="sheet">
-        <div class="sheet__head"><span class="sheet__num">03</span><p class="eyebrow">Products by brand</p></div>
-        <h2>The platforms you trust, from a partner who deploys them.</h2>
+        <div class="sheet__head"><span class="sheet__num">03</span><p class="eyebrow">{page.brands.eyebrow}</p></div>
+        <h2>{page.brands.heading}</h2>
         <div class="brands">
           {brands.map((b) => (
             <article class="brand" style={`--brand:${b.accent}`}>
@@ -153,34 +132,31 @@ const why = [
             </article>
           ))}
         </div>
-        <footer class="sheet__foot"><span>{company.name}</span><span>Company profile {year}</span></footer>
+        <footer class="sheet__foot"><span>{company.name}</span><span>{page.cover.label} {year}</span></footer>
       </section>
 
       <!-- 5. How we work -->
       <section class="sheet">
-        <div class="sheet__head"><span class="sheet__num">04</span><p class="eyebrow">How we work</p></div>
-        <h2>From first call to fully supported.</h2>
+        <div class="sheet__head"><span class="sheet__num">04</span><p class="eyebrow">{page.steps.eyebrow}</p></div>
+        <h2>{page.steps.heading}</h2>
         <ol class="steps">
           {steps.map((s) => (<li><span>{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></li>))}
         </ol>
         <div class="renew">
           <div>
-            <p class="eyebrow">Licensing &amp; renewals</p>
-            <h3>Clear terms. On-time renewals. No surprises.</h3>
-            <p>We explain annual and monthly commitment terms before you buy, remind you ahead of every renewal, and review seats with you so you only pay for what you use.</p>
+            <p class="eyebrow">{page.renew.eyebrow}</p>
+            <h3>{page.renew.heading}</h3>
+            <p>{page.renew.text}</p>
           </div>
           <ul class="check-list">
-            <li>Annual and monthly Microsoft terms explained up front</li>
-            <li>Reminders before every renewal date</li>
-            <li>Seat reviews for Microsoft and Kaspersky</li>
-            <li>Transparent USD pricing, quoted in writing</li>
+            {page.renew.points.map((point: string) => <li>{point}</li>)}
           </ul>
         </div>
-        <h3 class="why__title">Why choose Excel Anbieter</h3>
+        <h3 class="why__title">{page.why.heading}</h3>
         <div class="why">
           {why.map((w) => (<div><span class="why__icon"><Icon name={w.icon} size={20} /></span><strong>{w.title}</strong><p>{w.text}</p></div>))}
         </div>
-        <footer class="sheet__foot"><span>{company.name}</span><span>Company profile {year}</span></footer>
+        <footer class="sheet__foot"><span>{company.name}</span><span>{page.cover.label} {year}</span></footer>
       </section>
 
       <!-- 6. Back cover -->
@@ -188,9 +164,9 @@ const why = [
         <div class="cover__grid" aria-hidden="true"></div>
         <div class="cover__glow cover__glow--low" aria-hidden="true"></div>
         <div class="back__main">
-          <p class="eyebrow">Let’s talk</p>
-          <h2>Tell us what you need. We’ll come back with a plan and a quote.</h2>
-          <p class="cover__lead">Free consultation · Licences, hardware and services in one proposal · Reply {company.responseTime}</p>
+          <p class="eyebrow">{page.back.eyebrow}</p>
+          <h2>{page.back.heading}</h2>
+          <p class="cover__lead">{page.back.lead}</p>
         </div>
         <ul class="back__contacts">
           <li><Icon name="mail" size={22} /><span><small>Email</small><strong>{company.email}</strong></span></li>
@@ -203,7 +179,7 @@ const why = [
             <svg viewBox="0 0 830 250" aria-hidden="true"><path d="M412 37 H126 A89 89 0 0 0 126 215 H446 L618 50 L788 210" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"></path><path d="M124 126 H386" stroke="#ec4e36" stroke-width="52" stroke-linecap="round"></path><circle cx="621" cy="184" r="33" fill="#ec4e36"></circle></svg>
             <span><strong>EXCEL ANBIETER</strong><small>(PVT.) LTD</small></span>
           </div>
-          <small>Microsoft, Dell Technologies, HP and Kaspersky are trademarks of their respective owners.</small>
+          <small>{pages.global.footer.trademark}</small>
         </footer>
       </section>
     </main>

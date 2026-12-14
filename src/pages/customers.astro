@@ -2,57 +2,28 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { industries, testimonials } from '../data/site';
+import { industries, testimonials, pages } from '../data/site';
 
-// Typical engagements (no client names or invented metrics).
-// Replace / extend with verified, approved customer stories when available.
-const projects = [
-  {
-    icon: 'mail',
-    tag: 'Microsoft 365',
-    title: 'Multi-branch move to Microsoft 365',
-    challenge: 'Email on ageing on-premises servers, files spread across shared drives and no secure way for branches to collaborate.',
-    delivered: ['Exchange Online migration in planned windows', 'Teams and SharePoint for every branch', 'MFA and Conditional Access for all users'],
-  },
-  {
-    icon: 'cloud',
-    tag: 'Azure',
-    title: 'Data-centre exit to Azure with disaster recovery',
-    challenge: 'Critical applications on end-of-life hardware, with strict security requirements and no tested recovery plan.',
-    delivered: ['Landing zone with governance and policies', 'Workload migration with minimal downtime', 'Azure Backup and Site Recovery, tested'],
-  },
-  {
-    icon: 'chart-column',
-    tag: 'Data & AI',
-    title: 'Power BI reporting for operations',
-    challenge: 'Management reports built by hand in spreadsheets, always a week out of date.',
-    delivered: ['Automated data pipelines from ERP', 'Executive and shop-floor dashboards', 'Self-service training for analysts'],
-  },
-  {
-    icon: 'shield-check',
-    tag: 'Security',
-    title: 'Security hardening across every endpoint',
-    challenge: 'Mixed antivirus, no central visibility and rising phishing attempts.',
-    delivered: ['Microsoft Defender and Kaspersky Next deployed centrally', 'Identity protection with Entra ID', 'Monthly security reporting'],
-  },
-];
+// Typical engagements (no client names or invented metrics); testimonials only when real and approved.
+const page = pages.customers;
+const projects = page.projects.items as { icon: string; tag: string; title: string; challenge: string; delivered: string[] }[];
 ---
-<Base title="Customer stories" description="How businesses in Pakistan work better with Excel Anbieter — Microsoft 365, Azure, Power BI and security projects across industries.">
+<Base title={page.seo.title} description={page.seo.description}>
   <PageHero
-    eyebrow="Customers"
-    title="Built for businesses that can’t afford downtime."
-    lead="From growing SMEs to multi-branch organisations, our customers rely on us for licences, infrastructure and the support that keeps them running."
+    eyebrow={page.hero.eyebrow}
+    title={page.hero.title}
+    lead={page.hero.lead}
     crumbs={[{ label: 'Customer stories' }]}
   >
-    <a class="btn btn--primary btn--lg" href="/contact/#quote">Start your project <Icon name="arrow-right" class="arrow" /></a>
+    <a class="btn btn--primary btn--lg" href="/contact/#quote">{page.hero.button} <Icon name="arrow-right" class="arrow" /></a>
   </PageHero>
 
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">What we deliver</p>
-        <h2>Typical projects, start to finish.</h2>
-        <p class="lead">A look at the kind of work we do every week. Ask us for references in your industry.</p>
+        <p class="eyebrow">{page.projects.eyebrow}</p>
+        <h2>{page.projects.heading}</h2>
+        <p class="lead">{page.projects.lead}</p>
       </div>
       <div class="projects">
         {projects.map((p, i) => (
@@ -63,11 +34,11 @@ const projects = [
             </header>
             <h3>{p.title}</h3>
             <div class="proj__block">
-              <p class="proj__label">The challenge</p>
+              <p class="proj__label">{page.projects.challengeLabel}</p>
               <p class="muted">{p.challenge}</p>
             </div>
             <div class="proj__block">
-              <p class="proj__label">What we delivered</p>
+              <p class="proj__label">{page.projects.deliveredLabel}</p>
               <ul class="check-list">
                 {p.delivered.map((d) => <li>{d}</li>)}
               </ul>
@@ -82,8 +53,8 @@ const projects = [
     <section class="section section--paper2">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Client feedback</p>
-          <h2>In our clients’ words.</h2>
+          <p class="eyebrow">{page.testimonials.eyebrow}</p>
+          <h2>{page.testimonials.heading}</h2>
         </div>
         <div class="tgrid">
           {testimonials.map((t, i) => (
@@ -102,8 +73,8 @@ const projects = [
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="container ind" style="position:relative">
       <div class="reveal">
-        <p class="eyebrow">Industries</p>
-        <h2>Experience across sectors.</h2>
+        <p class="eyebrow">{page.industries.eyebrow}</p>
+        <h2>{page.industries.heading}</h2>
       </div>
       <ul class="ind__list">
         {industries.map((i) => <li class="reveal"><Icon name={i.icon} size={22} />{i.name}</li>)}
@@ -114,9 +85,9 @@ const projects = [
   <section class="section">
     <div class="container quote-cta reveal">
       <Icon name="quote" size={40} class="quote-cta__icon" />
-      <h2>Your success story could be next.</h2>
-      <p class="lead">Tell us about your goals and we’ll show you how we’d approach them — with references from similar projects.</p>
-      <a class="btn btn--primary btn--lg" href="/contact/#quote">Talk to our team <Icon name="arrow-right" class="arrow" /></a>
+      <h2>{page.cta.heading}</h2>
+      <p class="lead">{page.cta.lead}</p>
+      <a class="btn btn--primary btn--lg" href="/contact/#quote">{page.cta.button} <Icon name="arrow-right" class="arrow" /></a>
     </div>
   </section>
 </Base>

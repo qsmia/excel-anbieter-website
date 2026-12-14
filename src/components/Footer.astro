@@ -1,19 +1,20 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { brands, solutions, company, whatsappLink } from '../data/site';
+import { brands, solutions, company, pages, addressLine, whatsappLink } from '../data/site';
 const year = new Date().getFullYear();
+const f = pages.global.footer;
 ---
 <footer class="footer">
   <div class="footer__cta">
     <div class="container footer__cta-inner">
       <div class="footer__cta-copy">
-        <p class="eyebrow">Let’s talk</p>
-        <h2>Tell us what you need. We’ll come back with a plan and a quote.</h2>
+        <p class="eyebrow">{f.eyebrow}</p>
+        <h2>{f.heading}</h2>
       </div>
       <div class="footer__cta-actions">
-        <a class="btn btn--primary btn--lg" href="/contact/#quote">Get a quote <Icon name="arrow-right" class="arrow" /></a>
-        <a class="btn btn--glass btn--lg" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="message-circle" /> WhatsApp</a>
+        <a class="btn btn--primary btn--lg" href="/contact/#quote">{pages.global.menu.quoteButton} <Icon name="arrow-right" class="arrow" /></a>
+        <a class="btn btn--glass btn--lg" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="message-circle" /> {f.whatsapp}</a>
       </div>
     </div>
   </div>
@@ -25,35 +26,29 @@ const year = new Date().getFullYear();
       <ul class="footer__contact">
         <li><Icon name="mail" size={17} /><a href={`mailto:${company.email}`}>{company.email}</a></li>
         <li><Icon name="phone" size={17} /><a href={`tel:${company.phoneHref}`}>{company.phone}</a></li>
-        <li><Icon name="map-pin" size={17} /><span>{[company.address.line1, company.address.city, company.address.country].filter(Boolean).join(', ')}</span></li>
+        <li><Icon name="map-pin" size={17} /><span>{addressLine}</span></li>
         <li><Icon name="clock" size={17} /><span>{company.hours}</span></li>
       </ul>
     </div>
 
     <nav class="footer__cols" aria-label="Footer">
       <div>
-        <p class="footer__head">Products</p>
+        <p class="footer__head">{f.productsHeading}</p>
         <ul>
           {brands.map((b) => <li><a href={`/products/${b.slug}/`}>{b.name}</a></li>)}
-          <li><a href="/products/">All brands</a></li>
+          <li><a href="/products/">{f.allBrands}</a></li>
         </ul>
       </div>
       <div>
-        <p class="footer__head">Solutions</p>
+        <p class="footer__head">{f.solutionsHeading}</p>
         <ul>
           {solutions.map((s) => <li><a href={`/solutions/${s.slug}/`}>{s.title}</a></li>)}
         </ul>
       </div>
       <div>
-        <p class="footer__head">Company</p>
+        <p class="footer__head">{f.companyHeading}</p>
         <ul>
-          <li><a href="/about/">About us</a></li>
-          <li><a href="/partners/">Partnerships</a></li>
-          <li><a href="/company-profile/">Company profile (PDF)</a></li>
-          <li><a href="/customers/">Customer stories</a></li>
-          <li><a href="/pricing/">Microsoft price list</a></li>
-          <li><a href="/licensing-renewals/">Licensing &amp; renewals</a></li>
-          <li><a href="/contact/">Contact</a></li>
+          {f.companyLinks.map((l: { label: string; href: string }) => <li><a href={l.href}>{l.label}</a></li>)}
         </ul>
       </div>
     </nav>
@@ -62,10 +57,10 @@ const year = new Date().getFullYear();
   <div class="container footer__bottom">
     <p>© {year} {company.name}. All rights reserved.</p>
     <p class="footer__legal">
-      <a href="/privacy/">Privacy policy</a>
-      <a href="/terms/">Terms of service</a>
+      <a href="/privacy/">{f.privacy}</a>
+      <a href="/terms/">{f.terms}</a>
     </p>
-    <p class="footer__tm">Microsoft, Dell Technologies, HP and Kaspersky are trademarks of their respective owners.</p>
+    <p class="footer__tm">{f.trademark}</p>
   </div>
 </footer>
 

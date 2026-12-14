@@ -1,40 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { company } from '../data/site';
-// DRAFT — to be reviewed by Excel Anbieter (and their legal adviser) before launch.
-const updated = '11 October 2026';
+import { pages } from '../data/site';
+// Edited in the portal (Website → Pages → Terms of service); have it reviewed before changes go live.
+const page = pages.terms;
 ---
-<Base title="Terms of service" description="Terms that apply to using the Excel Anbieter website, its forms and its AI assistant.">
-  <PageHero eyebrow="Legal" title="Terms of service" lead={`Last updated ${updated}.`} crumbs={[{ label: 'Terms of service' }]} />
+<Base title={page.seo.title} description={page.seo.description}>
+  <PageHero eyebrow={page.hero.eyebrow} title={page.hero.title} lead={page.hero.lead} crumbs={[{ label: page.hero.title }]} />
   <section class="section">
     <div class="container">
       <article class="prose">
-        <p>These terms apply to your use of <strong>{company.domain}</strong>, operated by {company.name}. By using the website you agree to them.</p>
-
-        <h2>Information on this website</h2>
-        <p>We work to keep product, pricing and service information accurate and current, but it is provided for general information only. Prices shown are indicative, may change without notice and exclude taxes unless stated. A price or offer becomes binding only when confirmed in a written quote or agreement from us.</p>
-
-        <h2>AI assistant</h2>
-        <p>The chat assistant provides automated, general guidance. It can make mistakes and cannot make commitments on our behalf. Quotes, prices, licence terms and renewal conditions are confirmed only by our team in writing.</p>
-
-        <h2>Products and licences</h2>
-        <p>Microsoft, Dell Technologies, HP, Kaspersky and other third-party products are subject to their manufacturers’ own licence terms, warranties and policies, which we will share with you before purchase.</p>
-
-        <h2>Acceptable use</h2>
-        <p>You agree not to misuse the website, including by submitting false information, sending spam through our forms, attempting to disrupt the site, or trying to make the AI assistant produce harmful content.</p>
-
-        <h2>Intellectual property</h2>
-        <p>The content and design of this website belong to {company.name}. Product names and logos are trademarks of their respective owners and are used for identification only.</p>
-
-        <h2>Liability</h2>
-        <p>To the extent permitted by law, we are not liable for any indirect or consequential loss arising from use of this website or reliance on its content.</p>
-
-        <h2>Governing law</h2>
-        <p>These terms are governed by the laws of Pakistan, and the courts of {company.address.city} have jurisdiction.</p>
-
-        <h2>Contact</h2>
-        <p>Questions about these terms: <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+        <Fragment set:html={page.body.html} />
+        {page.body.note && <p class="note">{page.body.note}</p>}
+        {page.salesTerms.show && page.salesTerms.items.length > 0 && (
+          <>
+            <h2 id="terms-of-sale">{page.salesTerms.heading}</h2>
+            <ol>
+              {page.salesTerms.items.map((item: string) => <li>{item}</li>)}
+            </ol>
+          </>
+        )}
       </article>
     </div>
   </section>

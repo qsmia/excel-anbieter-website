@@ -2,16 +2,17 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
-import { brands, whatsappLink } from '../../data/site';
+import { brands, pages, fill, whatsappLink } from '../../data/site';
+const page = pages.products;
 ---
-<Base title="Products & brands" description="Microsoft, Dell Technologies (Dell EMC), HP and Kaspersky products supplied, deployed and supported by Excel Anbieter in Pakistan.">
+<Base title={page.seo.title} description={page.seo.description}>
   <PageHero
-    eyebrow="Products & brands"
-    title="The brands you rely on, under one roof."
-    lead="Microsoft cloud licences, Dell Technologies infrastructure, HP business devices and Kaspersky security — quoted together, delivered together and supported by one team."
+    eyebrow={page.hero.eyebrow}
+    title={page.hero.title}
+    lead={page.hero.lead}
     crumbs={[{ label: 'Products' }]}
   >
-    <a class="btn btn--primary btn--lg" href="/contact/#quote">Request a combined quote <Icon name="arrow-right" class="arrow" /></a>
+    <a class="btn btn--primary btn--lg" href="/contact/#quote">{page.hero.button} <Icon name="arrow-right" class="arrow" /></a>
   </PageHero>
 
   <section class="section">
@@ -29,8 +30,8 @@ import { brands, whatsappLink } from '../../data/site';
             {b.lines.map((l) => <li><Icon name="check" size={16} />{l.title}</li>)}
           </ul>
           <div class="ab__foot">
-            <a class="btn btn--dark btn--sm" href={`/products/${b.slug}/`}>Explore {b.name} <Icon name="arrow-right" class="arrow" /></a>
-            <a class="link-arrow" href={`/contact/?brand=${b.slug}#quote`}>Get a quote</a>
+            <a class="btn btn--dark btn--sm" href={`/products/${b.slug}/`}>{fill(page.cards.explore, { name: b.name })} <Icon name="arrow-right" class="arrow" /></a>
+            <a class="link-arrow" href={`/contact/?brand=${b.slug}#quote`}>{page.cards.quote}</a>
           </div>
         </article>
       ))}
@@ -38,13 +39,13 @@ import { brands, whatsappLink } from '../../data/site';
         <header class="ab__head">
           <span class="ab__icon"><Icon name="plus" size={26} /></span>
           <div>
-            <h2>Looking for another brand?</h2>
-            <p>We source networking, storage, software and peripherals from leading vendors. Tell us what you need.</p>
+            <h2>{page.more.title}</h2>
+            <p>{page.more.text}</p>
           </div>
         </header>
         <div class="ab__foot">
-          <a class="btn btn--primary btn--sm" href="/contact/#quote">Send your requirement <Icon name="arrow-right" class="arrow" /></a>
-          <a class="link-arrow ab__wa" href={whatsappLink('Hello, do you supply this brand/product:')} target="_blank" rel="noopener">Ask on WhatsApp</a>
+          <a class="btn btn--primary btn--sm" href="/contact/#quote">{page.more.button} <Icon name="arrow-right" class="arrow" /></a>
+          <a class="link-arrow ab__wa" href={whatsappLink('Hello, do you supply this brand/product:')} target="_blank" rel="noopener">{page.more.whatsapp}</a>
         </div>
       </article>
     </div>

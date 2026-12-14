@@ -2,17 +2,18 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { solutions } from '../data/site';
+import { solutions, pages } from '../data/site';
+const page = pages.pricing;
 ---
-<Base title="Microsoft price list" description="Current Microsoft 365, Azure, Dynamics 365 and security licence prices from Excel Anbieter, a Microsoft Cloud Solution Provider partner in Pakistan.">
+<Base title={page.seo.title} description={page.seo.description}>
   <PageHero
-    eyebrow="Pricing"
-    title="Microsoft licence prices, kept current."
-    lead="Search our Microsoft price list, refreshed from Microsoft Partner Center. Need volume pricing, local-currency invoicing or a bundle with hardware? Ask for a quote."
+    eyebrow={page.hero.eyebrow}
+    title={page.hero.title}
+    lead={page.hero.lead}
     crumbs={[{ label: 'Pricing & licensing' }, { label: 'Microsoft price list' }]}
   >
-    <a class="btn btn--primary btn--lg" href="/contact/?brand=microsoft#quote">Request a quote <Icon name="arrow-right" class="arrow" /></a>
-    <a class="btn btn--glass btn--lg" href="/licensing-renewals/">How terms &amp; renewals work</a>
+    <a class="btn btn--primary btn--lg" href="/contact/?brand=microsoft#quote">{page.hero.button} <Icon name="arrow-right" class="arrow" /></a>
+    <a class="btn btn--glass btn--lg" href="/licensing-renewals/">{page.hero.button2}</a>
   </PageHero>
 
   <section class="section" id="price-list">
@@ -22,7 +23,7 @@ import { solutions } from '../data/site';
           <label class="pl__search">
             <Icon name="search" size={18} />
             <span class="sr-only">Search products</span>
-            <input type="search" placeholder="Search e.g. Business Premium, E3, Copilot…" data-search />
+            <input type="search" placeholder={page.list.search} data-search />
           </label>
           <div class="pl__filters" role="group" aria-label="Category" data-cats></div>
           <div class="pl__term" role="group" aria-label="Commitment term">
@@ -44,17 +45,17 @@ import { solutions } from '../data/site';
 
         <div class="pl__empty" data-empty hidden>
           <span class="pl__empty-icon"><Icon name="refresh-cw" size={26} /></span>
-          <h2>Our live price list is being refreshed.</h2>
-          <p class="muted">Send us the products and number of users you need, and we’ll reply with current Microsoft pricing within 24 hours.</p>
+          <h2>{page.list.emptyTitle}</h2>
+          <p class="muted">{page.list.emptyText}</p>
           <div class="pl__empty-actions">
-            <a class="btn btn--primary" href="/contact/?brand=microsoft#quote">Request current prices <Icon name="arrow-right" class="arrow" /></a>
-            <button type="button" class="btn btn--outline" data-chat-trigger>Ask our assistant</button>
+            <a class="btn btn--primary" href="/contact/?brand=microsoft#quote">{page.list.emptyButton} <Icon name="arrow-right" class="arrow" /></a>
+            <button type="button" class="btn btn--outline" data-chat-trigger>{page.list.emptyChat}</button>
           </div>
         </div>
 
         <p class="pl__note">
           <Icon name="info" size={16} />
-          All prices are in US dollars (USD), per user or unit, and <strong>exclude GST / sales tax and withholding tax</strong>, which apply as per law. Final pricing and volume discounts are confirmed in your quote.
+          {page.list.noteBefore} <strong>{page.list.noteStrong}</strong>{page.list.noteAfter}
         </p>
       </div>
     </div>
@@ -63,9 +64,9 @@ import { solutions } from '../data/site';
   <section class="section section--paper2">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Services</p>
-        <h2>Implementation &amp; support pricing.</h2>
-        <p class="lead">Starting prices for our services. Every engagement is quoted after a short discovery call.</p>
+        <p class="eyebrow">{page.services.eyebrow}</p>
+        <h2>{page.services.heading}</h2>
+        <p class="lead">{page.services.lead}</p>
       </div>
       <div class="svc-grid">
         {solutions.map((s, i) => (

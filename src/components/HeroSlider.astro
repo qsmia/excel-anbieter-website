@@ -1,61 +1,18 @@
 ---
 import Icon from './Icon.astro';
 
-const slides = [
-  {
-    id: 'm365',
-    tab: 'Microsoft 365',
-    eyebrow: 'Microsoft 365 & Copilot',
-    title: ['Modern work,', 'powered by Microsoft.'],
-    text: 'Licences, migration, Teams, SharePoint and Copilot — set up properly and supported by one local partner.',
-    primary: { label: 'Explore Microsoft 365', href: '/solutions/microsoft-365/' },
-    g1: '#ec4e36',
-    g2: '#8b7cff',
-  },
-  {
-    id: 'dell',
-    tab: 'Dell Technologies',
-    eyebrow: 'Dell Technologies infrastructure',
-    title: ['Infrastructure that', 'carries the business.'],
-    text: 'PowerEdge servers, PowerStore storage and PowerProtect backup — sized, supplied and deployed by our engineers.',
-    primary: { label: 'Explore Dell Technologies', href: '/products/dell-technologies/' },
-    g1: '#3fa9f5',
-    g2: '#ec4e36',
-  },
-  {
-    id: 'azure',
-    tab: 'Azure cloud',
-    eyebrow: 'Azure cloud',
-    title: ['Move to Azure', 'without the guesswork.'],
-    text: 'Assessment, migration, governance and cost control for workloads of every size — planned and run by certified engineers.',
-    primary: { label: 'Plan your migration', href: '/solutions/azure/' },
-    g1: '#4c8dff',
-    g2: '#2cc7b0',
-  },
-  {
-    id: 'security',
-    tab: 'Security',
-    eyebrow: 'Microsoft security & Kaspersky',
-    title: ['Protection that', 'never clocks out.'],
-    text: 'Microsoft Defender, Sentinel, Entra ID and Kaspersky — configured, monitored and kept up to date for you.',
-    primary: { label: 'Get a security assessment', href: '/solutions/security/' },
-    g1: '#2bd18f',
-    g2: '#ec4e36',
-  },
-  {
-    id: 'devices',
-    tab: 'Business devices',
-    eyebrow: 'HP & Dell business devices',
-    title: ['Laptops and desktops,', 'ready on day one.'],
-    text: 'HP and Dell business PCs delivered enrolled in Intune and set up for Microsoft 365, so your people can start working straight away.',
-    primary: { label: 'Explore HP devices', href: '/products/hp/' },
-    g1: '#2cc7b0',
-    g2: '#f5b044',
-  },
-];
----
+import { pages } from '../data/site';
+type Slide = { art: string; tab: string; eyebrow: string; title1: string; title2: string; text: string; button: string; href: string; color1: string; color2: string };
+// Slides come from Website → Pages → Home → Hero slides; `art` picks one of the drawings below.
+const hero = pages.home.hero;
+const seen = new Set<string>();
+const slides = (hero.slides as Slide[]).map((s, i) => {
+  const id = seen.has(s.art) ? `${s.art}-${i + 1}` : s.art;
+  seen.add(s.art);
+  return { id, art: s.art, tab: s.tab, eyebrow: s.eyebrow, title: [s.title1, s.title2], text: s.text, primary: { label: s.button, href: s.href }, g1: s.color1, g2: s.color2 };
+});---
 <section class="hero" data-hero aria-roledescription="carousel" aria-label="Highlights" style={`--g1:${slides[0].g1};--g2:${slides[0].g2}`}>
-  <h1 class="sr-only">Excel Anbieter — Microsoft cloud, Dell Technologies, HP and Kaspersky partner in Pakistan</h1>
+  <h1 class="sr-only">{hero.heading}</h1>
 
   <div class="hero__bg" aria-hidden="true">
     <div class="bg-grid"></div>
@@ -67,7 +24,7 @@ const slides = [
   <div class="container hero__stage">
     {slides.map((s, i) => (
       <div
-        class:list={['slide', `slide--${s.id}`, { 'is-active': i === 0 }]}
+        class:list={['slide', `slide--${s.art}`, { 'is-active': i === 0 }]}
         id={`slide-${s.id}`}
         role="group"
         aria-roledescription="slide"
@@ -86,12 +43,12 @@ const slides = [
           <p class="slide__text anim" style="--d:.3s">{s.text}</p>
           <div class="slide__actions anim" style="--d:.4s">
             <a class="btn btn--primary btn--lg" href={s.primary.href} tabindex={i === 0 ? undefined : -1}>{s.primary.label} <Icon name="arrow-right" class="arrow" /></a>
-            <a class="btn btn--glass btn--lg" href="/contact/#quote" tabindex={i === 0 ? undefined : -1}>Get a quote</a>
+            <a class="btn btn--glass btn--lg" href="/contact/#quote" tabindex={i === 0 ? undefined : -1}>{hero.secondaryButton}</a>
           </div>
         </div>
 
         <div class="slide__art" aria-hidden="true">
-          {s.id === 'm365' && (
+          {s.art === 'm365' && (
             <svg viewBox="0 0 600 560" class="art">
               <defs>
                 <linearGradient id="m-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16" /><stop offset="1" stop-color="#fff" stop-opacity=".03" /></linearGradient>
@@ -167,7 +124,7 @@ const slides = [
             </svg>
           )}
 
-          {s.id === 'dell' && (
+          {s.art === 'dell' && (
             <svg viewBox="0 0 600 560" class="art">
               <defs>
                 <linearGradient id="d-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a3b" /><stop offset="1" stop-color="#121822" /></linearGradient>
@@ -241,7 +198,7 @@ const slides = [
             </svg>
           )}
 
-          {s.id === 'azure' && (
+          {s.art === 'azure' && (
             <svg viewBox="0 0 600 560" class="art">
               <defs>
                 <radialGradient id="a-globe" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#2a4f9c" stop-opacity=".9" /><stop offset=".55" stop-color="#132447" stop-opacity=".9" /><stop offset="1" stop-color="#0b0d12" stop-opacity=".4" /></radialGradient>
@@ -304,7 +261,7 @@ const slides = [
             </svg>
           )}
 
-          {s.id === 'security' && (
+          {s.art === 'security' && (
             <svg viewBox="0 0 600 560" class="art">
               <defs>
                 <linearGradient id="s-sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2bd18f" stop-opacity="0" /><stop offset="1" stop-color="#2bd18f" stop-opacity=".45" /></linearGradient>
@@ -357,7 +314,7 @@ const slides = [
             </svg>
           )}
 
-          {s.id === 'devices' && (
+          {s.art === 'devices' && (
             <svg viewBox="0 0 600 560" class="art">
               <defs>
                 <linearGradient id="v-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173b4a" /><stop offset=".5" stop-color="#14263a" /><stop offset="1" stop-color="#2a1d36" /></linearGradient>

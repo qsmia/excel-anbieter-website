@@ -8,6 +8,7 @@ import ChatWidget from '../components/ChatWidget.astro';
 import { company } from '../data/site';
 
 interface Props {
+  /** The full page title (Website → Pages → Search engines in the portal). */
   title: string;
   description: string;
   image?: string;
@@ -16,7 +17,7 @@ interface Props {
 }
 
 const { title, description, image = '/og-image.png', noindex = false, schema = [] } = Astro.props;
-const fullTitle = title === company.short ? `${company.short} — Microsoft cloud, Dell, HP & Kaspersky partner in Pakistan` : `${title} | ${company.short}`;
+const fullTitle = title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 

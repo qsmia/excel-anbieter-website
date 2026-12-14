@@ -1,0 +1,1860 @@
+{
+    "company": {
+        "name": "Excel Anbieter (Pvt.) Ltd",
+        "short": "Excel Anbieter",
+        "domain": "www.excelanbieter.com",
+        "url": "https://www.excelanbieter.com",
+        "email": "sales@excelanbieter.com",
+        "phone": "+92 332 3923062",
+        "phoneHref": "+923323923062",
+        "whatsapp": "923323923062",
+        "address": {
+            "line1": "A-1, 1st Floor, Arshad Plaza, 4-D-15",
+            "city": "Karachi",
+            "postalCode": "74000",
+            "country": "Pakistan"
+        },
+        "tagline": "Microsoft cloud, enterprise hardware and security — licensed, deployed and supported.",
+        "hours": "Mon–Fri, 9:00 AM – 6:00 PM (PKT)",
+        "founded": 2014,
+        "partnerLine": "Microsoft Cloud Solution Provider (CSP) partner",
+        "responseTime": "within 24 hours",
+        "mapUrl": "",
+        "linkedin": ""
+    },
+    "brands": [
+        {
+            "slug": "microsoft",
+            "name": "Microsoft",
+            "menuLabel": "Microsoft",
+            "tagline": "Cloud licences, business apps & security",
+            "accent": "#4c8dff",
+            "icon": "cloud",
+            "heroTitle": "Microsoft licences and cloud, from a partner who also deploys them.",
+            "intro": "We supply Microsoft licences through the Cloud Solution Provider (CSP) programme and stay with you after the sale: setup, migration, security and renewals handled by one team.",
+            "lines": [
+                {
+                    "title": "Microsoft 365 & Copilot",
+                    "text": "Business and Enterprise plans for email, Teams, Office apps and OneDrive, plus Microsoft 365 Copilot.",
+                    "items": [
+                        "Microsoft 365 Business Basic, Standard & Premium",
+                        "Office 365 & Microsoft 365 E3 / E5",
+                        "Microsoft 365 Copilot",
+                        "Exchange Online & Teams add-ons"
+                    ]
+                },
+                {
+                    "title": "Azure",
+                    "text": "Pay-as-you-go and reserved Azure capacity, with cost governance built in.",
+                    "items": [
+                        "Azure subscriptions under CSP",
+                        "Reserved instances & savings plans",
+                        "Azure Backup & Site Recovery",
+                        "Azure Virtual Desktop"
+                    ]
+                },
+                {
+                    "title": "Dynamics 365",
+                    "text": "ERP and CRM applications for finance, sales, service and operations.",
+                    "items": [
+                        "Dynamics 365 Business Central",
+                        "Dynamics 365 Sales",
+                        "Dynamics 365 Customer Service",
+                        "Power Platform licences"
+                    ]
+                },
+                {
+                    "title": "Security & identity",
+                    "text": "Protection for users, devices and data across Microsoft 365 and Azure.",
+                    "items": [
+                        "Microsoft Defender for Business & Endpoint",
+                        "Microsoft Entra ID P1 / P2",
+                        "Microsoft Intune",
+                        "Microsoft Purview"
+                    ]
+                },
+                {
+                    "title": "Windows & server licensing",
+                    "text": "Perpetual and subscription licensing for on-premises and hybrid estates.",
+                    "items": [
+                        "Windows 11 Pro & Enterprise",
+                        "Windows Server",
+                        "SQL Server",
+                        "Remote Desktop Services CALs"
+                    ]
+                }
+            ],
+            "services": [
+                "Licence advice and right-sizing",
+                "Tenant setup and migration",
+                "Security baseline configuration",
+                "Renewal tracking and seat changes",
+                "Local billing and support"
+            ],
+            "partnerLabel": "Microsoft Cloud Solution Provider (CSP) partner",
+            "partnerTier": "",
+            "partnerNote": "We sell Microsoft cloud subscriptions through the Cloud Solution Provider (CSP) programme and provide first-line support for them.",
+            "seoTitle": "",
+            "seoDescription": ""
+        },
+        {
+            "slug": "dell-technologies",
+            "name": "Dell Technologies",
+            "menuLabel": "Dell Technologies (EMC)",
+            "tagline": "Servers, storage, data protection & PCs",
+            "accent": "#3fa9f5",
+            "icon": "server",
+            "heroTitle": "Dell Technologies infrastructure, sized for your workload.",
+            "intro": "Dell EMC is now part of Dell Technologies. We help you choose, supply and deploy its servers, storage, data protection and business PCs, then support them alongside your Microsoft environment.",
+            "lines": [
+                {
+                    "title": "PowerEdge servers",
+                    "text": "Rack, tower and modular servers for virtualisation, databases, file services and AI workloads.",
+                    "items": [
+                        "Rack servers",
+                        "Tower servers for branch offices",
+                        "GPU-ready servers for AI",
+                        "iDRAC remote management"
+                    ]
+                },
+                {
+                    "title": "Storage",
+                    "text": "From entry-level arrays to all-flash and scale-out file storage.",
+                    "items": [
+                        "PowerStore all-flash storage",
+                        "PowerVault entry storage",
+                        "PowerScale scale-out file storage",
+                        "Storage sizing and migration"
+                    ]
+                },
+                {
+                    "title": "Data protection",
+                    "text": "Backup, recovery and cyber-recovery for on-premises and cloud workloads.",
+                    "items": [
+                        "PowerProtect appliances",
+                        "Backup software and policies",
+                        "Immutable and isolated copies",
+                        "Recovery testing"
+                    ]
+                },
+                {
+                    "title": "Hyperconverged & hybrid cloud",
+                    "text": "Integrated compute and storage that runs Microsoft Azure Local and other hybrid platforms.",
+                    "items": [
+                        "Hyperconverged clusters",
+                        "Hybrid connection to Azure",
+                        "Lifecycle management"
+                    ]
+                },
+                {
+                    "title": "Business PCs & monitors",
+                    "text": "Dell Pro and Dell Pro Max devices (formerly Latitude, OptiPlex and Precision) for every role.",
+                    "items": [
+                        "Dell Pro laptops & desktops",
+                        "Dell Pro Max workstations",
+                        "Monitors and docking stations",
+                        "Warranty and support upgrades"
+                    ]
+                }
+            ],
+            "services": [
+                "Workload sizing and solution design",
+                "Supply, rack and stack",
+                "Virtualisation and migration",
+                "Warranty and support coordination",
+                "Integration with Microsoft and Azure"
+            ],
+            "partnerLabel": "Dell Technologies partner",
+            "partnerTier": "",
+            "partnerNote": "We supply Dell Technologies infrastructure and PCs, and coordinate warranty and vendor support for our customers.",
+            "seoTitle": "",
+            "seoDescription": ""
+        },
+        {
+            "slug": "hp",
+            "name": "HP",
+            "menuLabel": "HP",
+            "tagline": "Business laptops, desktops & printing",
+            "accent": "#2cc7b0",
+            "icon": "laptop",
+            "heroTitle": "HP business devices and printing, deployed ready to work.",
+            "intro": "We supply HP laptops, desktops, workstations and printers for teams of every size, and deliver them configured, enrolled and ready for Microsoft 365.",
+            "lines": [
+                {
+                    "title": "Business laptops",
+                    "text": "Secure, durable laptops for mobile and hybrid teams.",
+                    "items": [
+                        "HP EliteBook series",
+                        "HP ProBook series",
+                        "Rugged and convertible options"
+                    ]
+                },
+                {
+                    "title": "Business desktops",
+                    "text": "Tower, mini and all-in-one desktops for offices and front desks.",
+                    "items": [
+                        "HP Elite desktops",
+                        "HP Pro desktops",
+                        "All-in-one and mini PCs"
+                    ]
+                },
+                {
+                    "title": "Workstations",
+                    "text": "High-performance machines for design, engineering and data work.",
+                    "items": [
+                        "HP Z desktop workstations",
+                        "HP Z mobile workstations"
+                    ]
+                },
+                {
+                    "title": "Printing",
+                    "text": "Printers and multifunction devices with managed supplies.",
+                    "items": [
+                        "LaserJet printers",
+                        "Multifunction printers",
+                        "Managed print services"
+                    ]
+                },
+                {
+                    "title": "Displays & accessories",
+                    "text": "Monitors, docks and peripherals that match your fleet.",
+                    "items": [
+                        "Business monitors",
+                        "Docking stations",
+                        "Warranty extensions"
+                    ]
+                }
+            ],
+            "services": [
+                "Device standardisation and quotes",
+                "Windows Autopilot and Intune enrolment",
+                "Imaging, asset tagging and delivery",
+                "Warranty claims coordination"
+            ],
+            "partnerLabel": "HP business partner",
+            "partnerTier": "",
+            "partnerNote": "We supply HP business devices and printers, delivered configured and ready for Microsoft 365.",
+            "seoTitle": "",
+            "seoDescription": ""
+        },
+        {
+            "slug": "kaspersky",
+            "name": "Kaspersky",
+            "menuLabel": "Kaspersky",
+            "tagline": "Endpoint & business security",
+            "accent": "#2bd18f",
+            "icon": "shield-check",
+            "heroTitle": "Kaspersky business security, licensed and managed for you.",
+            "intro": "We supply Kaspersky endpoint protection for offices and enterprises, set it up centrally and keep renewals on time so protection never lapses.",
+            "lines": [
+                {
+                    "title": "Kaspersky Next",
+                    "text": "Tiered protection, detection and response for growing security needs.",
+                    "items": [
+                        "Kaspersky Next EDR Foundations",
+                        "Kaspersky Next EDR Optimum",
+                        "Kaspersky Next XDR Expert"
+                    ]
+                },
+                {
+                    "title": "Small office protection",
+                    "text": "Simple, set-and-forget security for small teams.",
+                    "items": [
+                        "Kaspersky Small Office Security",
+                        "PCs, Macs, mobiles and file servers"
+                    ]
+                },
+                {
+                    "title": "Endpoint Security for Business",
+                    "text": "Renewals for existing customers, and migration to Kaspersky Next when you are ready.",
+                    "items": [
+                        "Renewals and licence top-ups",
+                        "Upgrade path to Kaspersky Next"
+                    ]
+                },
+                {
+                    "title": "Central management",
+                    "text": "One console for policies, updates and reports across all devices.",
+                    "items": [
+                        "Kaspersky Security Center setup",
+                        "Policy and update configuration",
+                        "Monthly protection reports"
+                    ]
+                }
+            ],
+            "services": [
+                "Licence sizing and renewals",
+                "Deployment to every endpoint",
+                "Policy hardening",
+                "Incident assistance"
+            ],
+            "partnerLabel": "Kaspersky business partner",
+            "partnerTier": "",
+            "partnerNote": "We supply and manage Kaspersky business security licences, including renewals and deployment.",
+            "seoTitle": "",
+            "seoDescription": ""
+        }
+    ],
+    "solutions": [
+        {
+            "slug": "microsoft-365",
+            "title": "Microsoft 365 & Copilot",
+            "menuTitle": "Microsoft 365 & Copilot",
+            "icon": "mail",
+            "short": "Email, Teams and files moved to Microsoft 365, secured and ready for Copilot.",
+            "heroTitle": "A modern workplace on Microsoft 365, set up properly from day one.",
+            "intro": "We move your email, files and meetings to Microsoft 365 without disrupting the business, then make sure you get real value from the licences you pay for, including Microsoft 365 Copilot.",
+            "capabilities": [
+                {
+                    "title": "Exchange Online migration",
+                    "icon": "mail",
+                    "text": "From on-premises Exchange, Google Workspace or other hosts, with mailboxes moved in planned windows."
+                },
+                {
+                    "title": "Teams deployment",
+                    "icon": "users",
+                    "text": "Chat, meetings and channels configured with naming and retention rules so Teams stays tidy."
+                },
+                {
+                    "title": "SharePoint & OneDrive",
+                    "icon": "folder-open",
+                    "text": "Document libraries, intranet sites and permissions built around how your teams work."
+                },
+                {
+                    "title": "Copilot readiness",
+                    "icon": "sparkles",
+                    "text": "Data, permission and licence review before Copilot is switched on, then adoption support."
+                },
+                {
+                    "title": "Security baseline",
+                    "icon": "lock",
+                    "text": "MFA, Conditional Access and Defender for Office 365 configured as standard."
+                },
+                {
+                    "title": "Power Platform",
+                    "icon": "workflow",
+                    "text": "Power Apps and Power Automate to replace paper forms and manual approvals."
+                }
+            ],
+            "outcomes": [
+                "Better collaboration across offices and remote teams",
+                "Lower on-premises infrastructure costs",
+                "Stronger security and compliance",
+                "Licences that scale with your headcount",
+                "Backed by Microsoft’s 99.9% uptime SLA"
+            ],
+            "price": "From $12.50",
+            "priceNote": "per user / month",
+            "timeline": "",
+            "cta": "Get a Microsoft 365 quote",
+            "seoTitle": "",
+            "seoDescription": "",
+            "brands": [
+                "microsoft"
+            ]
+        },
+        {
+            "slug": "azure",
+            "title": "Azure cloud",
+            "menuTitle": "Azure cloud",
+            "icon": "cloud",
+            "short": "Migration, infrastructure, DevOps, backup and cost control on Microsoft Azure.",
+            "heroTitle": "Azure infrastructure that is designed, migrated and managed for you.",
+            "intro": "From the first workload to a full data-centre exit, we design your Azure environment, move applications safely and keep costs under control afterwards.",
+            "capabilities": [
+                {
+                    "title": "Cloud migration",
+                    "icon": "cloud-upload",
+                    "text": "Lift-and-shift or modernise applications, with assessment, pilot and cut-over plans."
+                },
+                {
+                    "title": "Landing zone & governance",
+                    "icon": "layout-grid",
+                    "text": "Subscriptions, networking, policies and access designed before workloads arrive."
+                },
+                {
+                    "title": "Infrastructure as code",
+                    "icon": "code",
+                    "text": "Repeatable deployments with Bicep or Terraform instead of manual clicks."
+                },
+                {
+                    "title": "DevOps & CI/CD",
+                    "icon": "git-branch",
+                    "text": "Pipelines that build, test and release your applications automatically."
+                },
+                {
+                    "title": "Backup & disaster recovery",
+                    "icon": "database-backup",
+                    "text": "Azure Backup and Site Recovery so you can restore quickly after an outage."
+                },
+                {
+                    "title": "Cost optimisation",
+                    "icon": "trending-down",
+                    "text": "Rightsizing, reservations and Azure Hybrid Benefit to cut your monthly bill."
+                }
+            ],
+            "outcomes": [
+                "Scalable, flexible infrastructure",
+                "Lower capital expenditure",
+                "Enterprise-grade security and compliance",
+                "Global availability and performance",
+                "Pay only for what you use"
+            ],
+            "price": "Custom",
+            "priceNote": "based on usage and requirements",
+            "timeline": "",
+            "cta": "Book an Azure assessment",
+            "seoTitle": "",
+            "seoDescription": "",
+            "brands": [
+                "microsoft",
+                "dell-technologies"
+            ]
+        },
+        {
+            "slug": "dynamics-365",
+            "title": "Dynamics 365",
+            "menuTitle": "Dynamics 365 (ERP & CRM)",
+            "icon": "briefcase",
+            "short": "ERP and CRM that connect finance, sales, service and operations.",
+            "heroTitle": "Run finance, sales and operations on one connected platform.",
+            "intro": "Dynamics 365 brings ERP and CRM together with Microsoft 365 and Power BI. We help you pick the right applications, configure them for your processes and train your teams.",
+            "capabilities": [
+                {
+                    "title": "Business Central",
+                    "icon": "calculator",
+                    "text": "Finance, inventory, purchasing and sales for small and mid-sized businesses."
+                },
+                {
+                    "title": "Sales (CRM)",
+                    "icon": "handshake",
+                    "text": "Pipeline, quotes and customer history in one place, inside Outlook and Teams."
+                },
+                {
+                    "title": "Customer Service",
+                    "icon": "headset",
+                    "text": "Cases, SLAs and a knowledge base so every customer gets a consistent answer."
+                },
+                {
+                    "title": "Reporting with Power BI",
+                    "icon": "chart-column",
+                    "text": "Live dashboards on top of your Dynamics data for management."
+                },
+                {
+                    "title": "Data migration",
+                    "icon": "arrow-right-left",
+                    "text": "Customers, items and opening balances moved from your old system."
+                },
+                {
+                    "title": "Training & adoption",
+                    "icon": "graduation-cap",
+                    "text": "Role-based training and post go-live support for your users."
+                }
+            ],
+            "outcomes": [
+                "One source of truth for customers and finances",
+                "Faster month-end close",
+                "Better sales forecasting",
+                "Industry-specific customisation"
+            ],
+            "price": "Quoted",
+            "priceNote": "per project and licence",
+            "timeline": "",
+            "cta": "Discuss Dynamics 365",
+            "seoTitle": "",
+            "seoDescription": "",
+            "brands": [
+                "microsoft"
+            ]
+        },
+        {
+            "slug": "data-ai",
+            "title": "Data & AI (Power BI)",
+            "menuTitle": "Data & AI (Power BI)",
+            "icon": "chart-column",
+            "short": "Power BI dashboards, data platforms and AI that turn data into decisions.",
+            "heroTitle": "Turn scattered data into dashboards your leadership actually uses.",
+            "intro": "We connect your systems, model the data properly and build Power BI reports that answer real business questions, then help your teams build their own.",
+            "capabilities": [
+                {
+                    "title": "Power BI dashboards",
+                    "icon": "chart-column",
+                    "text": "Executive and operational reports designed around the decisions they support."
+                },
+                {
+                    "title": "Data warehouse design",
+                    "icon": "database",
+                    "text": "A central, governed store for data from ERP, CRM, spreadsheets and more."
+                },
+                {
+                    "title": "Data integration (ETL)",
+                    "icon": "workflow",
+                    "text": "Automated pipelines that clean and load data on a schedule."
+                },
+                {
+                    "title": "Advanced analytics & AI",
+                    "icon": "brain",
+                    "text": "Forecasting, machine learning and Azure AI services for predictive insight."
+                },
+                {
+                    "title": "Self-service BI",
+                    "icon": "users",
+                    "text": "Training and governance so business users can build reports safely."
+                },
+                {
+                    "title": "Reporting automation",
+                    "icon": "clock",
+                    "text": "Scheduled refreshes and subscriptions replace manual spreadsheet work."
+                }
+            ],
+            "outcomes": [
+                "Data-driven decision making",
+                "Real-time business insight",
+                "Improved operational efficiency",
+                "A unified view of performance"
+            ],
+            "price": "From $10",
+            "priceNote": "per user / month",
+            "timeline": "",
+            "cta": "Schedule a Power BI demo",
+            "seoTitle": "",
+            "seoDescription": "",
+            "brands": [
+                "microsoft"
+            ]
+        },
+        {
+            "slug": "security",
+            "title": "Security & compliance",
+            "menuTitle": "Security & compliance",
+            "icon": "shield-check",
+            "short": "Defender, Sentinel, Entra ID, Purview and Kaspersky — set up and monitored.",
+            "heroTitle": "Security that protects every user, device and file.",
+            "intro": "We assess where you are exposed, close the gaps with Microsoft and Kaspersky security tools, and keep watching so threats are caught early.",
+            "capabilities": [
+                {
+                    "title": "Microsoft Defender",
+                    "icon": "shield",
+                    "text": "Threat protection across endpoints, email, identities and cloud apps."
+                },
+                {
+                    "title": "Microsoft Sentinel",
+                    "icon": "radar",
+                    "text": "Cloud-native SIEM and SOAR to detect and respond to attacks."
+                },
+                {
+                    "title": "Microsoft Entra ID",
+                    "icon": "fingerprint",
+                    "text": "Identity protection, MFA and Conditional Access for every sign-in."
+                },
+                {
+                    "title": "Microsoft Purview",
+                    "icon": "file-lock",
+                    "text": "Data classification, data loss prevention and compliance reporting."
+                },
+                {
+                    "title": "Kaspersky endpoint security",
+                    "icon": "shield-check",
+                    "text": "Kaspersky Next protection deployed and managed from one console."
+                },
+                {
+                    "title": "Security assessments",
+                    "icon": "scan-search",
+                    "text": "Vulnerability assessment and penetration testing with a clear fix plan."
+                }
+            ],
+            "outcomes": [
+                "Advanced threat detection and response",
+                "Support for GDPR, HIPAA and industry frameworks",
+                "Fewer security incidents",
+                "Centralised security management",
+                "Proactive threat hunting"
+            ],
+            "price": "From $5",
+            "priceNote": "per user / month",
+            "timeline": "",
+            "cta": "Request a security assessment",
+            "seoTitle": "",
+            "seoDescription": "",
+            "brands": [
+                "microsoft",
+                "kaspersky"
+            ]
+        },
+        {
+            "slug": "custom-development",
+            "title": "Power Platform & SharePoint",
+            "menuTitle": "Power Platform & SharePoint",
+            "icon": "workflow",
+            "short": "Custom apps, automation, chatbots and SharePoint portals built on Microsoft.",
+            "heroTitle": "Custom business apps, built on the Microsoft platform you already own.",
+            "intro": "Replace spreadsheets, paper forms and email approvals with apps and workflows that run on Power Platform and SharePoint, secured by your Microsoft 365 tenant.",
+            "capabilities": [
+                {
+                    "title": "Power Apps",
+                    "icon": "app-window",
+                    "text": "Custom business applications for web, tablet and mobile."
+                },
+                {
+                    "title": "Power Automate",
+                    "icon": "workflow",
+                    "text": "Approval flows and integrations that remove repetitive work."
+                },
+                {
+                    "title": "Copilot Studio",
+                    "icon": "bot",
+                    "text": "Chatbots and agents for staff and customers (formerly Power Virtual Agents)."
+                },
+                {
+                    "title": "Power BI",
+                    "icon": "chart-column",
+                    "text": "Custom dashboards and embedded reports."
+                },
+                {
+                    "title": "SharePoint portals",
+                    "icon": "layout-panel-top",
+                    "text": "Intranets, document management systems and team sites."
+                },
+                {
+                    "title": "System integration",
+                    "icon": "plug",
+                    "text": "Connect Microsoft 365 with ERP, CRM and third-party systems."
+                }
+            ],
+            "outcomes": [
+                "Power Platform projects in 2–8 weeks",
+                "SharePoint solutions in 3–12 weeks",
+                "Built on licences you already have",
+                "Secured by Microsoft 365"
+            ],
+            "price": "Project",
+            "priceNote": "fixed quote after discovery",
+            "timeline": "2–12 weeks depending on scope",
+            "cta": "Discuss your requirements",
+            "seoTitle": "",
+            "seoDescription": "",
+            "brands": [
+                "microsoft"
+            ]
+        },
+        {
+            "slug": "support",
+            "title": "Managed support plans",
+            "menuTitle": "Managed support plans",
+            "icon": "headset",
+            "short": "Ongoing support and health checks for your Microsoft environment.",
+            "heroTitle": "Support plans that keep your Microsoft environment healthy.",
+            "intro": "Choose the level of cover that fits your business, from business-hours help to a dedicated manager and 24/7 monitoring.",
+            "capabilities": [
+                {
+                    "title": "Help desk",
+                    "icon": "headset",
+                    "text": "Email and phone support from engineers who know your setup."
+                },
+                {
+                    "title": "Health checks",
+                    "icon": "activity",
+                    "text": "Regular reviews of licences, security and service health."
+                },
+                {
+                    "title": "Proactive monitoring",
+                    "icon": "bell-ring",
+                    "text": "Alerts handled before they turn into outages."
+                },
+                {
+                    "title": "Performance tuning",
+                    "icon": "gauge",
+                    "text": "Optimisation of mail flow, Teams, SharePoint and Azure resources."
+                }
+            ],
+            "outcomes": [
+                "Predictable monthly cost",
+                "Faster resolution times",
+                "Fewer surprises at renewal"
+            ],
+            "price": "From $99",
+            "priceNote": "per month",
+            "timeline": "",
+            "cta": "Choose a support plan",
+            "seoTitle": "",
+            "seoDescription": "",
+            "brands": [
+                "microsoft"
+            ]
+        }
+    ],
+    "pages": {
+        "home": {
+            "seo": {
+                "title": "{short} — Microsoft cloud, Dell, HP & Kaspersky partner in Pakistan",
+                "description": "Excel Anbieter is a Microsoft cloud partner in Pakistan supplying and deploying Microsoft 365, Azure, Dynamics 365, Dell Technologies, HP and Kaspersky — with local support and renewals handled for you."
+            },
+            "hero": {
+                "heading": "Excel Anbieter — Microsoft cloud, Dell Technologies, HP and Kaspersky partner in Pakistan",
+                "secondaryButton": "Get a quote",
+                "slides": [
+                    {
+                        "art": "m365",
+                        "tab": "Microsoft 365",
+                        "eyebrow": "Microsoft 365 & Copilot",
+                        "title1": "Modern work,",
+                        "title2": "powered by Microsoft.",
+                        "text": "Licences, migration, Teams, SharePoint and Copilot — set up properly and supported by one local partner.",
+                        "button": "Explore Microsoft 365",
+                        "href": "/solutions/microsoft-365/",
+                        "color1": "#ec4e36",
+                        "color2": "#8b7cff"
+                    },
+                    {
+                        "art": "dell",
+                        "tab": "Dell Technologies",
+                        "eyebrow": "Dell Technologies infrastructure",
+                        "title1": "Infrastructure that",
+                        "title2": "carries the business.",
+                        "text": "PowerEdge servers, PowerStore storage and PowerProtect backup — sized, supplied and deployed by our engineers.",
+                        "button": "Explore Dell Technologies",
+                        "href": "/products/dell-technologies/",
+                        "color1": "#3fa9f5",
+                        "color2": "#ec4e36"
+                    },
+                    {
+                        "art": "azure",
+                        "tab": "Azure cloud",
+                        "eyebrow": "Azure cloud",
+                        "title1": "Move to Azure",
+                        "title2": "without the guesswork.",
+                        "text": "Assessment, migration, governance and cost control for workloads of every size — planned and run by certified engineers.",
+                        "button": "Plan your migration",
+                        "href": "/solutions/azure/",
+                        "color1": "#4c8dff",
+                        "color2": "#2cc7b0"
+                    },
+                    {
+                        "art": "security",
+                        "tab": "Security",
+                        "eyebrow": "Microsoft security & Kaspersky",
+                        "title1": "Protection that",
+                        "title2": "never clocks out.",
+                        "text": "Microsoft Defender, Sentinel, Entra ID and Kaspersky — configured, monitored and kept up to date for you.",
+                        "button": "Get a security assessment",
+                        "href": "/solutions/security/",
+                        "color1": "#2bd18f",
+                        "color2": "#ec4e36"
+                    },
+                    {
+                        "art": "devices",
+                        "tab": "Business devices",
+                        "eyebrow": "HP & Dell business devices",
+                        "title1": "Laptops and desktops,",
+                        "title2": "ready on day one.",
+                        "text": "HP and Dell business PCs delivered enrolled in Intune and set up for Microsoft 365, so your people can start working straight away.",
+                        "button": "Explore HP devices",
+                        "href": "/products/hp/",
+                        "color1": "#2cc7b0",
+                        "color2": "#f5b044"
+                    }
+                ]
+            },
+            "brandStrip": {
+                "label": "Licensed, supplied and supported by one team",
+                "more": "More brands"
+            },
+            "onePartner": {
+                "eyebrow": "Why Excel Anbieter",
+                "heading": "One partner for the licences, the hardware and the people who make them work.",
+                "lead": "Most businesses juggle a licence reseller, a hardware vendor and a separate IT company. We bring all three together — so there is one quote, one point of contact and one team accountable for the result.",
+                "link": "More about us",
+                "pillars": [
+                    {
+                        "icon": "key-round",
+                        "title": "License",
+                        "text": "Microsoft cloud licences through CSP, plus Kaspersky and Windows licensing — right-sized and renewed on time."
+                    },
+                    {
+                        "icon": "package",
+                        "title": "Supply",
+                        "text": "Dell Technologies servers, storage and PCs, and HP business devices and printers, sourced for your workload."
+                    },
+                    {
+                        "icon": "wrench",
+                        "title": "Deliver & support",
+                        "text": "Migration, deployment, security and ongoing support from certified engineers based in Pakistan."
+                    }
+                ]
+            },
+            "solutions": {
+                "eyebrow": "Solutions",
+                "heading": "Everything your business runs on, built on Microsoft.",
+                "button": "All solutions",
+                "ctaTitle": "Not sure where to start?",
+                "ctaText": "Book a free consultation. We’ll review your current setup and recommend the right mix of licences, hardware and services — no obligation.",
+                "ctaButton": "Book a free consultation"
+            },
+            "brands": {
+                "eyebrow": "Products by brand",
+                "heading": "The platforms you trust, from a partner who deploys them.",
+                "lead": "Choose a brand to see the product lines we supply and the services we wrap around them."
+            },
+            "steps": {
+                "eyebrow": "How we work",
+                "heading": "From first call to fully supported, in four clear steps.",
+                "items": [
+                    {
+                        "icon": "scan-search",
+                        "title": "Assess",
+                        "text": "We review your current setup, licences and goals, and agree what success looks like."
+                    },
+                    {
+                        "icon": "file-text",
+                        "title": "Propose",
+                        "text": "One clear proposal covering licences, hardware, services and timeline — no surprises."
+                    },
+                    {
+                        "icon": "rocket",
+                        "title": "Deploy",
+                        "text": "Certified engineers migrate, configure and secure everything with minimal downtime."
+                    },
+                    {
+                        "icon": "life-buoy",
+                        "title": "Support",
+                        "text": "Help desk, health checks and renewal tracking keep everything running afterwards."
+                    }
+                ]
+            },
+            "renewals": {
+                "eyebrow": "Licensing & renewals",
+                "heading": "Never miss a renewal. Never pay for seats you don’t use.",
+                "lead": "We track every subscription for you — Microsoft, Kaspersky and more — and contact you before each renewal date to review seats, terms and upgrades.",
+                "points": [
+                    "Monthly or annual terms, explained before you commit",
+                    "Reminders well ahead of every renewal date",
+                    "Seat reviews so you only pay for active users",
+                    "Local invoicing and a team you can call"
+                ],
+                "button": "How renewals work",
+                "button2": "Microsoft price list",
+                "panelTitle": "Upcoming renewals",
+                "panelPill": "Next 90 days",
+                "rows": [
+                    {
+                        "name": "Microsoft 365 Business Premium",
+                        "qty": "45 seats",
+                        "due": "In 12 days",
+                        "status": "warn"
+                    },
+                    {
+                        "name": "Kaspersky Next EDR Optimum",
+                        "qty": "60 devices",
+                        "due": "In 34 days",
+                        "status": "ok"
+                    },
+                    {
+                        "name": "Azure reserved instances",
+                        "qty": "3 VMs",
+                        "due": "In 58 days",
+                        "status": "ok"
+                    },
+                    {
+                        "name": "Dynamics 365 Business Central",
+                        "qty": "12 users",
+                        "due": "In 81 days",
+                        "status": "ok"
+                    }
+                ],
+                "note": "We’ll call you before each date to review seats."
+            },
+            "industries": {
+                "eyebrow": "Industries",
+                "heading": "Trusted across sectors."
+            },
+            "faq": {
+                "eyebrow": "FAQ",
+                "heading": "Questions we hear often.",
+                "lead": "Can’t find your answer? Ask our assistant in the corner, or",
+                "link": "contact our team",
+                "items": [
+                    {
+                        "q": "How quickly can you start a project?",
+                        "a": "We can usually begin within one to two weeks of contract signing, depending on scope and current capacity."
+                    },
+                    {
+                        "q": "Do you provide ongoing support?",
+                        "a": "Yes. Our support plans cover monitoring, maintenance and technical support, up to 24/7 cover with a dedicated manager."
+                    },
+                    {
+                        "q": "Can you supply hardware as well as Microsoft licences?",
+                        "a": "Yes. Alongside Microsoft cloud licences we supply Dell Technologies, HP and Kaspersky products, so one partner can quote, deliver and support the whole solution."
+                    },
+                    {
+                        "q": "What industries do you serve?",
+                        "a": "Businesses of every kind, including healthcare, finance, manufacturing, education, retail and professional services."
+                    },
+                    {
+                        "q": "Do you offer training for our team?",
+                        "a": "Yes. Every implementation includes training so your team can use and manage the solution with confidence."
+                    },
+                    {
+                        "q": "Can you work with our existing systems?",
+                        "a": "Yes. We integrate Microsoft solutions with what you already run and modernise your infrastructure step by step."
+                    }
+                ]
+            }
+        },
+        "about": {
+            "seo": {
+                "title": "About us | {short}",
+                "description": "{company} is a Pakistan-based Microsoft cloud partner supplying and supporting Microsoft, Dell Technologies, HP and Kaspersky since {founded}."
+            },
+            "hero": {
+                "eyebrow": "About us",
+                "title": "Helping Pakistani businesses run better on Microsoft since {founded}.",
+                "lead": "Excel Anbieter began with a small team of Microsoft specialists who believed cloud and modern workplace tools could transform how local businesses work. Today we license, supply and support the full stack — Microsoft cloud, Dell Technologies infrastructure, HP devices and Kaspersky security."
+            },
+            "story": {
+                "eyebrow": "Our story",
+                "heading": "Deep technical skill, delivered with a customer-first mindset.",
+                "lead": "We were founded with a simple idea: businesses deserve a technology partner who understands both the licences they buy and the systems those licences run on.",
+                "paragraphs": [
+                    "As a Microsoft Cloud Solution Provider partner, we deliver email migrations, Azure environments, Power BI reporting, security hardening and custom Power Platform apps. As our customers grew, so did our portfolio: we now supply Dell Technologies servers and storage, HP business devices and Kaspersky security, so one team can quote, deploy and support the whole solution.",
+                    "Our certified engineers stay current with the latest Microsoft technologies and best practices, and every engagement is measured by one thing: real business value for our customers."
+                ]
+            },
+            "values": {
+                "items": [
+                    {
+                        "icon": "target",
+                        "title": "Our mission",
+                        "text": "To empower businesses with Microsoft technology and trusted hardware that drive growth, efficiency and a real competitive advantage."
+                    },
+                    {
+                        "icon": "eye",
+                        "title": "Our vision",
+                        "text": "To be the leading technology partner in the region, recognised for excellent delivery and lasting customer relationships."
+                    },
+                    {
+                        "icon": "gem",
+                        "title": "Our values",
+                        "text": "Excellence, innovation, integrity, customer focus and continuous learning guide every project we take on."
+                    }
+                ]
+            },
+            "expertise": {
+                "eyebrow": "Expertise",
+                "heading": "Certified skills across the Microsoft cloud.",
+                "lead": "Our team holds Microsoft certifications and keeps them current, so your environment is designed and run to Microsoft’s own standards.",
+                "areasHeading": "Areas of expertise",
+                "areas": [
+                    "Cloud platform (Azure)",
+                    "Modern work (Microsoft 365)",
+                    "Data & analytics",
+                    "Application development",
+                    "DevOps",
+                    "Security & identity"
+                ],
+                "certsHeading": "Team certifications",
+                "certs": [
+                    "Microsoft Certified: Azure Solutions Architect",
+                    "Microsoft Certified: Microsoft 365 Enterprise Administrator",
+                    "Microsoft Certified: Power Platform Developer",
+                    "Microsoft Certified: Security Administrator"
+                ]
+            },
+            "reasons": {
+                "eyebrow": "Why partner with us",
+                "heading": "The advantages of working with Excel Anbieter.",
+                "items": [
+                    {
+                        "icon": "badge-check",
+                        "title": "Proven track record",
+                        "text": "Over a decade of Microsoft implementations across healthcare, finance, manufacturing and education."
+                    },
+                    {
+                        "icon": "building-2",
+                        "title": "Industry expertise",
+                        "text": "We understand sector requirements and compliance standards, so solutions fit how you actually work."
+                    },
+                    {
+                        "icon": "repeat",
+                        "title": "End-to-end service",
+                        "text": "From first consultation to licences, hardware, deployment and ongoing support — one accountable team."
+                    },
+                    {
+                        "icon": "heart-handshake",
+                        "title": "Customer-centric",
+                        "text": "We start with your business goals and measure success by the value you get, not the boxes we ship."
+                    }
+                ]
+            },
+            "profile": {
+                "title": "Company profile",
+                "text": "Everything about Excel Anbieter in one document — ideal for procurement and vendor registration.",
+                "view": "View online",
+                "download": "Download PDF"
+            }
+        },
+        "partners": {
+            "seo": {
+                "title": "Partnerships | {short}",
+                "description": "Excel Anbieter partners with Microsoft, Dell Technologies, HP and Kaspersky to supply, deploy and support technology for businesses in Pakistan."
+            },
+            "hero": {
+                "eyebrow": "Partnerships",
+                "title": "Backed by the world’s leading technology brands.",
+                "lead": "Our partnerships mean genuine products, competitive pricing, early access to new technology and a direct line to vendor support when you need it."
+            },
+            "list": {
+                "button": "View products"
+            },
+            "benefits": {
+                "eyebrow": "What it means for you",
+                "heading": "The benefits of buying through a partner.",
+                "items": [
+                    {
+                        "icon": "shield-check",
+                        "title": "Genuine products & licences",
+                        "text": "Everything is sourced through official channels, with full manufacturer warranty and licence compliance."
+                    },
+                    {
+                        "icon": "badge-percent",
+                        "title": "Partner pricing",
+                        "text": "Our partner relationships give you competitive pricing and access to vendor promotions."
+                    },
+                    {
+                        "icon": "headset",
+                        "title": "Escalation to the vendor",
+                        "text": "When an issue needs the manufacturer, we raise and follow it up for you."
+                    },
+                    {
+                        "icon": "graduation-cap",
+                        "title": "Trained engineers",
+                        "text": "Our team is trained and certified on the products we sell, and keeps those skills current."
+                    }
+                ]
+            }
+        },
+        "products": {
+            "seo": {
+                "title": "Products & brands | {short}",
+                "description": "Microsoft, Dell Technologies (Dell EMC), HP and Kaspersky products supplied, deployed and supported by Excel Anbieter in Pakistan."
+            },
+            "hero": {
+                "eyebrow": "Products & brands",
+                "title": "The brands you rely on, under one roof.",
+                "lead": "Microsoft cloud licences, Dell Technologies infrastructure, HP business devices and Kaspersky security — quoted together, delivered together and supported by one team.",
+                "button": "Request a combined quote"
+            },
+            "cards": {
+                "explore": "Explore {name}",
+                "quote": "Get a quote"
+            },
+            "more": {
+                "title": "Looking for another brand?",
+                "text": "We source networking, storage, software and peripherals from leading vendors. Tell us what you need.",
+                "button": "Send your requirement",
+                "whatsapp": "Ask on WhatsApp"
+            },
+            "brandPage": {
+                "quoteButton": "Request a {name} quote",
+                "lineQuote": "Get a quote",
+                "servicesEyebrow": "More than a reseller",
+                "servicesHeading": "Services around every {name} purchase.",
+                "servicesLead": "We don’t just ship boxes or keys. Our engineers plan, deploy and support what you buy.",
+                "solutionsEyebrow": "Solutions",
+                "solutionsHeading": "Where {name} fits in.",
+                "learnMore": "Learn more",
+                "othersEyebrow": "Other brands",
+                "othersHeading": "One partner for the whole stack."
+            }
+        },
+        "solutions": {
+            "seo": {
+                "title": "Solutions | {short}",
+                "description": "Microsoft 365, Azure, Dynamics 365, Power BI, security, Power Platform and managed support — delivered by Excel Anbieter."
+            },
+            "hero": {
+                "eyebrow": "Solutions",
+                "title": "Microsoft solutions, delivered end to end.",
+                "lead": "From email migration to full Azure environments, every solution comes with the licences, the engineering and the support to make it work.",
+                "button": "Get free consultation"
+            },
+            "solutionPage": {
+                "pricingLabel": "Pricing",
+                "capabilitiesEyebrow": "What’s included",
+                "capabilitiesHeading": "Capabilities",
+                "outcomesEyebrow": "Business outcomes",
+                "outcomesHeading": "What you can expect.",
+                "productsEyebrow": "Products behind this solution",
+                "productsHeading": "Licensed and supplied by us.",
+                "relatedEyebrow": "Explore more",
+                "relatedHeading": "Related solutions",
+                "relatedButton": "All solutions",
+                "learnMore": "Learn more"
+            },
+            "plans": {
+                "eyebrow": "Plans",
+                "heading": "Pick the cover that fits.",
+                "lead": "Prices in US dollars (USD) per month, excluding GST / sales tax and withholding tax.",
+                "popular": "Most popular",
+                "items": [
+                    {
+                        "name": "Basic",
+                        "price": 99,
+                        "blurb": "For small teams that need a reliable helping hand.",
+                        "features": [
+                            "Business hours support (9 AM – 6 PM)",
+                            "Email and phone support",
+                            "Basic troubleshooting",
+                            "Monthly health checks"
+                        ],
+                        "featured": false
+                    },
+                    {
+                        "name": "Premium",
+                        "price": 199,
+                        "blurb": "For growing businesses that depend on Microsoft every day.",
+                        "features": [
+                            "Extended hours support (7 AM – 10 PM)",
+                            "Priority response times",
+                            "Advanced troubleshooting",
+                            "Weekly health checks",
+                            "Performance optimisation"
+                        ],
+                        "featured": true
+                    },
+                    {
+                        "name": "Enterprise",
+                        "price": 399,
+                        "blurb": "For organisations that need round-the-clock cover.",
+                        "features": [
+                            "24/7 support availability",
+                            "Dedicated support manager",
+                            "Proactive monitoring",
+                            "Daily health checks",
+                            "Strategic consulting"
+                        ],
+                        "featured": false
+                    }
+                ]
+            }
+        },
+        "pricing": {
+            "seo": {
+                "title": "Microsoft price list | {short}",
+                "description": "Current Microsoft 365, Azure, Dynamics 365 and security licence prices from Excel Anbieter, a Microsoft Cloud Solution Provider partner in Pakistan."
+            },
+            "hero": {
+                "eyebrow": "Pricing",
+                "title": "Microsoft licence prices, kept current.",
+                "lead": "Search our Microsoft price list, refreshed from Microsoft Partner Center. Need volume pricing, local-currency invoicing or a bundle with hardware? Ask for a quote.",
+                "button": "Request a quote",
+                "button2": "How terms & renewals work"
+            },
+            "list": {
+                "search": "Search e.g. Business Premium, E3, Copilot…",
+                "emptyTitle": "Our live price list is being refreshed.",
+                "emptyText": "Send us the products and number of users you need, and we’ll reply with current Microsoft pricing within 24 hours.",
+                "emptyButton": "Request current prices",
+                "emptyChat": "Ask our assistant",
+                "noteBefore": "All prices are in US dollars (USD), per user or unit, and",
+                "noteStrong": "exclude GST / sales tax and withholding tax",
+                "noteAfter": ", which apply as per law. Final pricing and volume discounts are confirmed in your quote."
+            },
+            "services": {
+                "eyebrow": "Services",
+                "heading": "Implementation & support pricing.",
+                "lead": "Starting prices for our services. Every engagement is quoted after a short discovery call."
+            }
+        },
+        "licensing": {
+            "seo": {
+                "title": "Licensing & renewals | {short}",
+                "description": "How Microsoft and Kaspersky subscriptions, terms and renewals work with Excel Anbieter — annual and monthly terms, seat changes and renewal reminders."
+            },
+            "hero": {
+                "eyebrow": "Licensing & renewals",
+                "title": "Clear terms. On-time renewals. No surprises.",
+                "lead": "Microsoft and Kaspersky subscriptions come with commitment terms and renewal rules. Here is how they work, and how we manage them for you.",
+                "button": "Review my renewals"
+            },
+            "terms": {
+                "eyebrow": "Microsoft subscription terms",
+                "heading": "Choose the commitment that fits.",
+                "lead": "Microsoft cloud subscriptions are bought for a commitment term. The term you choose affects price and flexibility.",
+                "items": [
+                    {
+                        "icon": "calendar-days",
+                        "title": "Annual term",
+                        "tag": "Best value",
+                        "points": [
+                            "Commit to a set number of licences for 12 months",
+                            "Pay upfront, or monthly where available",
+                            "Add licences at any time during the term",
+                            "Reduce licences at renewal"
+                        ]
+                    },
+                    {
+                        "icon": "calendar-clock",
+                        "title": "Monthly term",
+                        "tag": "Most flexible",
+                        "points": [
+                            "Commit month to month",
+                            "About 20% more than the annual term for the same product",
+                            "Add or reduce licences at each monthly renewal",
+                            "Ideal for seasonal or project staff"
+                        ]
+                    }
+                ],
+                "note": "Microsoft sets these rules and may change them. Your quote always states the term, billing frequency and renewal date."
+            },
+            "process": {
+                "eyebrow": "Our renewal process",
+                "heading": "We manage renewals so you don’t have to.",
+                "items": [
+                    {
+                        "icon": "bell-ring",
+                        "title": "We remind you early",
+                        "text": "We contact you ahead of every renewal date with a summary of what is renewing."
+                    },
+                    {
+                        "icon": "users",
+                        "title": "We review your seats",
+                        "text": "Together we check active users so you only renew what you need."
+                    },
+                    {
+                        "icon": "arrow-up-circle",
+                        "title": "We suggest upgrades",
+                        "text": "If a different plan fits better — for security or Copilot — we explain the options."
+                    },
+                    {
+                        "icon": "refresh-cw",
+                        "title": "We renew on time",
+                        "text": "Your services continue without interruption, and you receive a clear invoice."
+                    }
+                ]
+            },
+            "policy": {
+                "eyebrow": "Policy",
+                "heading": "Licensing, renewal & cancellation policy",
+                "lead": "How orders, renewals, cancellations and refunds work with Excel Anbieter. Your written quote confirms the exact terms for each order.",
+                "items": [
+                    {
+                        "title": "Commitment terms",
+                        "text": "Microsoft cloud subscriptions are sold under Microsoft’s New Commerce Experience with monthly, annual or, for selected products, three-year terms. The term, billing frequency and renewal date are stated on every quote."
+                    },
+                    {
+                        "title": "Monthly vs annual pricing",
+                        "text": "Monthly terms cost about 20% more than the same product on an annual term. Annual terms can be paid upfront or monthly where Microsoft allows; paying monthly does not shorten the 12-month commitment."
+                    },
+                    {
+                        "title": "7-day cancellation window",
+                        "text": "A new subscription, a renewal or newly added licences can be cancelled or reduced within 7 days (168 hours) for a prorated credit or refund of the unused days. After 7 days the commitment runs to the end of its term."
+                    },
+                    {
+                        "title": "Adding and reducing licences",
+                        "text": "Licences can be added at any time and are charged pro rata to the end of the current term. Monthly terms can be reduced at the next monthly renewal; annual and three-year terms can be reduced at renewal."
+                    },
+                    {
+                        "title": "Upgrades and downgrades",
+                        "text": "You can upgrade to a higher plan during the term. Downgrades take effect at renewal."
+                    },
+                    {
+                        "title": "Automatic renewal",
+                        "text": "Subscriptions renew automatically on the same terms so your services are never interrupted. We remind you at least 30 days before annual renewals; tell us before the renewal date to change quantities, change term or switch off auto-renewal."
+                    },
+                    {
+                        "title": "Price changes",
+                        "text": "Your price is fixed for the term. Renewals are charged at the price in effect on the renewal date, as published by Microsoft."
+                    },
+                    {
+                        "title": "Invoicing and taxes",
+                        "text": "Invoices are issued in US dollars. GST / sales tax and withholding tax apply as per law and are shown separately. New subscriptions are activated once payment is confirmed, unless credit terms are agreed in writing."
+                    },
+                    {
+                        "title": "Kaspersky licences",
+                        "text": "Kaspersky business licences are sold for fixed terms (typically 1, 2 or 3 years) and are non-refundable once activated. Renew before expiry to avoid a gap in protection; the number of devices can be changed at renewal."
+                    },
+                    {
+                        "title": "Hardware",
+                        "text": "Dell Technologies and HP hardware carries the manufacturer’s warranty, which we help you claim. Dead-on-arrival items must be reported within 7 days of delivery; configured or opened items are not returnable except under warranty."
+                    }
+                ]
+            },
+            "faq": {
+                "eyebrow": "Renewal FAQ",
+                "heading": "Common questions.",
+                "leadBefore": "Still unsure? Email",
+                "leadAfter": "or ask the assistant.",
+                "items": [
+                    {
+                        "q": "Do subscriptions renew automatically?",
+                        "a": "Most Microsoft cloud subscriptions are set to renew automatically at the end of their term so your service is never interrupted. We contact you before each renewal so you can change quantities or plans first."
+                    },
+                    {
+                        "q": "Can I cancel a subscription after buying it?",
+                        "a": "Microsoft allows cancellation within 7 days (168 hours) of purchase or renewal, with a prorated refund of the unused days. After that, the commitment runs to the end of the term. Ask us before you buy if you are unsure about quantities — we will help you choose the right term."
+                    },
+                    {
+                        "q": "Can I add users in the middle of a term?",
+                        "a": "Yes. Additional licences can be added at any time and are billed for the remainder of the current term."
+                    },
+                    {
+                        "q": "How do Kaspersky renewals work?",
+                        "a": "Kaspersky business licences are sold for a fixed period. Renewing before the expiry date keeps protection running without a gap; we remind you in advance and can adjust the number of devices."
+                    },
+                    {
+                        "q": "Which currency are prices in, and are taxes included?",
+                        "a": "All prices are quoted in US dollars (USD). GST / sales tax on services and withholding tax are not included and apply as per law."
+                    }
+                ]
+            }
+        },
+        "customers": {
+            "seo": {
+                "title": "Customer stories | {short}",
+                "description": "How businesses in Pakistan work better with Excel Anbieter — Microsoft 365, Azure, Power BI and security projects across industries."
+            },
+            "hero": {
+                "eyebrow": "Customers",
+                "title": "Built for businesses that can’t afford downtime.",
+                "lead": "From growing SMEs to multi-branch organisations, our customers rely on us for licences, infrastructure and the support that keeps them running.",
+                "button": "Start your project"
+            },
+            "projects": {
+                "eyebrow": "What we deliver",
+                "heading": "Typical projects, start to finish.",
+                "lead": "A look at the kind of work we do every week. Ask us for references in your industry.",
+                "challengeLabel": "The challenge",
+                "deliveredLabel": "What we delivered",
+                "items": [
+                    {
+                        "icon": "mail",
+                        "tag": "Microsoft 365",
+                        "title": "Multi-branch move to Microsoft 365",
+                        "challenge": "Email on ageing on-premises servers, files spread across shared drives and no secure way for branches to collaborate.",
+                        "delivered": [
+                            "Exchange Online migration in planned windows",
+                            "Teams and SharePoint for every branch",
+                            "MFA and Conditional Access for all users"
+                        ]
+                    },
+                    {
+                        "icon": "cloud",
+                        "tag": "Azure",
+                        "title": "Data-centre exit to Azure with disaster recovery",
+                        "challenge": "Critical applications on end-of-life hardware, with strict security requirements and no tested recovery plan.",
+                        "delivered": [
+                            "Landing zone with governance and policies",
+                            "Workload migration with minimal downtime",
+                            "Azure Backup and Site Recovery, tested"
+                        ]
+                    },
+                    {
+                        "icon": "chart-column",
+                        "tag": "Data & AI",
+                        "title": "Power BI reporting for operations",
+                        "challenge": "Management reports built by hand in spreadsheets, always a week out of date.",
+                        "delivered": [
+                            "Automated data pipelines from ERP",
+                            "Executive and shop-floor dashboards",
+                            "Self-service training for analysts"
+                        ]
+                    },
+                    {
+                        "icon": "shield-check",
+                        "tag": "Security",
+                        "title": "Security hardening across every endpoint",
+                        "challenge": "Mixed antivirus, no central visibility and rising phishing attempts.",
+                        "delivered": [
+                            "Microsoft Defender and Kaspersky Next deployed centrally",
+                            "Identity protection with Entra ID",
+                            "Monthly security reporting"
+                        ]
+                    }
+                ]
+            },
+            "testimonials": {
+                "eyebrow": "Client feedback",
+                "heading": "In our clients’ words.",
+                "items": []
+            },
+            "industries": {
+                "eyebrow": "Industries",
+                "heading": "Experience across sectors."
+            },
+            "cta": {
+                "heading": "Your success story could be next.",
+                "lead": "Tell us about your goals and we’ll show you how we’d approach them — with references from similar projects.",
+                "button": "Talk to our team"
+            }
+        },
+        "contact": {
+            "seo": {
+                "title": "Contact & quotes | {short}",
+                "description": "Talk to Excel Anbieter about Microsoft licences, Azure, Dell Technologies, HP or Kaspersky. Request a quote or a free consultation — we reply within 24 hours."
+            },
+            "hero": {
+                "eyebrow": "Contact",
+                "title": "Let’s talk about what you need.",
+                "lead": "Request a quote, book a free consultation or ask a question. Our team replies within 24 hours — usually much sooner."
+            },
+            "cards": {
+                "email": "Email sales",
+                "call": "Call us",
+                "whatsapp": "WhatsApp",
+                "whatsappValue": "Chat with our team",
+                "hours": "Office hours"
+            },
+            "form": {
+                "eyebrow": "Request a quote",
+                "heading": "Send us your requirement.",
+                "intro": "Fields marked * are required. Your message goes straight to our sales team at {email}.",
+                "interests": [
+                    "Licence renewal",
+                    "General consultation",
+                    "Other"
+                ],
+                "sizes": [
+                    "1–10",
+                    "11–50",
+                    "51–250",
+                    "251–1,000",
+                    "1,000+"
+                ],
+                "timelines": [
+                    "As soon as possible",
+                    "Within 1 month",
+                    "1–3 months",
+                    "3–6 months",
+                    "Just exploring"
+                ],
+                "placeholder": "Tell us about your requirement — products, quantities, current setup or any questions.",
+                "submit": "Send message",
+                "altText": "Prefer chat?",
+                "altLink": "Message us on WhatsApp",
+                "successTitle": "Thank you — your message is on its way.",
+                "successText": "We’ve sent a copy to your inbox. A member of our sales team will reply within 24 hours.",
+                "successButton": "Back to home"
+            },
+            "next": {
+                "eyebrow": "What happens next",
+                "items": [
+                    {
+                        "title": "We review your request",
+                        "text": "The right specialist picks it up the same day."
+                    },
+                    {
+                        "title": "We get in touch",
+                        "text": "A short call or email to confirm details and requirements."
+                    },
+                    {
+                        "title": "You receive a proposal",
+                        "text": "Licences, hardware and services in one clear quote."
+                    }
+                ]
+            },
+            "office": {
+                "heading": "Office",
+                "mapLink": "Open in Google Maps",
+                "supportHeading": "Existing customer?",
+                "supportBefore": "For technical support, email",
+                "supportAfter": "or WhatsApp us."
+            }
+        },
+        "profile": {
+            "seo": {
+                "title": "Company profile | {short}",
+                "description": "{company} company profile: Microsoft cloud, Dell Technologies, HP and Kaspersky — licensed, deployed and supported since {founded}."
+            },
+            "cover": {
+                "label": "Company profile",
+                "eyebrow": "Since {founded} · {city}, {country}",
+                "title1": "Microsoft cloud, enterprise hardware and security —",
+                "title2": "licensed, deployed and supported.",
+                "lead": "One partner for the licences, the hardware and the people who make them work."
+            },
+            "about": {
+                "eyebrow": "Who we are",
+                "heading": "Helping businesses in Pakistan run better on Microsoft since {founded}.",
+                "lead": "Excel Anbieter began with a small team of Microsoft specialists who believed cloud and modern workplace tools could transform how local businesses work.",
+                "paragraphs": [
+                    "For more than {years} years we have helped organisations move to Microsoft 365, build on Azure, secure their users and devices, and turn their data into decisions. As our customers grew, so did our portfolio: today we also supply Dell Technologies servers, storage and PCs, HP business devices and printing, and Kaspersky business security.",
+                    "The result is simple for our customers — one quote, one point of contact and one team accountable for the outcome, from the first licence to ongoing support."
+                ],
+                "facts": [
+                    {
+                        "icon": "calendar",
+                        "label": "Founded",
+                        "value": "{founded}"
+                    },
+                    {
+                        "icon": "map-pin",
+                        "label": "Headquarters",
+                        "value": "{city}, {country}"
+                    },
+                    {
+                        "icon": "badge-check",
+                        "label": "Microsoft",
+                        "value": "{partnerLine}"
+                    },
+                    {
+                        "icon": "boxes",
+                        "label": "Brands",
+                        "value": "Microsoft · Dell Technologies · HP · Kaspersky"
+                    },
+                    {
+                        "icon": "clock",
+                        "label": "Response",
+                        "value": "Every enquiry answered {responseTime}"
+                    },
+                    {
+                        "icon": "dollar-sign",
+                        "label": "Pricing",
+                        "value": "Transparent USD pricing, quoted in writing"
+                    }
+                ],
+                "mission": [
+                    {
+                        "icon": "target",
+                        "title": "Mission",
+                        "text": "Empower businesses of every size with Microsoft technology and trusted hardware that drive growth, efficiency and a real competitive edge."
+                    },
+                    {
+                        "icon": "eye",
+                        "title": "Vision",
+                        "text": "Be Pakistan’s most trusted partner for Microsoft cloud and enterprise technology, known for excellent delivery and lasting relationships."
+                    },
+                    {
+                        "icon": "gem",
+                        "title": "Values",
+                        "text": "Excellence, integrity, innovation, customer focus and continuous learning in everything we deliver."
+                    }
+                ]
+            },
+            "solutions": {
+                "eyebrow": "What we do",
+                "heading": "Microsoft solutions, delivered end to end.",
+                "supportText": "Basic, Premium and Enterprise cover with help desk, health checks and up to 24/7 monitoring."
+            },
+            "brands": {
+                "eyebrow": "Products by brand",
+                "heading": "The platforms you trust, from a partner who deploys them."
+            },
+            "steps": {
+                "eyebrow": "How we work",
+                "heading": "From first call to fully supported.",
+                "items": [
+                    {
+                        "title": "Assess",
+                        "text": "We review your current setup, licences and goals."
+                    },
+                    {
+                        "title": "Propose",
+                        "text": "One proposal covering licences, hardware, services and timeline."
+                    },
+                    {
+                        "title": "Deploy",
+                        "text": "Certified engineers migrate, configure and secure everything."
+                    },
+                    {
+                        "title": "Support",
+                        "text": "Help desk, health checks and renewal tracking afterwards."
+                    }
+                ]
+            },
+            "renew": {
+                "eyebrow": "Licensing & renewals",
+                "heading": "Clear terms. On-time renewals. No surprises.",
+                "text": "We explain annual and monthly commitment terms before you buy, remind you ahead of every renewal, and review seats with you so you only pay for what you use.",
+                "points": [
+                    "Annual and monthly Microsoft terms explained up front",
+                    "Reminders before every renewal date",
+                    "Seat reviews for Microsoft and Kaspersky",
+                    "Transparent USD pricing, quoted in writing"
+                ]
+            },
+            "why": {
+                "heading": "Why choose Excel Anbieter",
+                "items": [
+                    {
+                        "icon": "layers",
+                        "title": "One partner, full stack",
+                        "text": "Licences, hardware and services in one quote, with one accountable team."
+                    },
+                    {
+                        "icon": "shield-check",
+                        "title": "Genuine and compliant",
+                        "text": "Official channels, manufacturer warranty and licence compliance."
+                    },
+                    {
+                        "icon": "refresh-cw",
+                        "title": "Renewals managed",
+                        "text": "We track every subscription and contact you before each renewal."
+                    },
+                    {
+                        "icon": "headset",
+                        "title": "Local, responsive support",
+                        "text": "Engineers in Pakistan, reachable by phone, email and WhatsApp."
+                    }
+                ]
+            },
+            "back": {
+                "eyebrow": "Let’s talk",
+                "heading": "Tell us what you need. We’ll come back with a plan and a quote.",
+                "lead": "Free consultation · Licences, hardware and services in one proposal · Reply {responseTime}"
+            }
+        },
+        "privacy": {
+            "seo": {
+                "title": "Privacy policy | {short}",
+                "description": "How Excel Anbieter collects, uses and protects personal information submitted through this website, its forms and its AI assistant."
+            },
+            "hero": {
+                "eyebrow": "Legal",
+                "title": "Privacy policy",
+                "lead": "Last updated 11 October 2026."
+            },
+            "body": {
+                "html": "<p>This policy explains how {company} (“Excel Anbieter”, “we”, “us”) handles personal information collected through <strong>{domain}</strong>, including our contact forms and our AI chat assistant.</p>\n<h2>Information we collect</h2>\n<ul>\n<li><strong>Information you give us:</strong> your name, email address, phone number, company, and the details of your enquiry when you fill in a form or chat with our assistant.</li>\n<li><strong>Chat conversations:</strong> messages you type into the AI assistant, so it can answer and so our team can follow up if you ask us to.</li>\n<li><strong>Technical information:</strong> basic data such as your IP address, browser type and pages visited, used to keep the site secure and working.</li>\n</ul>\n<h2>How we use it</h2>\n<ul>\n<li>To reply to your enquiry and prepare quotes or proposals.</li>\n<li>To provide, renew and support the products and services you buy from us.</li>\n<li>To prevent spam and abuse of our forms and assistant.</li>\n<li>To improve our website and services.</li>\n</ul>\n<p>We do not sell your personal information.</p>\n<h2>The AI assistant</h2>\n<p>Our chat assistant is powered by a third-party artificial intelligence service. Your messages are sent to that service to generate a reply. Please do not share passwords, payment card details or other sensitive information in the chat. AI replies are for general guidance only; prices and terms are always confirmed by our team.</p>\n<h2>Sharing</h2>\n<p>We share information only with service providers who help us run the website, email and AI assistant, and with vendors (such as Microsoft, Dell Technologies, HP or Kaspersky) where needed to fulfil an order or licence you request. These providers may process data outside Pakistan.</p>\n<h2>How long we keep it</h2>\n<p>We keep enquiry and chat records for as long as needed to respond and to maintain our business relationship, and then delete or anonymise them unless the law requires us to keep them longer.</p>\n<h2>Your choices</h2>\n<p>You can ask us to access, correct or delete the personal information we hold about you, or to stop contacting you, by emailing <a href=\"mailto:{email}\">{email}</a>.</p>\n<h2>Security</h2>\n<p>We use reasonable technical and organisational measures to protect your information, including encrypted connections (HTTPS) for this website.</p>\n<h2>Contact</h2>\n<p>{company}, {city}, {country}. Email: <a href=\"mailto:{email}\">{email}</a>. Phone: {phone}.</p>",
+                "note": "We may update this policy from time to time. The date at the top shows when it last changed."
+            }
+        },
+        "terms": {
+            "seo": {
+                "title": "Terms of service | {short}",
+                "description": "Terms that apply to using the Excel Anbieter website, its forms and its AI assistant."
+            },
+            "hero": {
+                "eyebrow": "Legal",
+                "title": "Terms of service",
+                "lead": "Last updated 11 October 2026."
+            },
+            "body": {
+                "html": "<p>These terms apply to your use of <strong>{domain}</strong>, operated by {company}. By using the website you agree to them.</p>\n<h2>Information on this website</h2>\n<p>We work to keep product, pricing and service information accurate and current, but it is provided for general information only. Prices shown are indicative, may change without notice and exclude taxes unless stated. A price or offer becomes binding only when confirmed in a written quote or agreement from us.</p>\n<h2>AI assistant</h2>\n<p>The chat assistant provides automated, general guidance. It can make mistakes and cannot make commitments on our behalf. Quotes, prices, licence terms and renewal conditions are confirmed only by our team in writing.</p>\n<h2>Products and licences</h2>\n<p>Microsoft, Dell Technologies, HP, Kaspersky and other third-party products are subject to their manufacturers’ own licence terms, warranties and policies, which we will share with you before purchase.</p>\n<h2>Acceptable use</h2>\n<p>You agree not to misuse the website, including by submitting false information, sending spam through our forms, attempting to disrupt the site, or trying to make the AI assistant produce harmful content.</p>\n<h2>Intellectual property</h2>\n<p>The content and design of this website belong to {company}. Product names and logos are trademarks of their respective owners and are used for identification only.</p>\n<h2>Liability</h2>\n<p>To the extent permitted by law, we are not liable for any indirect or consequential loss arising from use of this website or reliance on its content.</p>\n<h2>Governing law</h2>\n<p>These terms are governed by the laws of Pakistan, and the courts of {city} have jurisdiction.</p>\n<h2>Contact</h2>\n<p>Questions about these terms: <a href=\"mailto:{email}\">{email}</a>.</p>",
+                "note": ""
+            },
+            "salesTerms": {
+                "show": false,
+                "heading": "Terms of sale",
+                "items": []
+            }
+        },
+        "notFound": {
+            "seo": {
+                "title": "Page not found | {short}",
+                "description": "The page you were looking for could not be found."
+            },
+            "main": {
+                "heading": "This page has moved or no longer exists.",
+                "lead": "Our website has a new look. The page you wanted may have a new address.",
+                "home": "Go to home",
+                "products": "Browse products",
+                "contact": "Contact us"
+            }
+        },
+        "global": {
+            "company": {
+                "hours": "Mon–Fri, 9:00 AM – 6:00 PM (PKT)",
+                "founded": 2014,
+                "partnerLine": "Microsoft Cloud Solution Provider (CSP) partner",
+                "responseTime": "within 24 hours",
+                "mapUrl": "",
+                "linkedin": ""
+            },
+            "stats": {
+                "items": [
+                    {
+                        "value": "{founded}",
+                        "label": "Serving businesses since"
+                    },
+                    {
+                        "value": "{years}+",
+                        "label": "Years of Microsoft expertise"
+                    },
+                    {
+                        "value": "4",
+                        "label": "Global technology brands"
+                    },
+                    {
+                        "value": "24 hrs",
+                        "label": "Response to every enquiry"
+                    }
+                ]
+            },
+            "industries": {
+                "items": [
+                    {
+                        "name": "Healthcare",
+                        "icon": "heart-pulse"
+                    },
+                    {
+                        "name": "Financial services",
+                        "icon": "landmark"
+                    },
+                    {
+                        "name": "Manufacturing",
+                        "icon": "factory"
+                    },
+                    {
+                        "name": "Education",
+                        "icon": "graduation-cap"
+                    },
+                    {
+                        "name": "Retail",
+                        "icon": "shopping-bag"
+                    },
+                    {
+                        "name": "Professional services",
+                        "icon": "briefcase"
+                    }
+                ]
+            },
+            "menu": {
+                "products": "Products",
+                "solutions": "Solutions",
+                "pricing": "Pricing & licensing",
+                "customers": "Customers",
+                "company": "Company",
+                "quoteButton": "Get a quote",
+                "pricingLinks": [
+                    {
+                        "label": "Microsoft price list",
+                        "text": "Current licence prices, refreshed from Partner Center.",
+                        "href": "/pricing/",
+                        "icon": "receipt"
+                    },
+                    {
+                        "label": "Licensing & renewals",
+                        "text": "Monthly and annual terms, renewals and seat changes.",
+                        "href": "/licensing-renewals/",
+                        "icon": "refresh-cw"
+                    },
+                    {
+                        "label": "Support plans",
+                        "text": "Basic, Premium and Enterprise cover from $99 a month.",
+                        "href": "/solutions/support/",
+                        "icon": "life-buoy"
+                    }
+                ],
+                "companyLinks": [
+                    {
+                        "label": "About us",
+                        "text": "Our story, team and values.",
+                        "href": "/about/",
+                        "icon": "building-2"
+                    },
+                    {
+                        "label": "Partnerships",
+                        "text": "Microsoft, Dell Technologies, HP and Kaspersky.",
+                        "href": "/partners/",
+                        "icon": "award"
+                    },
+                    {
+                        "label": "Company profile",
+                        "text": "View or download our profile as a PDF.",
+                        "href": "/company-profile/",
+                        "icon": "file-text"
+                    },
+                    {
+                        "label": "Customer stories",
+                        "text": "How businesses work better with us.",
+                        "href": "/customers/",
+                        "icon": "message-square-quote"
+                    },
+                    {
+                        "label": "Contact",
+                        "text": "Talk to sales or support.",
+                        "href": "/contact/",
+                        "icon": "phone"
+                    }
+                ]
+            },
+            "productsMenu": {
+                "eyebrow": "One partner",
+                "title": "Licences, hardware and setup in one quote.",
+                "text": "Send us your requirement or bill of materials and get a consolidated proposal.",
+                "button": "Request a quote",
+                "whatsapp": "Ask on WhatsApp",
+                "allLink": "All brands & products"
+            },
+            "solutionsMenu": {
+                "allTitle": "All solutions",
+                "allText": "See how the pieces fit together.",
+                "promoTitle": "Managed support plans",
+                "promoText": "Help desk, health checks and 24/7 cover for your Microsoft environment.",
+                "promoHref": "/solutions/support/",
+                "promoLink": "Compare plans"
+            },
+            "footer": {
+                "eyebrow": "Let’s talk",
+                "heading": "Tell us what you need. We’ll come back with a plan and a quote.",
+                "whatsapp": "WhatsApp",
+                "productsHeading": "Products",
+                "solutionsHeading": "Solutions",
+                "companyHeading": "Company",
+                "allBrands": "All brands",
+                "companyLinks": [
+                    {
+                        "label": "About us",
+                        "href": "/about/"
+                    },
+                    {
+                        "label": "Partnerships",
+                        "href": "/partners/"
+                    },
+                    {
+                        "label": "Company profile (PDF)",
+                        "href": "/company-profile/"
+                    },
+                    {
+                        "label": "Customer stories",
+                        "href": "/customers/"
+                    },
+                    {
+                        "label": "Microsoft price list",
+                        "href": "/pricing/"
+                    },
+                    {
+                        "label": "Licensing & renewals",
+                        "href": "/licensing-renewals/"
+                    },
+                    {
+                        "label": "Contact",
+                        "href": "/contact/"
+                    }
+                ],
+                "privacy": "Privacy policy",
+                "terms": "Terms of service",
+                "trademark": "{brands} are trademarks of their respective owners."
+            },
+            "chat": {
+                "title": "Excel Anbieter Assistant",
+                "status": "Online · AI assistant",
+                "greeting": "Assalam-o-Alaikum! I’m the Excel Anbieter assistant. I can help with **Microsoft 365, Azure, Dynamics 365**, **Dell Technologies, HP and Kaspersky** products, and **licences and renewals**.\n\nWhat are you looking for today?",
+                "bubble": "Need help choosing?",
+                "bubbleStrong": "Ask our assistant",
+                "quick": [
+                    {
+                        "label": "Microsoft 365 licences",
+                        "question": "I need Microsoft 365 licences for my team."
+                    },
+                    {
+                        "label": "Renewal policy",
+                        "question": "How do licence renewals and cancellations work?"
+                    },
+                    {
+                        "label": "Dell / HP hardware",
+                        "question": "I need a quote for Dell or HP hardware."
+                    },
+                    {
+                        "label": "Kaspersky",
+                        "question": "I want to renew or buy Kaspersky."
+                    }
+                ],
+                "person": "Talk to a person",
+                "leadTitle": "Share your details and our sales team will contact you.",
+                "placeholder": "Ask about products, licences, renewals…",
+                "disclaimer": "AI replies can be wrong — our team confirms prices and terms."
+            }
+        }
+    }
+}

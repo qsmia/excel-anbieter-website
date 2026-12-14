@@ -2,16 +2,17 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
-import { solutions } from '../../data/site';
+import { solutions, pages } from '../../data/site';
+const page = pages.solutions;
 ---
-<Base title="Solutions" description="Microsoft 365, Azure, Dynamics 365, Power BI, security, Power Platform and managed support — delivered by Excel Anbieter.">
+<Base title={page.seo.title} description={page.seo.description}>
   <PageHero
-    eyebrow="Solutions"
-    title="Microsoft solutions, delivered end to end."
-    lead="From email migration to full Azure environments, every solution comes with the licences, the engineering and the support to make it work."
+    eyebrow={page.hero.eyebrow}
+    title={page.hero.title}
+    lead={page.hero.lead}
     crumbs={[{ label: 'Solutions' }]}
   >
-    <a class="btn btn--primary btn--lg" href="/contact/#quote">Get free consultation <Icon name="arrow-right" class="arrow" /></a>
+    <a class="btn btn--primary btn--lg" href="/contact/#quote">{page.hero.button} <Icon name="arrow-right" class="arrow" /></a>
   </PageHero>
 
   <section class="section">

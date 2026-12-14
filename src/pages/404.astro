@@ -1,18 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { pages } from '../data/site';
+const page = pages.notFound;
 ---
-<Base title="Page not found" description="The page you were looking for could not be found." noindex>
+<Base title={page.seo.title} description={page.seo.description} noindex>
   <section class="nf">
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="container nf__inner">
       <p class="nf__code">404</p>
-      <h1>This page has moved or no longer exists.</h1>
-      <p class="lead">Our website has a new look. The page you wanted may have a new address.</p>
+      <h1>{page.main.heading}</h1>
+      <p class="lead">{page.main.lead}</p>
       <div class="nf__actions">
-        <a class="btn btn--primary btn--lg" href="/">Go to home <Icon name="arrow-right" class="arrow" /></a>
-        <a class="btn btn--glass btn--lg" href="/products/">Browse products</a>
-        <a class="btn btn--glass btn--lg" href="/contact/">Contact us</a>
+        <a class="btn btn--primary btn--lg" href="/">{page.main.home} <Icon name="arrow-right" class="arrow" /></a>
+        <a class="btn btn--glass btn--lg" href="/products/">{page.main.products}</a>
+        <a class="btn btn--glass btn--lg" href="/contact/">{page.main.contact}</a>
       </div>
     </div>
   </section>

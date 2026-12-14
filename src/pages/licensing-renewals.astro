@@ -2,70 +2,31 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { company } from '../data/site';
+import { company, pages } from '../data/site';
 
-// DRAFT — Microsoft rules are summarised in general terms. Excel Anbieter's own
-// payment, notice and refund terms must be confirmed before launch
-// (see docs/CONTENT-TO-CONFIRM.md). The AI assistant uses the same content.
-const terms = [
-  {
-    icon: 'calendar-days',
-    title: 'Annual term',
-    tag: 'Best value',
-    points: ['Commit to a set number of licences for 12 months', 'Pay upfront, or monthly where available', 'Add licences at any time during the term', 'Reduce licences at renewal'],
-  },
-  {
-    icon: 'calendar-clock',
-    title: 'Monthly term',
-    tag: 'Most flexible',
-    points: ['Commit month to month', 'About 20% more than the annual term for the same product', 'Add or reduce licences at each monthly renewal', 'Ideal for seasonal or project staff'],
-  },
-];
-
-const steps = [
-  { icon: 'bell-ring', title: 'We remind you early', text: 'We contact you ahead of every renewal date with a summary of what is renewing.' },
-  { icon: 'users', title: 'We review your seats', text: 'Together we check active users so you only renew what you need.' },
-  { icon: 'arrow-up-circle', title: 'We suggest upgrades', text: 'If a different plan fits better — for security or Copilot — we explain the options.' },
-  { icon: 'refresh-cw', title: 'We renew on time', text: 'Your services continue without interruption, and you receive a clear invoice.' },
-];
-
-const policy = [
-  { title: 'Commitment terms', text: 'Microsoft cloud subscriptions are sold under Microsoft’s New Commerce Experience with monthly, annual or, for selected products, three-year terms. The term, billing frequency and renewal date are stated on every quote.' },
-  { title: 'Monthly vs annual pricing', text: 'Monthly terms cost about 20% more than the same product on an annual term. Annual terms can be paid upfront or monthly where Microsoft allows; paying monthly does not shorten the 12-month commitment.' },
-  { title: '7-day cancellation window', text: 'A new subscription, a renewal or newly added licences can be cancelled or reduced within 7 days (168 hours) for a prorated credit or refund of the unused days. After 7 days the commitment runs to the end of its term.' },
-  { title: 'Adding and reducing licences', text: 'Licences can be added at any time and are charged pro rata to the end of the current term. Monthly terms can be reduced at the next monthly renewal; annual and three-year terms can be reduced at renewal.' },
-  { title: 'Upgrades and downgrades', text: 'You can upgrade to a higher plan during the term. Downgrades take effect at renewal.' },
-  { title: 'Automatic renewal', text: 'Subscriptions renew automatically on the same terms so your services are never interrupted. We remind you at least 30 days before annual renewals; tell us before the renewal date to change quantities, change term or switch off auto-renewal.' },
-  { title: 'Price changes', text: 'Your price is fixed for the term. Renewals are charged at the price in effect on the renewal date, as published by Microsoft.' },
-  { title: 'Invoicing and taxes', text: 'Invoices are issued in US dollars. GST / sales tax and withholding tax apply as per law and are shown separately. New subscriptions are activated once payment is confirmed, unless credit terms are agreed in writing.' },
-  { title: 'Kaspersky licences', text: 'Kaspersky business licences are sold for fixed terms (typically 1, 2 or 3 years) and are non-refundable once activated. Renew before expiry to avoid a gap in protection; the number of devices can be changed at renewal.' },
-  { title: 'Hardware', text: 'Dell Technologies and HP hardware carries the manufacturer’s warranty, which we help you claim. Dead-on-arrival items must be reported within 7 days of delivery; configured or opened items are not returnable except under warranty.' },
-];
-
-const faqs = [
-  { q: 'Do subscriptions renew automatically?', a: 'Most Microsoft cloud subscriptions are set to renew automatically at the end of their term so your service is never interrupted. We contact you before each renewal so you can change quantities or plans first.' },
-  { q: 'Can I cancel a subscription after buying it?', a: 'Microsoft allows cancellation within 7 days (168 hours) of purchase or renewal, with a prorated refund of the unused days. After that, the commitment runs to the end of the term. Ask us before you buy if you are unsure about quantities — we will help you choose the right term.' },
-  { q: 'Can I add users in the middle of a term?', a: 'Yes. Additional licences can be added at any time and are billed for the remainder of the current term.' },
-  { q: 'How do Kaspersky renewals work?', a: 'Kaspersky business licences are sold for a fixed period. Renewing before the expiry date keeps protection running without a gap; we remind you in advance and can adjust the number of devices.' },
-  { q: 'Which currency are prices in, and are taxes included?', a: 'All prices are quoted in US dollars (USD). GST / sales tax on services and withholding tax are not included and apply as per law.' },
-];
+// Edited in the portal (Website → Pages → Licensing & renewals). The AI assistant has its own copy in public/api/lib.
+const page = pages.licensing;
+const terms = page.terms.items as { icon: string; title: string; tag: string; points: string[] }[];
+const steps = page.process.items as { icon: string; title: string; text: string }[];
+const policy = page.policy.items as { title: string; text: string }[];
+const faqs = page.faq.items as { q: string; a: string }[];
 ---
-<Base title="Licensing & renewals" description="How Microsoft and Kaspersky subscriptions, terms and renewals work with Excel Anbieter — annual and monthly terms, seat changes and renewal reminders.">
+<Base title={page.seo.title} description={page.seo.description}>
   <PageHero
-    eyebrow="Licensing & renewals"
-    title="Clear terms. On-time renewals. No surprises."
-    lead="Microsoft and Kaspersky subscriptions come with commitment terms and renewal rules. Here is how they work, and how we manage them for you."
+    eyebrow={page.hero.eyebrow}
+    title={page.hero.title}
+    lead={page.hero.lead}
     crumbs={[{ label: 'Pricing & licensing' }, { label: 'Licensing & renewals' }]}
   >
-    <a class="btn btn--primary btn--lg" href="/contact/?interest=renewal#quote">Review my renewals <Icon name="arrow-right" class="arrow" /></a>
+    <a class="btn btn--primary btn--lg" href="/contact/?interest=renewal#quote">{page.hero.button} <Icon name="arrow-right" class="arrow" /></a>
   </PageHero>
 
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Microsoft subscription terms</p>
-        <h2>Choose the commitment that fits.</h2>
-        <p class="lead">Microsoft cloud subscriptions are bought for a commitment term. The term you choose affects price and flexibility.</p>
+        <p class="eyebrow">{page.terms.eyebrow}</p>
+        <h2>{page.terms.heading}</h2>
+        <p class="lead">{page.terms.lead}</p>
       </div>
       <div class="terms">
         {terms.map((t, i) => (
@@ -81,7 +42,7 @@ const faqs = [
           </article>
         ))}
       </div>
-      <p class="terms__note reveal"><Icon name="info" size={16} /> Microsoft sets these rules and may change them. Your quote always states the term, billing frequency and renewal date.</p>
+      <p class="terms__note reveal"><Icon name="info" size={16} /> {page.terms.note}</p>
     </div>
   </section>
 
@@ -89,8 +50,8 @@ const faqs = [
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="container" style="position:relative">
       <div class="section-head reveal">
-        <p class="eyebrow">Our renewal process</p>
-        <h2>We manage renewals so you don’t have to.</h2>
+        <p class="eyebrow">{page.process.eyebrow}</p>
+        <h2>{page.process.heading}</h2>
       </div>
       <ol class="rsteps">
         {steps.map((s, i) => (
@@ -108,9 +69,9 @@ const faqs = [
   <section class="section section--paper2" id="policy">
     <div class="container policy">
       <div class="reveal">
-        <p class="eyebrow">Policy</p>
-        <h2 style="margin-top:.75rem">Licensing, renewal &amp; cancellation policy</h2>
-        <p class="lead" style="margin-top:1rem">How orders, renewals, cancellations and refunds work with Excel Anbieter. Your written quote confirms the exact terms for each order.</p>
+        <p class="eyebrow">{page.policy.eyebrow}</p>
+        <h2 style="margin-top:.75rem">{page.policy.heading}</h2>
+        <p class="lead" style="margin-top:1rem">{page.policy.lead}</p>
       </div>
       <ol class="policy__list reveal">
         {policy.map((p) => (
@@ -123,9 +84,9 @@ const faqs = [
   <section class="section">
     <div class="container faqwrap">
       <div class="reveal">
-        <p class="eyebrow">Renewal FAQ</p>
-        <h2 style="margin-top:.75rem">Common questions.</h2>
-        <p class="lead" style="margin-top:1rem">Still unsure? Email <a class="lnk" href={`mailto:${company.email}`}>{company.email}</a> or ask the assistant.</p>
+        <p class="eyebrow">{page.faq.eyebrow}</p>
+        <h2 style="margin-top:.75rem">{page.faq.heading}</h2>
+        <p class="lead" style="margin-top:1rem">{page.faq.leadBefore} <a class="lnk" href={`mailto:${company.email}`}>{company.email}</a> {page.faq.leadAfter}</p>
       </div>
       <div class="faqlist">
         {faqs.map((f) => (

@@ -1,16 +1,17 @@
 ---
 import Icon from './Icon.astro';
-import { company, whatsappLink } from '../data/site';
+import { company, pages, whatsappLink } from '../data/site';
+const chat = pages.global.chat;
 ---
-<div class="chat" data-chat data-whatsapp={whatsappLink('Hello, I was chatting on your website and would like to talk to someone.')}>
+<div class="chat" data-chat data-whatsapp={whatsappLink('Hello, I was chatting on your website and would like to talk to someone.')} data-greeting={chat.greeting} data-email={company.email}>
   <div class="chat__panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" data-chat-panel>
     <div class="chat__head">
       <div class="chat__avatar" aria-hidden="true">
         <svg viewBox="0 0 830 250"><path d="M412 37 H126 A89 89 0 0 0 126 215 H446 L618 50 L788 210" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"></path><path d="M124 126 H386" stroke="#ec4e36" stroke-width="58" stroke-linecap="round"></path><circle cx="621" cy="184" r="36" fill="#ec4e36"></circle></svg>
       </div>
       <div class="chat__who">
-        <p class="chat__title" id="chat-title">Excel Anbieter Assistant</p>
-        <p class="chat__status"><span class="chat__online"></span>Online · AI assistant</p>
+        <p class="chat__title" id="chat-title">{chat.title}</p>
+        <p class="chat__status"><span class="chat__online"></span>{chat.status}</p>
       </div>
       <button class="chat__icon-btn" data-chat-reset aria-label="Start a new conversation" title="New conversation"><Icon name="rotate-ccw" size={17} /></button>
       <button class="chat__icon-btn" data-chat-close aria-label="Close chat"><Icon name="x" size={19} /></button>
@@ -19,15 +20,12 @@ import { company, whatsappLink } from '../data/site';
     <div class="chat__log" data-chat-log aria-live="polite"></div>
 
     <div class="chat__quick" data-chat-quick>
-      <button data-q="I need Microsoft 365 licences for my team.">Microsoft 365 licences</button>
-      <button data-q="How do licence renewals and cancellations work?">Renewal policy</button>
-      <button data-q="I need a quote for Dell or HP hardware.">Dell / HP hardware</button>
-      <button data-q="I want to renew or buy Kaspersky.">Kaspersky</button>
-      <button data-lead>Talk to a person</button>
+      {chat.quick.map((q: { label: string; question: string }) => <button data-q={q.question}>{q.label}</button>)}
+      <button data-lead>{chat.person}</button>
     </div>
 
     <form class="chat__lead" data-chat-lead hidden>
-      <p class="chat__lead-title">Share your details and our sales team will contact you.</p>
+      <p class="chat__lead-title">{chat.leadTitle}</p>
       <label><span class="sr-only">Your name</span><input name="name" required autocomplete="name" placeholder="Your name" /></label>
       <label><span class="sr-only">Email</span><input name="email" type="email" autocomplete="email" placeholder="Email" /></label>
       <label><span class="sr-only">Phone or WhatsApp</span><input name="phone" type="tel" autocomplete="tel" placeholder="Phone / WhatsApp" /></label>
@@ -42,14 +40,14 @@ import { company, whatsappLink } from '../data/site';
 
     <form class="chat__form" data-chat-form>
       <label for="chat-input" class="sr-only">Type your message</label>
-      <textarea id="chat-input" rows="1" maxlength="1200" placeholder="Ask about products, licences, renewals…" data-chat-input></textarea>
+      <textarea id="chat-input" rows="1" maxlength="1200" placeholder={chat.placeholder} data-chat-input></textarea>
       <button type="submit" class="chat__send" aria-label="Send message"><Icon name="send-horizontal" size={18} /></button>
     </form>
-    <p class="chat__foot">AI replies can be wrong — our team confirms prices and terms. <a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp</a> · <a href={`mailto:${company.email}`}>Email</a></p>
+    <p class="chat__foot">{chat.disclaimer} <a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp</a> · <a href={`mailto:${company.email}`}>Email</a></p>
   </div>
 
   <button class="chat__launcher" aria-expanded="false" aria-controls="chat-panel" data-chat-open>
-    <span class="chat__bubble" data-chat-bubble>Need help choosing? <strong>Ask our assistant</strong></span>
+    <span class="chat__bubble" data-chat-bubble>{chat.bubble} <strong>{chat.bubbleStrong}</strong></span>
     <span class="chat__fab">
       <span class="chat__fab-open"><Icon name="message-circle-more" size={26} /></span>
       <span class="chat__fab-close"><Icon name="x" size={24} /></span>
@@ -489,8 +487,8 @@ import { company, whatsappLink } from '../data/site';
     const whatsapp = root.dataset.whatsapp || '#';
 
     const KEY = 'ea-chat-v1';
-    const GREETING =
-      'Assalam-o-Alaikum! I’m the Excel Anbieter assistant. I can help with **Microsoft 365, Azure, Dynamics 365**, **Dell Technologies, HP and Kaspersky** products, and **licences and renewals**.\n\nWhat are you looking for today?';
+    const GREETING = root.dataset.greeting || '';
+    const EMAIL = root.dataset.email || '';
 
     let history: Msg[] = [];
     let busy = false;
@@ -595,7 +593,7 @@ import { company, whatsappLink } from '../data/site';
         if (data.askLead && !leadSent) showLead(true);
       } catch {
         typing.remove();
-        const fallback = `I can’t reach our assistant right now. You can [message us on WhatsApp](${whatsapp}), email **sales@excelanbieter.com**, or leave your details below and our team will call you back.`;
+        const fallback = `I can’t reach our assistant right now. You can [message us on WhatsApp](${whatsapp}), email **${EMAIL}**, or leave your details below and our team will call you back.`;
         history.push({ role: 'assistant', content: fallback });
         bubble('bot', fallback);
         if (!leadSent) showLead(true);

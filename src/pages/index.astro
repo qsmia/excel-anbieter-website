@@ -2,17 +2,13 @@
 import Base from '../layouts/Base.astro';
 import HeroSlider from '../components/HeroSlider.astro';
 import Icon from '../components/Icon.astro';
-import { brands, solutions, stats, industries, faqs, company } from '../data/site';
+import { brands, solutions, stats, industries, faqs, pages } from '../data/site';
+const page = pages.home;
 
 const featured = solutions.filter((s) => s.slug !== 'support');
 const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
-const steps = [
-  { n: '01', title: 'Assess', text: 'We review your current setup, licences and goals, and agree what success looks like.', icon: 'scan-search' },
-  { n: '02', title: 'Propose', text: 'One clear proposal covering licences, hardware, services and timeline — no surprises.', icon: 'file-text' },
-  { n: '03', title: 'Deploy', text: 'Certified engineers migrate, configure and secure everything with minimal downtime.', icon: 'rocket' },
-  { n: '04', title: 'Support', text: 'Help desk, health checks and renewal tracking keep everything running afterwards.', icon: 'life-buoy' },
-];
+const steps = (page.steps.items as { icon: string; title: string; text: string }[]).map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0') }));
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -21,8 +17,8 @@ const faqSchema = {
 };
 ---
 <Base
-  title={company.short}
-  description="Excel Anbieter is a Microsoft cloud partner in Pakistan supplying and deploying Microsoft 365, Azure, Dynamics 365, Dell Technologies, HP and Kaspersky — with local support and renewals handled for you."
+  title={page.seo.title}
+  description={page.seo.description}
   schema={[faqSchema]}
 >
   <HeroSlider />
@@ -30,12 +26,12 @@ const faqSchema = {
   <!-- Partner strip -->
   <section class="strip" aria-label="Brands we work with">
     <div class="container strip__inner">
-      <p class="strip__label">Licensed, supplied and supported by one team</p>
+      <p class="strip__label">{page.brandStrip.label}</p>
       <ul class="strip__brands">
         {brands.map((b) => (
           <li><a href={`/products/${b.slug}/`} style={`--brand:${b.accent}`}><Icon name={b.icon} size={20} />{b.name}</a></li>
         ))}
-        <li><a href="/products/"><Icon name="plus" size={20} />More brands</a></li>
+        <li><a href="/products/"><Icon name="plus" size={20} />{page.brandStrip.more}</a></li>
       </ul>
     </div>
   </section>
@@ -44,33 +40,21 @@ const faqSchema = {
   <section class="section">
     <div class="container onep">
       <div class="onep__copy reveal">
-        <p class="eyebrow">Why Excel Anbieter</p>
-        <h2>One partner for the licences, the hardware and the people who make them work.</h2>
-        <p class="lead">Most businesses juggle a licence reseller, a hardware vendor and a separate IT company. We bring all three together — so there is one quote, one point of contact and one team accountable for the result.</p>
-        <a class="link-arrow" href="/about/">More about us <Icon name="arrow-right" /></a>
+        <p class="eyebrow">{page.onePartner.eyebrow}</p>
+        <h2>{page.onePartner.heading}</h2>
+        <p class="lead">{page.onePartner.lead}</p>
+        <a class="link-arrow" href="/about/">{page.onePartner.link} <Icon name="arrow-right" /></a>
       </div>
       <ul class="onep__pillars">
-        <li class="card reveal" style="--d:.05s">
-          <span class="icon-tile"><Icon name="key-round" /></span>
-          <div>
-            <h3>License</h3>
-            <p class="muted">Microsoft cloud licences through CSP, plus Kaspersky and Windows licensing — right-sized and renewed on time.</p>
-          </div>
-        </li>
-        <li class="card reveal" style="--d:.12s">
-          <span class="icon-tile"><Icon name="package" /></span>
-          <div>
-            <h3>Supply</h3>
-            <p class="muted">Dell Technologies servers, storage and PCs, and HP business devices and printers, sourced for your workload.</p>
-          </div>
-        </li>
-        <li class="card reveal" style="--d:.19s">
-          <span class="icon-tile"><Icon name="wrench" /></span>
-          <div>
-            <h3>Deliver &amp; support</h3>
-            <p class="muted">Migration, deployment, security and ongoing support from certified engineers based in Pakistan.</p>
-          </div>
-        </li>
+        {page.onePartner.pillars.map((p: { icon: string; title: string; text: string }, i: number) => (
+          <li class="card reveal" style={`--d:${['.05', '.12', '.19'][i] ?? '.19'}s`}>
+            <span class="icon-tile"><Icon name={p.icon} /></span>
+            <div>
+              <h3>{p.title}</h3>
+              <p class="muted">{p.text}</p>
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -80,10 +64,10 @@ const faqSchema = {
     <div class="container">
       <div class="section-head section-head--split reveal">
         <div>
-          <p class="eyebrow">Solutions</p>
-          <h2>Everything your business runs on, built on Microsoft.</h2>
+          <p class="eyebrow">{page.solutions.eyebrow}</p>
+          <h2>{page.solutions.heading}</h2>
         </div>
-        <a class="btn btn--outline" href="/solutions/">All solutions <Icon name="arrow-right" class="arrow" /></a>
+        <a class="btn btn--outline" href="/solutions/">{page.solutions.button} <Icon name="arrow-right" class="arrow" /></a>
       </div>
       <div class="bento">
         {featured.map((s, i) => (
@@ -103,10 +87,10 @@ const faqSchema = {
         <a href="/contact/#quote" class="card bento__card bento__cta reveal" style="--d:.07s">
           <div class="bento__cta-copy">
             <span class="icon-tile"><Icon name="messages-square" /></span>
-            <h3>Not sure where to start?</h3>
-            <p>Book a free consultation. We’ll review your current setup and recommend the right mix of licences, hardware and services — no obligation.</p>
+            <h3>{page.solutions.ctaTitle}</h3>
+            <p>{page.solutions.ctaText}</p>
           </div>
-          <span class="btn btn--primary">Book a free consultation <Icon name="arrow-right" class="arrow" /></span>
+          <span class="btn btn--primary">{page.solutions.ctaButton} <Icon name="arrow-right" class="arrow" /></span>
         </a>
       </div>
     </div>
@@ -118,10 +102,10 @@ const faqSchema = {
     <div class="container">
       <div class="section-head section-head--split reveal">
         <div>
-          <p class="eyebrow">Products by brand</p>
-          <h2>The platforms you trust, from a partner who deploys them.</h2>
+          <p class="eyebrow">{page.brands.eyebrow}</p>
+          <h2>{page.brands.heading}</h2>
         </div>
-        <p class="lead brands__lead">Choose a brand to see the product lines we supply and the services we wrap around them.</p>
+        <p class="lead brands__lead">{page.brands.lead}</p>
       </div>
       <div class="brands__grid">
         {brands.map((b, i) => (
@@ -159,8 +143,8 @@ const faqSchema = {
   <section class="section section--paper2">
     <div class="container">
       <div class="section-head section-head--center reveal">
-        <p class="eyebrow">How we work</p>
-        <h2>From first call to fully supported, in four clear steps.</h2>
+        <p class="eyebrow">{page.steps.eyebrow}</p>
+        <h2>{page.steps.heading}</h2>
       </div>
       <ol class="steps">
         {steps.map((s, i) => (
@@ -179,32 +163,24 @@ const faqSchema = {
   <section class="section">
     <div class="container renew">
       <div class="renew__copy reveal">
-        <p class="eyebrow">Licensing &amp; renewals</p>
-        <h2>Never miss a renewal. Never pay for seats you don’t use.</h2>
-        <p class="lead">We track every subscription for you — Microsoft, Kaspersky and more — and contact you before each renewal date to review seats, terms and upgrades.</p>
+        <p class="eyebrow">{page.renewals.eyebrow}</p>
+        <h2>{page.renewals.heading}</h2>
+        <p class="lead">{page.renewals.lead}</p>
         <ul class="check-list">
-          <li>Monthly or annual terms, explained before you commit</li>
-          <li>Reminders well ahead of every renewal date</li>
-          <li>Seat reviews so you only pay for active users</li>
-          <li>Local invoicing and a team you can call</li>
+          {page.renewals.points.map((point: string) => <li>{point}</li>)}
         </ul>
         <div class="renew__actions">
-          <a class="btn btn--dark" href="/licensing-renewals/">How renewals work <Icon name="arrow-right" class="arrow" /></a>
-          <a class="btn btn--outline" href="/pricing/">Microsoft price list</a>
+          <a class="btn btn--dark" href="/licensing-renewals/">{page.renewals.button} <Icon name="arrow-right" class="arrow" /></a>
+          <a class="btn btn--outline" href="/pricing/">{page.renewals.button2}</a>
         </div>
       </div>
       <div class="renew__art reveal" style="--d:.1s" aria-hidden="true">
         <div class="renew__panel">
           <div class="renew__panel-head">
-            <span>Upcoming renewals</span>
-            <span class="renew__pill">Next 90 days</span>
+            <span>{page.renewals.panelTitle}</span>
+            <span class="renew__pill">{page.renewals.panelPill}</span>
           </div>
-          {[
-            ['Microsoft 365 Business Premium', '45 seats', 'In 12 days', 'warn'],
-            ['Kaspersky Next EDR Optimum', '60 devices', 'In 34 days', 'ok'],
-            ['Azure reserved instances', '3 VMs', 'In 58 days', 'ok'],
-            ['Dynamics 365 Business Central', '12 users', 'In 81 days', 'ok'],
-          ].map(([n, q, d, s]) => (
+          {(page.renewals.rows as { name: string; qty: string; due: string; status: string }[]).map(({ name: n, qty: q, due: d, status: s }) => (
             <div class="renew__row">
               <span class:list={['renew__dot', `renew__dot--${s}`]}></span>
               <div class="renew__row-main">
@@ -214,7 +190,7 @@ const faqSchema = {
               <span class:list={['renew__due', `renew__due--${s}`]}>{d}</span>
             </div>
           ))}
-          <div class="renew__note"><Icon name="bell-ring" size={16} /> We’ll call you before each date to review seats.</div>
+          <div class="renew__note"><Icon name="bell-ring" size={16} /> {page.renewals.note}</div>
         </div>
       </div>
     </div>
@@ -224,8 +200,8 @@ const faqSchema = {
   <section class="section section--tight section--paper2">
     <div class="container industries">
       <div class="reveal">
-        <p class="eyebrow">Industries</p>
-        <h2 class="industries__title">Trusted across sectors.</h2>
+        <p class="eyebrow">{page.industries.eyebrow}</p>
+        <h2 class="industries__title">{page.industries.heading}</h2>
       </div>
       <ul class="industries__list">
         {industries.map((ind, i) => (
@@ -239,9 +215,9 @@ const faqSchema = {
   <section class="section">
     <div class="container faq">
       <div class="faq__head reveal">
-        <p class="eyebrow">FAQ</p>
-        <h2>Questions we hear often.</h2>
-        <p class="lead">Can’t find your answer? Ask our assistant in the corner, or <a href="/contact/" class="link-inline">contact our team</a>.</p>
+        <p class="eyebrow">{page.faq.eyebrow}</p>
+        <h2>{page.faq.heading}</h2>
+        <p class="lead">{page.faq.lead} <a href="/contact/" class="link-inline">{page.faq.link}</a>.</p>
       </div>
       <div class="faq__list">
         {faqs.map((f, i) => (

@@ -1,52 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { company } from '../data/site';
-// DRAFT — to be reviewed by Excel Anbieter (and their legal adviser) before launch.
-const updated = '11 October 2026';
+import { pages } from '../data/site';
+// Edited in the portal (Website → Pages → Privacy policy); have it reviewed before changes go live.
+const page = pages.privacy;
 ---
-<Base title="Privacy policy" description="How Excel Anbieter collects, uses and protects personal information submitted through this website, its forms and its AI assistant.">
-  <PageHero eyebrow="Legal" title="Privacy policy" lead={`Last updated ${updated}.`} crumbs={[{ label: 'Privacy policy' }]} />
+<Base title={page.seo.title} description={page.seo.description}>
+  <PageHero eyebrow={page.hero.eyebrow} title={page.hero.title} lead={page.hero.lead} crumbs={[{ label: page.hero.title }]} />
   <section class="section">
     <div class="container">
       <article class="prose">
-        <p>This policy explains how {company.name} (“Excel Anbieter”, “we”, “us”) handles personal information collected through <strong>{company.domain}</strong>, including our contact forms and our AI chat assistant.</p>
-
-        <h2>Information we collect</h2>
-        <ul>
-          <li><strong>Information you give us:</strong> your name, email address, phone number, company, and the details of your enquiry when you fill in a form or chat with our assistant.</li>
-          <li><strong>Chat conversations:</strong> messages you type into the AI assistant, so it can answer and so our team can follow up if you ask us to.</li>
-          <li><strong>Technical information:</strong> basic data such as your IP address, browser type and pages visited, used to keep the site secure and working.</li>
-        </ul>
-
-        <h2>How we use it</h2>
-        <ul>
-          <li>To reply to your enquiry and prepare quotes or proposals.</li>
-          <li>To provide, renew and support the products and services you buy from us.</li>
-          <li>To prevent spam and abuse of our forms and assistant.</li>
-          <li>To improve our website and services.</li>
-        </ul>
-        <p>We do not sell your personal information.</p>
-
-        <h2>The AI assistant</h2>
-        <p>Our chat assistant is powered by a third-party artificial intelligence service. Your messages are sent to that service to generate a reply. Please do not share passwords, payment card details or other sensitive information in the chat. AI replies are for general guidance only; prices and terms are always confirmed by our team.</p>
-
-        <h2>Sharing</h2>
-        <p>We share information only with service providers who help us run the website, email and AI assistant, and with vendors (such as Microsoft, Dell Technologies, HP or Kaspersky) where needed to fulfil an order or licence you request. These providers may process data outside Pakistan.</p>
-
-        <h2>How long we keep it</h2>
-        <p>We keep enquiry and chat records for as long as needed to respond and to maintain our business relationship, and then delete or anonymise them unless the law requires us to keep them longer.</p>
-
-        <h2>Your choices</h2>
-        <p>You can ask us to access, correct or delete the personal information we hold about you, or to stop contacting you, by emailing <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
-
-        <h2>Security</h2>
-        <p>We use reasonable technical and organisational measures to protect your information, including encrypted connections (HTTPS) for this website.</p>
-
-        <h2>Contact</h2>
-        <p>{company.name}, {company.address.city}, {company.address.country}. Email: <a href={`mailto:${company.email}`}>{company.email}</a>. Phone: {company.phone}.</p>
-
-        <p class="note">We may update this policy from time to time. The date at the top shows when it last changed.</p>
+        <Fragment set:html={page.body.html} />
+        {page.body.note && <p class="note">{page.body.note}</p>}
       </article>
     </div>
   </section>

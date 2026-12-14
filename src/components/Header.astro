@@ -1,7 +1,12 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { brands, solutions, nav, company, whatsappLink } from '../data/site';
+import { brands, solutions, nav, company, pages, whatsappLink } from '../data/site';
+const menu = pages.global.menu;
+const productsMenu = pages.global.productsMenu;
+const solutionsMenu = pages.global.solutionsMenu;
+// The partner line names Microsoft; the other principals follow it.
+const topbar = [company.partnerLine, ...brands.filter((b) => !company.partnerLine.includes(b.name)).map((b) => b.name)].join(' · ');
 
 const path = Astro.url.pathname;
 const isActive = (prefix: string) => path === prefix || path.startsWith(prefix);
@@ -12,7 +17,7 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
     <div class="container topbar__inner">
       <p class="topbar__note">
         <span class="topbar__dot" aria-hidden="true"></span>
-        {company.partnerLine} · Dell Technologies · HP · Kaspersky
+        {topbar}
       </p>
       <ul class="topbar__links">
         <li><a href={`mailto:${company.email}`}><Icon name="mail" size={14} />{company.email}</a></li>
@@ -31,7 +36,7 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
           <!-- Products mega menu -->
           <li class="menu__item" data-menu>
             <button class:list={['menu__trigger', { 'is-current': isActive('/products') }]} aria-expanded="false" aria-controls="mega-products" data-trigger>
-              Products <Icon name="chevron-down" size={16} class="menu__chev" />
+              {menu.products} <Icon name="chevron-down" size={16} class="menu__chev" />
             </button>
             <div class="mega" id="mega-products" data-panel>
               <div class="container mega__inner mega__inner--products">
@@ -56,7 +61,7 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
                     </button>
                   ))}
                   <a class="mega__all" href="/products/">
-                    All brands &amp; products <Icon name="arrow-right" size={16} />
+                    {productsMenu.allLink} <Icon name="arrow-right" size={16} />
                   </a>
                 </div>
 
@@ -86,11 +91,11 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
 
                 <aside class="mega__promo">
                   <div class="mega__promo-glow" aria-hidden="true"></div>
-                  <p class="eyebrow">One partner</p>
-                  <p class="mega__promo-title">Licences, hardware and setup in one quote.</p>
-                  <p class="mega__promo-text">Send us your requirement or bill of materials and get a consolidated proposal.</p>
-                  <a class="btn btn--primary btn--sm" href="/contact/#quote">Request a quote <Icon name="arrow-right" class="arrow" /></a>
-                  <a class="mega__promo-link" href={whatsappLink('Hello, I need a quote for:')} target="_blank" rel="noopener"><Icon name="message-circle" size={16} /> Ask on WhatsApp</a>
+                  <p class="eyebrow">{productsMenu.eyebrow}</p>
+                  <p class="mega__promo-title">{productsMenu.title}</p>
+                  <p class="mega__promo-text">{productsMenu.text}</p>
+                  <a class="btn btn--primary btn--sm" href="/contact/#quote">{productsMenu.button} <Icon name="arrow-right" class="arrow" /></a>
+                  <a class="mega__promo-link" href={whatsappLink('Hello, I need a quote for:')} target="_blank" rel="noopener"><Icon name="message-circle" size={16} /> {productsMenu.whatsapp}</a>
                 </aside>
               </div>
             </div>
@@ -99,7 +104,7 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
           <!-- Solutions mega menu -->
           <li class="menu__item" data-menu>
             <button class:list={['menu__trigger', { 'is-current': isActive('/solutions') }]} aria-expanded="false" aria-controls="mega-solutions" data-trigger>
-              Solutions <Icon name="chevron-down" size={16} class="menu__chev" />
+              {menu.solutions} <Icon name="chevron-down" size={16} class="menu__chev" />
             </button>
             <div class="mega" id="mega-solutions" data-panel>
               <div class="container mega__inner mega__inner--solutions">
@@ -119,8 +124,8 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
                     <a class="sol-link sol-link--all" href="/solutions/">
                       <span class="sol-link__icon"><Icon name="layout-grid" size={20} /></span>
                       <span>
-                        <span class="sol-link__title">All solutions</span>
-                        <span class="sol-link__text">See how the pieces fit together.</span>
+                        <span class="sol-link__title">{solutionsMenu.allTitle}</span>
+                        <span class="sol-link__text">{solutionsMenu.allText}</span>
                       </span>
                     </a>
                   </li>
@@ -130,7 +135,7 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
                   <span class="mega__promo-icon"><Icon name="life-buoy" size={22} /></span>
                   <p class="mega__promo-title">{nav.solutionsPromo.title}</p>
                   <p class="mega__promo-text">{nav.solutionsPromo.text}</p>
-                  <a class="link-arrow" href={nav.solutionsPromo.href}>Compare plans <Icon name="arrow-right" /></a>
+                  <a class="link-arrow" href={nav.solutionsPromo.href}>{solutionsMenu.promoLink} <Icon name="arrow-right" /></a>
                 </aside>
               </div>
             </div>
@@ -139,7 +144,7 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
           <!-- Pricing dropdown -->
           <li class="menu__item menu__item--drop" data-menu>
             <button class:list={['menu__trigger', { 'is-current': isActive('/pricing') || isActive('/licensing') }]} aria-expanded="false" aria-controls="drop-pricing" data-trigger>
-              Pricing &amp; licensing <Icon name="chevron-down" size={16} class="menu__chev" />
+              {menu.pricing} <Icon name="chevron-down" size={16} class="menu__chev" />
             </button>
             <div class="drop" id="drop-pricing" data-panel>
               <ul>
@@ -156,13 +161,13 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
           </li>
 
           <li class="menu__item">
-            <a class:list={['menu__trigger', { 'is-current': isActive('/customers') }]} href="/customers/">Customers</a>
+            <a class:list={['menu__trigger', { 'is-current': isActive('/customers') }]} href="/customers/">{menu.customers}</a>
           </li>
 
           <!-- Company dropdown -->
           <li class="menu__item menu__item--drop" data-menu>
             <button class:list={['menu__trigger', { 'is-current': isActive('/about') || isActive('/partners') || isActive('/contact') }]} aria-expanded="false" aria-controls="drop-company" data-trigger>
-              Company <Icon name="chevron-down" size={16} class="menu__chev" />
+              {menu.company} <Icon name="chevron-down" size={16} class="menu__chev" />
             </button>
             <div class="drop drop--right" id="drop-company" data-panel>
               <ul>
@@ -182,7 +187,7 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
 
       <div class="navbar__actions">
         <a class="navbar__phone" href={`tel:${company.phoneHref}`} aria-label={`Call ${company.phone}`}><Icon name="phone" size={18} /></a>
-        <a class="btn btn--primary btn--sm navbar__cta" href="/contact/#quote">Get a quote</a>
+        <a class="btn btn--primary btn--sm navbar__cta" href="/contact/#quote">{menu.quoteButton}</a>
         <button class="burger" aria-expanded="false" aria-controls="mobile-nav" data-burger>
           <span class="sr-only">Menu</span>
           <span class="burger__lines" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -195,7 +200,7 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
   <div class="mnav" id="mobile-nav" data-mnav>
     <div class="mnav__scroll">
       <details class="mnav__group" name="mnav">
-        <summary>Products <Icon name="chevron-down" size={18} /></summary>
+        <summary>{menu.products} <Icon name="chevron-down" size={18} /></summary>
         <div class="mnav__body">
           {brands.map((b) => (
             <details class="mnav__sub" style={`--brand:${b.accent}`}>
@@ -211,12 +216,12 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
               </ul>
             </details>
           ))}
-          <a class="mnav__more" href="/products/">All brands &amp; products <Icon name="arrow-right" size={16} /></a>
+          <a class="mnav__more" href="/products/">{productsMenu.allLink} <Icon name="arrow-right" size={16} /></a>
         </div>
       </details>
 
       <details class="mnav__group" name="mnav">
-        <summary>Solutions <Icon name="chevron-down" size={18} /></summary>
+        <summary>{menu.solutions} <Icon name="chevron-down" size={18} /></summary>
         <div class="mnav__body">
           <ul class="mnav__list">
             {solutions.map((s) => (
@@ -227,7 +232,7 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
       </details>
 
       <details class="mnav__group" name="mnav">
-        <summary>Pricing &amp; licensing <Icon name="chevron-down" size={18} /></summary>
+        <summary>{menu.pricing} <Icon name="chevron-down" size={18} /></summary>
         <div class="mnav__body">
           <ul class="mnav__list">
             {nav.pricing.map((l) => (<li><a href={l.href}><Icon name={l.icon} size={18} />{l.label}</a></li>))}
@@ -235,10 +240,10 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
         </div>
       </details>
 
-      <a class="mnav__link" href="/customers/">Customers</a>
+      <a class="mnav__link" href="/customers/">{menu.customers}</a>
 
       <details class="mnav__group" name="mnav">
-        <summary>Company <Icon name="chevron-down" size={18} /></summary>
+        <summary>{menu.company} <Icon name="chevron-down" size={18} /></summary>
         <div class="mnav__body">
           <ul class="mnav__list">
             {nav.company.map((l) => (<li><a href={l.href}><Icon name={l.icon} size={18} />{l.label}</a></li>))}
@@ -247,7 +252,7 @@ const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-
       </details>
 
       <div class="mnav__cta">
-        <a class="btn btn--primary btn--lg" href="/contact/#quote">Get a quote <Icon name="arrow-right" class="arrow" /></a>
+        <a class="btn btn--primary btn--lg" href="/contact/#quote">{menu.quoteButton} <Icon name="arrow-right" class="arrow" /></a>
         <a class="btn btn--outline btn--lg" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="message-circle" /> WhatsApp us</a>
       </div>
       <div class="mnav__contact">

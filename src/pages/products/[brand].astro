@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
-import { brands, solutions, whatsappLink, partnerBadge } from '../../data/site';
+import { brands, solutions, company, pages, fill, whatsappLink, partnerBadge } from '../../data/site';
 
 export function getStaticPaths() {
   return brands.map((b) => ({ params: { brand: b.slug }, props: { brand: b } }));
@@ -12,10 +12,12 @@ const { brand: b } = Astro.props;
 const anchor = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const relatedSolutions = solutions.filter((s) => s.brands.includes(b.slug));
 const otherBrands = brands.filter((o) => o.slug !== b.slug);
+const t = pages.products.brandPage;
+const name = { name: b.name };
 ---
-<Base title={`${b.name} products`} description={`${b.intro.slice(0, 150)}`}>
+<Base title={b.seoTitle || `${b.name} products | ${company.short}`} description={b.seoDescription || b.intro.slice(0, 150)}>
   <PageHero eyebrow={b.name} title={b.heroTitle} lead={b.intro} accent={b.accent} crumbs={[{ label: 'Products', href: '/products/' }, { label: b.name }]}>
-    <a class="btn btn--primary btn--lg" href={`/contact/?brand=${b.slug}#quote`}>Request a {b.name} quote <Icon name="arrow-right" class="arrow" /></a>
+    <a class="btn btn--primary btn--lg" href={`/contact/?brand=${b.slug}#quote`}>{fill(t.quoteButton, name)} <Icon name="arrow-right" class="arrow" /></a>
     <a class="btn btn--glass btn--lg" href={whatsappLink(`Hello, I need a quote for ${b.name} products.`)} target="_blank" rel="noopener"><Icon name="message-circle" /> WhatsApp</a>
     <div slot="aside" class="bh" style={`--brand:${b.accent}`}>
       <div class="bh__ring" aria-hidden="true"></div>
@@ -46,13 +48,13 @@ const otherBrands = brands.filter((o) => o.slug !== b.slug);
             <h2>{l.title}</h2>
             <p class="lead">{l.text}</p>
           </div>
-          {l.items && (
+          {l.items.length > 0 && (
             <ul class="line__items">
               {l.items.map((it) => <li><Icon name="check" size={16} />{it}</li>)}
             </ul>
           )}
           <a class="line__cta" href={`/contact/?brand=${b.slug}&line=${encodeURIComponent(l.title)}#quote`} aria-label={`Get a quote for ${l.title}`}>
-            Get a quote <Icon name="arrow-right" size={16} />
+            {t.lineQuote} <Icon name="arrow-right" size={16} />
           </a>
         </article>
       ))}
@@ -63,9 +65,9 @@ const otherBrands = brands.filter((o) => o.slug !== b.slug);
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="container svc" style="position:relative">
       <div class="reveal">
-        <p class="eyebrow">More than a reseller</p>
-        <h2>Services around every {b.name} purchase.</h2>
-        <p class="lead" style="margin-top:1rem">We don’t just ship boxes or keys. Our engineers plan, deploy and support what you buy.</p>
+        <p class="eyebrow">{t.servicesEyebrow}</p>
+        <h2>{fill(t.servicesHeading, name)}</h2>
+        <p class="lead" style="margin-top:1rem">{t.servicesLead}</p>
       </div>
       <ul class="svc__list">
         {b.services.map((s, i) => (
@@ -79,8 +81,8 @@ const otherBrands = brands.filter((o) => o.slug !== b.slug);
     <section class="section section--paper2">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Solutions</p>
-          <h2>Where {b.name} fits in.</h2>
+          <p class="eyebrow">{t.solutionsEyebrow}</p>
+          <h2>{fill(t.solutionsHeading, name)}</h2>
         </div>
         <div class="grid grid-3">
           {relatedSolutions.map((s) => (
@@ -88,7 +90,7 @@ const otherBrands = brands.filter((o) => o.slug !== b.slug);
               <span class="icon-tile"><Icon name={s.icon} /></span>
               <h3>{s.title}</h3>
               <p class="muted">{s.short}</p>
-              <span class="link-arrow">Learn more <Icon name="arrow-right" /></span>
+              <span class="link-arrow">{t.learnMore} <Icon name="arrow-right" /></span>
             </a>
           ))}
         </div>
@@ -99,8 +101,8 @@ const otherBrands = brands.filter((o) => o.slug !== b.slug);
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Other brands</p>
-        <h2>One partner for the whole stack.</h2>
+        <p class="eyebrow">{t.othersEyebrow}</p>
+        <h2>{fill(t.othersHeading, name)}</h2>
       </div>
       <div class="ob">
         {otherBrands.map((o) => (

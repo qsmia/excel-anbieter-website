@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
-import { solutions, brands, supportPlans, whatsappLink } from '../../data/site';
+import { solutions, brands, supportPlans, company, pages, whatsappLink } from '../../data/site';
 
 export function getStaticPaths() {
   return solutions.map((s) => ({ params: { slug: s.slug }, props: { solution: s } }));
@@ -12,23 +12,25 @@ const { solution: s } = Astro.props;
 const related = brands.filter((b) => s.brands.includes(b.slug));
 const others = solutions.filter((o) => o.slug !== s.slug).slice(0, 3);
 const isSupport = s.slug === 'support';
+const t = pages.solutions.solutionPage;
+const plans = pages.solutions.plans;
 
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: s.title,
   description: s.intro,
-  provider: { '@type': 'Organization', name: 'Excel Anbieter (Pvt.) Ltd' },
+  provider: { '@type': 'Organization', name: company.name },
   areaServed: 'PK',
 };
 ---
-<Base title={s.title} description={s.short + ' ' + s.intro.slice(0, 90)} schema={[serviceSchema]}>
+<Base title={s.seoTitle || `${s.title} | ${company.short}`} description={s.seoDescription || s.short + ' ' + s.intro.slice(0, 90)} schema={[serviceSchema]}>
   <PageHero eyebrow={s.title} title={s.heroTitle} lead={s.intro} crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: s.title }]}>
     <a class="btn btn--primary btn--lg" href="/contact/#quote">{s.cta} <Icon name="arrow-right" class="arrow" /></a>
     <a class="btn btn--glass btn--lg" href={whatsappLink(`Hello, I'd like to discuss ${s.title}.`)} target="_blank" rel="noopener"><Icon name="message-circle" /> WhatsApp</a>
     <div slot="aside" class="sol-price">
       <span class="sol-price__icon"><Icon name={s.icon} size={28} /></span>
-      <p class="sol-price__label">Pricing</p>
+      <p class="sol-price__label">{t.pricingLabel}</p>
       <p class="sol-price__value">{s.price}</p>
       {s.priceNote && <p class="sol-price__note">{s.priceNote}</p>}
       {s.timeline && <p class="sol-price__time"><Icon name="clock" size={16} /> {s.timeline}</p>}
@@ -41,8 +43,8 @@ const serviceSchema = {
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">What’s included</p>
-        <h2>Capabilities</h2>
+        <p class="eyebrow">{t.capabilitiesEyebrow}</p>
+        <h2>{t.capabilitiesHeading}</h2>
       </div>
       <div class="grid grid-3">
         {s.capabilities.map((c, i) => (
@@ -60,14 +62,14 @@ const serviceSchema = {
     <section class="section section--paper2" id="plans">
       <div class="container">
         <div class="section-head section-head--center reveal">
-          <p class="eyebrow">Plans</p>
-          <h2>Pick the cover that fits.</h2>
-          <p class="lead">Prices in US dollars (USD) per month, excluding GST / sales tax and withholding tax.</p>
+          <p class="eyebrow">{plans.eyebrow}</p>
+          <h2>{plans.heading}</h2>
+          <p class="lead">{plans.lead}</p>
         </div>
         <div class="plans">
           {supportPlans.map((p, i) => (
             <article class:list={['plan', 'reveal', { 'plan--featured': p.featured }]} style={`--d:${i * 0.08}s`}>
-              {p.featured && <span class="plan__badge">Most popular</span>}
+              {p.featured && <span class="plan__badge">{plans.popular}</span>}
               <h3>{p.name}</h3>
               <p class="plan__blurb">{p.blurb}</p>
               <p class="plan__price"><span class="plan__cur">$</span>{p.price}<span class="plan__per">/month</span></p>
@@ -85,8 +87,8 @@ const serviceSchema = {
   <section class:list={['section', isSupport ? '' : 'section--paper2']}>
     <div class="container outcomes">
       <div class="reveal">
-        <p class="eyebrow">Business outcomes</p>
-        <h2>What you can expect.</h2>
+        <p class="eyebrow">{t.outcomesEyebrow}</p>
+        <h2>{t.outcomesHeading}</h2>
       </div>
       <ul class="outcomes__list">
         {s.outcomes.map((o, i) => (
@@ -101,8 +103,8 @@ const serviceSchema = {
       <div class="bg-grid" aria-hidden="true"></div>
       <div class="container" style="position:relative">
         <div class="section-head reveal">
-          <p class="eyebrow">Products behind this solution</p>
-          <h2>Licensed and supplied by us.</h2>
+          <p class="eyebrow">{t.productsEyebrow}</p>
+          <h2>{t.productsHeading}</h2>
         </div>
         <div class="grid grid-2">
           {related.map((b) => (
@@ -124,10 +126,10 @@ const serviceSchema = {
     <div class="container">
       <div class="section-head section-head--split reveal">
         <div>
-          <p class="eyebrow">Explore more</p>
-          <h2>Related solutions</h2>
+          <p class="eyebrow">{t.relatedEyebrow}</p>
+          <h2>{t.relatedHeading}</h2>
         </div>
-        <a class="btn btn--outline" href="/solutions/">All solutions <Icon name="arrow-right" class="arrow" /></a>
+        <a class="btn btn--outline" href="/solutions/">{t.relatedButton} <Icon name="arrow-right" class="arrow" /></a>
       </div>
       <div class="grid grid-3">
         {others.map((o) => (
@@ -135,7 +137,7 @@ const serviceSchema = {
             <span class="icon-tile"><Icon name={o.icon} /></span>
             <h3>{o.title}</h3>
             <p class="muted">{o.short}</p>
-            <span class="link-arrow">Learn more <Icon name="arrow-right" /></span>
+            <span class="link-arrow">{t.learnMore} <Icon name="arrow-right" /></span>
           </a>
         ))}
       </div>
