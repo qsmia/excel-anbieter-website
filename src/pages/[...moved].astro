@@ -1,0 +1,26 @@
+---
+// Old addresses of solution and principal pages that were renamed in the portal
+// (content.redirects). Each becomes a small page that forwards to the new address
+// at once and tells search engines where the page lives now.
+import { redirects } from '../data/site';
+
+export function getStaticPaths() {
+  return redirects.map((r) => ({ params: { moved: r.from.replace(/^\/+|\/+$/g, '') }, props: { to: r.to } }));
+}
+
+const { to } = Astro.props as { to: string };
+const target = new URL(to, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>This page has moved</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <link rel="canonical" href={target} />
+  </head>
+  <body>
+    <p>This page has moved to <a href={to}>{target}</a>.</p>
+  </body>
+</html>

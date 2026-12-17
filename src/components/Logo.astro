@@ -1,32 +1,48 @@
 ---
-// EA monogram redrawn as SVG from the current PNG logo so it stays sharp and
-// can switch colour on dark/light headers. Replace with the official vector
-// logo when Excel Anbieter supplies it.
+// The logo: the image uploaded in the portal (Website → Pages → Header, footer, menu & chat →
+// Logo, browser icon and share image) when there is one, else the EA monogram drawn as SVG,
+// which switches colour on dark and light headers. With two uploads, the header shows the
+// light-background one once it turns white (.site-header.is-solid).
+import { company, media } from '../data/site';
+
 interface Props {
   class?: string;
   showText?: boolean;
 }
 const { class: className, showText = true } = Astro.props;
+const onDark = media.logoDark || media.logoLight;
+const onLight = media.logoLight || media.logoDark;
+const paired = onDark !== onLight;
+const legal = company.name.startsWith(company.short) ? company.name.slice(company.short.length).trim() : '';
 ---
 <span class:list={['logo', className]}>
-  <svg class="logo__mark" viewBox="0 0 830 250" aria-hidden="true" focusable="false">
-    <path
-      d="M412 37 H126 A89 89 0 0 0 126 215 H446 L618 50 L788 210"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="56"
-      stroke-linecap="round"
-      stroke-linejoin="round"></path>
-    <path d="M124 126 H386" fill="none" stroke="#ec4e36" stroke-width="52" stroke-linecap="round"></path>
-    <circle cx="621" cy="184" r="33" fill="#ec4e36"></circle>
-  </svg>
-  {showText && (
-    <span class="logo__text">
-      <span class="logo__name">Excel Anbieter</span>
-      <span class="logo__legal">(Pvt.) Ltd</span>
-    </span>
+  {onDark ? (
+    <>
+      <img class:list={['logo__img', { 'logo__img--paired': paired }]} src={onDark} alt="" height="40" decoding="async" />
+      {paired && <img class="logo__img logo__img--on-light" src={onLight} alt="" height="40" decoding="async" />}
+    </>
+  ) : (
+    <>
+      <svg class="logo__mark" viewBox="0 0 830 250" aria-hidden="true" focusable="false">
+        <path
+          d="M412 37 H126 A89 89 0 0 0 126 215 H446 L618 50 L788 210"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="56"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M124 126 H386" fill="none" stroke="#ec4e36" stroke-width="52" stroke-linecap="round"></path>
+        <circle cx="621" cy="184" r="33" fill="#ec4e36"></circle>
+      </svg>
+      {showText && (
+        <span class="logo__text" aria-hidden="true">
+          <span class="logo__name">{company.short}</span>
+          {legal && <span class="logo__legal">{legal}</span>}
+        </span>
+      )}
+    </>
   )}
-  <span class="sr-only">Excel Anbieter (Pvt.) Ltd — home</span>
+  <span class="sr-only">{company.name} — home</span>
 </span>
 
 <style>
@@ -40,6 +56,20 @@ const { class: className, showText = true } = Astro.props;
     height: 30px;
     width: auto;
     flex: none;
+  }
+  .logo__img {
+    display: block;
+    height: 40px;
+    width: auto;
+    max-width: 240px;
+    object-fit: contain;
+  }
+  .logo__img--on-light,
+  :global(.site-header.is-solid) .logo__img--paired {
+    display: none;
+  }
+  :global(.site-header.is-solid) .logo__img--on-light {
+    display: block;
   }
   .logo__text {
     display: flex;

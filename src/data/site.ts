@@ -32,6 +32,8 @@ const tokens: Record<string, string> = {
   year: String(new Date().getFullYear()),
   responseTime: c.responseTime,
   partnerLine: c.partnerLine,
+  hours: c.hours,
+  whatsappLink: c.whatsapp ? `https://wa.me/${c.whatsapp}` : '',
   brands: listJoin(brandNames),
 };
 
@@ -66,6 +68,19 @@ export const company = {
 /** Fixed pages: content.pages.home.hero.title … (see App\Website\SiteSchema in the portal). */
 export const pages: Any = content.pages;
 
+/**
+ * Images uploaded in the portal (Header, footer, menu & chat → Logo, browser icon and share image).
+ * Each is an address like /media/{hash}.png that the portal's build copies into the output;
+ * '' means the site's own file in public/ (favicon.svg, og-image.png, the drawn logo).
+ */
+export const media: { logoDark: string; logoLight: string; favicon: string; shareImage: string } = {
+  logoDark: '',
+  logoLight: '',
+  favicon: '',
+  shareImage: '',
+  ...(pages.global.brand ?? {}),
+};
+
 export type ProductLine = { title: string; text: string; items: string[] };
 export type Brand = {
   slug: string;
@@ -85,6 +100,9 @@ export type Brand = {
   seoDescription: string;
 };
 export const brands: Brand[] = content.brands;
+
+/** Old addresses of renamed solution and principal pages, each with the page it now forwards to. */
+export const redirects: { from: string; to: string }[] = content.redirects ?? [];
 
 export type Solution = {
   slug: string;

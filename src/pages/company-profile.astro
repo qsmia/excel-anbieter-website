@@ -7,7 +7,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { company, brands, solutions, pages, partnerBadge } from '../data/site';
+import { company, brands, solutions, pages, partnerBadge, media } from '../data/site';
 const page = pages.profile;
 
 const year = new Date().getFullYear();
@@ -26,9 +26,11 @@ const why = page.why.items as { icon: string; title: string; text: string }[];
     <title>{page.seo.title}</title>
     <meta name="description" content={page.seo.description} />
     <link rel="canonical" href={new URL('/company-profile/', Astro.site).href} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {media.favicon
+      ? <link rel="icon" href={media.favicon} type="image/png" />
+      : <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
     <meta property="og:title" content={page.seo.title} />
-    <meta property="og:image" content={new URL('/og-image.png', Astro.site).href} />
+    <meta property="og:image" content={new URL(media.shareImage || '/og-image.png', Astro.site).href} />
   </head>
   <body class="cp">
     <div class="cp-bar">

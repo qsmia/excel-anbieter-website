@@ -663,7 +663,7 @@ const chat = pages.global.chat;
         showLead(false);
         bubble('note', 'Thank you — your details have been sent to our sales team. We’ll be in touch shortly.');
       } catch {
-        bubble('note', `Sorry, that didn’t go through. Please email sales@excelanbieter.com or use WhatsApp.`);
+        bubble('note', `Sorry, that didn’t go through. Please email ${EMAIL} or use WhatsApp.`);
       } finally {
         btn.disabled = false;
         save();

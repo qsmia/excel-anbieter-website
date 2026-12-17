@@ -81,9 +81,11 @@ ea_json(['ok' => true, 'reply' => $reply, 'askLead' => $askLead]);
 
 function ea_system_prompt(): string
 {
-    $kb = (string) @file_get_contents(__DIR__ . '/lib/knowledge.md');
+    $assistant = ea_assistant();
+    $kb = (string) $assistant['knowledge'];
+    $company = (string) $assistant['company'] !== '' ? (string) $assistant['company'] : 'this company';
     return <<<PROMPT
-You are the website assistant for Excel Anbieter (Pvt.) Ltd, a Pakistan-based technology partner that licenses, supplies and supports Microsoft cloud (Microsoft 365, Azure, Dynamics 365, Power Platform, security), Dell Technologies infrastructure and PCs, HP business devices and printing, and Kaspersky business security.
+You are the website assistant for {$company}. What the company offers, and everything you may say about it, is in the company information below.
 
 Your job is to welcome visitors, understand what they need, answer their questions using the company information below, and help them reach the sales team.
 
@@ -140,7 +142,9 @@ function ea_chat_anthropic(array $ai, string $system, array $messages): ?string
         return null;
     }
     if (($json['stop_reason'] ?? '') === 'refusal') {
-        return "I’m not able to help with that here. For anything about our products, licences or support, I’m happy to help — or you can reach our team at sales@excelanbieter.com.";
+        $email = (string) ea_assistant()['email'];
+        return "I’m not able to help with that here. For anything about our products, licences or support, I’m happy to help"
+            . ($email !== '' ? " — or you can reach our team at {$email}." : '.');
     }
     $text = '';
     foreach ((array) ($json['content'] ?? []) as $block) {

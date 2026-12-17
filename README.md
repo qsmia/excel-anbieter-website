@@ -19,7 +19,7 @@ src/
   pages/                ← one file per page; products/[brand] and solutions/[slug] are templates
   styles/global.css     ← design system (colours, type, buttons, cards)
 public/
-  api/                  ← PHP endpoints + knowledge.md for the assistant + config.sample.php
+  api/                  ← PHP endpoints (the assistant reads lib/assistant.json, built from the portal) + config.sample.php
   .htaccess             ← redirects from old URLs, caching, security headers
 tools/
   import-pricing.mjs    ← converts a Microsoft price-list CSV into the /pricing/ data
@@ -43,7 +43,7 @@ The PHP endpoints don't run on the local dev server; the contact form and assist
 Website text is edited in the staff portal (menu Website: Pages, Solutions, Principal pages, Publish). Company name, address, phone and email come from the portal's Company settings. Publishing writes `src/data/content.json`, builds the site and copies it live; every publish can be rolled back there.
 
 1. Edit in the portal, press "Build a preview", check it, then "Publish".
-2. Keep the assistant's knowledge in sync: `public/api/lib/knowledge.md`.
+2. The assistant's knowledge is edited in the portal (Website → Pages → Chat assistant knowledge).
 3. Without the portal: `npm run build` (uses the last published `src/data/content.json`), then upload `dist/` (see `docs/DEPLOY-HOSTINGER.md`).
 
 Adding a principal to the Products menu = add it in the portal (Catalogue → Principals, "Show on the website") and fill in its page under Website → Principal pages. The menu, mobile menu, brand page, footer and sitemap update on the next publish.

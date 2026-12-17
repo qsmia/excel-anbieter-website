@@ -54,7 +54,7 @@ Microsoft's price-sheet API needs a user sign-in (app-only keys are not supporte
 1. Create a free account and API key at https://console.groq.com/keys (no card needed).
 2. Paste the key into `config.php` → `ai.api_key` (provider `openai_compatible`, base URL `https://api.groq.com/openai/v1`).
 3. Without a key — or when the free daily limit is reached — the assistant answers from built-in FAQs (`api/lib/faq.php`) and offers the callback form and WhatsApp, so it never goes silent.
-4. The assistant's knowledge: `api/lib/knowledge.md` (company facts, products, policy, what not to promise).
+4. The assistant's knowledge: edited in the portal (Website → Pages → Chat assistant knowledge); each build writes it with the Company settings details to `api/lib/assistant.json`.
 
 ## 9. After launch checklist
 - [ ] Desktop + mobile: every menu, mega menu and mobile menu link works
