@@ -28,6 +28,11 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Browsers keep using https for a year (not includeSubDomains: other subdomains are not ours to promise).
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # The site loads nothing from other hosts: scripts, styles, fonts and API calls stay on this domain.
+  # Astro inlines small module scripts, so inline scripts stay allowed; images may come from any https host.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
 
   # Fingerprinted build assets never change → cache for a year
   <FilesMatch "\.(js|css|woff2?)$">
